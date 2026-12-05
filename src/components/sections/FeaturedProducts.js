@@ -287,112 +287,18 @@ export default function FeaturedProducts() {
           </div>
         </div>
 
-        <div className="grid w-full grid-cols-2 gap-3 pb-1">
-          {visibleProducts.map((product) => {
-            const isWishlisted = wishlisted.includes(product.title);
-            const isAdded = addedItems.includes(product.title);
-
-            return (
-              <article
-                className="flex min-w-0 flex-col justify-between overflow-hidden rounded-[12px] border border-[#e2e8f0] bg-white p-px shadow-[0_1px_2px_rgba(0,0,0,0.05)]"
-                key={product.title}
-              >
-                <div className="relative aspect-[3/4] w-full overflow-hidden rounded-t-[11px] bg-[#f1f5f9]">
-                  <Image
-                    src={product.image}
-                    alt={product.title}
-                    fill
-                    sizes="50vw"
-                    className="object-cover"
-                  />
-                  <span
-                    className={`absolute left-2 top-2 rounded-[4px] px-2 py-[2px] text-[9px] font-bold leading-[13.5px] tracking-[0.45px] uppercase ${product.badgeClass}`}
-                  >
-                    {product.badge}
-                  </span>
-                  <button
-                    aria-label={
-                      isWishlisted
-                        ? `Remove ${product.title} from wishlist`
-                        : `Add ${product.title} to wishlist`
-                    }
-                    aria-pressed={isWishlisted}
-                    className={`absolute right-2 top-2 flex size-7 items-center justify-center rounded-full shadow-[0_1px_3px_rgba(0,0,0,0.1)] ${
-                      isWishlisted
-                        ? "bg-[#ffe4e8] ring-1 ring-[#ba1a1a]/30"
-                        : "bg-white/90"
-                    }`}
-                    onClick={() => toggleWishlist(product.title)}
-                    type="button"
-                  >
-                    <Image
-                      src={icons.wishlist}
-                      alt=""
-                      width={12}
-                      height={11}
-                      className="shrink-0"
-                      style={{ width: "auto", height: "auto" }}
-                    />
-                  </button>
-                </div>
-
-                <div className="flex flex-1 flex-col justify-between gap-2 p-[10px]">
-                  <div className="flex flex-col gap-1">
-                    <div className="flex items-center justify-between gap-1">
-                      <span className="min-w-0 truncate text-[10px] font-semibold leading-[15px] tracking-[0.5px] text-[#0d6970] uppercase">
-                        {product.category}
-                      </span>
-                      <span className="flex shrink-0 items-center gap-0.5 text-[10px] font-bold leading-[15px] text-[#f59e0b]">
-                        <Image
-                          src={icons.star}
-                          alt=""
-                          width={9}
-                          height={9}
-                          className="shrink-0"
-                          style={{ width: "auto", height: "auto" }}
-                        />
-                        <span>{product.rating}</span>
-                        <span className="text-[#94a3b8]">{product.reviews}</span>
-                      </span>
-                    </div>
-
-                    <h3 className="truncate text-[12px] font-semibold leading-4 text-[#0f172a]">
-                      {product.title}
-                    </h3>
-
-                    <div className="flex flex-wrap items-baseline gap-1">
-                      <span className="text-[13px] font-bold leading-4 text-[#0f172a]">
-                        {product.price}
-                      </span>
-                      {product.oldPrice && (
-                        <span className="text-[10px] leading-[14px] text-[#94a3b8] line-through">
-                          {product.oldPrice}
-                        </span>
-                      )}
-                    </div>
-                  </div>
-
-                  <button
-                    className={`flex h-7 w-full items-center justify-center gap-1 rounded-full text-[11px] font-semibold text-white transition-colors ${
-                      isAdded ? "bg-[#0f718c]" : "bg-[#2796b4]"
-                    }`}
-                    onClick={() => handleAddToCart(product.title)}
-                    type="button"
-                  >
-                    <Image
-                      src={icons.cart}
-                      alt=""
-                      width={10}
-                      height={12}
-                      className="shrink-0"
-                      style={{ width: "auto", height: "auto" }}
-                    />
-                    {isAdded ? "Added ✓" : "Add to Cart"}
-                  </button>
-                </div>
-              </article>
-            );
-          })}
+        <div className="grid w-full grid-cols-1 gap-3 pb-1 min-[360px]:grid-cols-2">
+          {visibleProducts.map((product) => (
+            <ProductCard
+              icons={icons}
+              isAdded={addedItems.includes(product.title)}
+              isWishlisted={wishlisted.includes(product.title)}
+              key={product.title}
+              onAddToCart={() => handleAddToCart(product.title)}
+              onToggleWishlist={() => toggleWishlist(product.title)}
+              product={product}
+            />
+          ))}
         </div>
 
         <button
