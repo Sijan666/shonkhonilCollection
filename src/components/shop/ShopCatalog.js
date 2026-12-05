@@ -362,7 +362,7 @@ export default function ShopCatalog() {
       {/* Luxury Breadcrumb Header Banner */}
       <section className="relative isolate overflow-hidden rounded-b-[28px] bg-[#091b36] pt-[124px] pb-7 text-white shadow-[0_12px_32px_rgba(9,27,54,0.16)] sm:pt-[132px] md:rounded-b-[40px] md:pt-[104px] md:pb-9 xl:pt-[124px]">
         <div className="pointer-events-none absolute -top-24 -right-24 size-72 rounded-full bg-[#2796b4]/20 blur-3xl" />
-        <Container>
+        <Container className="!px-3.5 md:!px-4 lg:!px-0">
           <nav
             aria-label="Breadcrumb"
             className="mb-2.5 flex items-center gap-2 text-[12px] font-medium text-[#cbd5e1]"
@@ -393,7 +393,7 @@ export default function ShopCatalog() {
       </section>
 
       {/* Main Shop Content */}
-      <Container className="mt-5 sm:mt-7">
+      <Container className="mt-5 !px-3.5 sm:mt-7 md:!px-4 lg:!px-0">
         {/* Clean Single-Row Action Toolbar */}
         <div
           className="flex scroll-mt-24 items-center justify-between gap-2 rounded-2xl border border-[#e2e8f0] bg-white p-2.5 shadow-[0_4px_20px_-6px_rgba(9,27,54,0.06)] sm:p-3.5"
