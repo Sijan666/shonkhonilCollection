@@ -8,7 +8,6 @@ import BestSellers from "@/components/sections/BestSellers";
 import Testimonials from "@/components/sections/Testimonials";
 import InstaGallery from "@/components/sections/InstaGallery";
 import NewsletterSection from "@/components/sections/NewsletterSection";
-import Footer from "@/components/sections/Footer";
 
 export default function Home() {
   return (
@@ -23,7 +22,6 @@ export default function Home() {
       <Testimonials />
       <InstaGallery />
       <NewsletterSection />
-      <Footer />
     </main>
   );
 }
