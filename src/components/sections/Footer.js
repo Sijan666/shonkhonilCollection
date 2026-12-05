@@ -73,11 +73,11 @@ function FooterIcon({ name, className = "size-4" }) {
 }
 
 const quickLinks = [
-  ["Our Atelier Story", "#why-choose-shonkhonil"],
-  ["Curated Runway", "#featured-products"],
-  ["Editorial Journal", "#collection-showcase"],
-  ["Privilege Club Offers", "#promotion"],
-  ["Artisan Sustainability", "#collection-showcase"],
+  ["Our Atelier Story", "/about"],
+  ["Curated Runway", "/shop"],
+  ["Editorial Journal", "/#collection-showcase"],
+  ["Privilege Club Offers", "/#promotion"],
+  ["Artisan Sustainability", "/about"],
 ];
 
 const customerCareLinks = [
