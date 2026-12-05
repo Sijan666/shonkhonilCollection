@@ -14,7 +14,7 @@ const slides = [
     line2: "Elegance That Lasts.",
     subtitle:
       "Discover bespoke three-piece suits, artisanal sarees, and contemporary haute couture curated for festive celebrations across Bangladesh.",
-    primaryCta: { label: "Shop Now", href: "#shop" },
+    primaryCta: { label: "Shop Now", href: "/shop" },
     secondaryCta: { label: "Explore Runway", href: "#new-arrivals" },
   },
   {
@@ -25,7 +25,7 @@ const slides = [
     line2: "Woven For Royalty.",
     subtitle:
       "Handloom-crafted Dhaka muslin and silk ensembles finished with intricate zari work for weddings, receptions, and timeless soirées.",
-    primaryCta: { label: "Shop Sarees", href: "#shop" },
+    primaryCta: { label: "Shop Sarees", href: "/shop" },
     secondaryCta: { label: "View Editorial", href: "#collection-showcase" },
   },
   {
