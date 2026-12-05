@@ -9,6 +9,7 @@ export default function ProductCard({
   onToggleWishlist,
   isAdded = false,
   onAddToCart,
+  onQuickView,
 }) {
   const cardPadding =
     variant === "featured" ? "p-2" : "px-2 pt-2 pb-[14px]";
@@ -17,17 +18,16 @@ export default function ProductCard({
     <article
       className={`relative flex min-w-0 flex-col rounded-2xl border border-[#c3c3c3] bg-[rgba(255,255,255,0.9)] shadow-[0_10px_30px_-10px_rgba(9,27,54,0.06)] backdrop-blur-2xl ${cardPadding}`}
     >
-      <div className="relative mb-2 h-[240px] w-full overflow-hidden rounded-xl bg-[#f0f3ff] sm:h-[300px] lg:h-[357.33px]">
+      <div className="relative mb-2 aspect-[4/5] w-full overflow-hidden rounded-xl bg-[#f0f3ff]">
         <Image
           src={product.image}
           alt={product.title}
-          width={512}
-          height={512}
-          sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
-          className={`absolute max-w-none ${product.imagePosition}`}
+          fill
+          sizes="(max-width: 640px) 50vw, (max-width: 1024px) 33vw, 25vw"
+          className="object-cover"
         />
         <span
-          className={`absolute left-3 top-3 rounded-full px-2 py-1 text-[11.2px] font-bold leading-[16.8px] tracking-[0.56px] uppercase ${product.badgeClass}`}
+          className={`absolute left-2.5 top-2.5 max-w-[calc(100%-52px)] truncate rounded-full px-2 py-0.5 text-[10px] font-bold leading-4 tracking-[0.4px] uppercase sm:px-2.5 sm:text-[11px] ${product.badgeClass}`}
         >
           {product.badge}
         </span>
@@ -41,7 +41,7 @@ export default function ProductCard({
           variant="ghost"
           size="sm"
           onClick={onToggleWishlist}
-          className={`!absolute !top-3 !right-3 !size-9 !rounded-full !p-0 shadow-[0_1px_2px_rgba(0,0,0,0.05)] backdrop-blur-[12px] ${
+          className={`!absolute !top-2.5 !right-2.5 !size-8 !shrink-0 !rounded-full !p-0 shadow-[0_1px_2px_rgba(0,0,0,0.05)] backdrop-blur-[12px] sm:!size-9 ${
             isWishlisted
               ? "!bg-[#ffe4e8] !text-[#ba1a1a] ring-1 ring-[#ba1a1a]/30"
               : "!bg-[rgba(255,255,255,0.9)] !text-[#091b36]"
@@ -58,14 +58,14 @@ export default function ProductCard({
         </Button>
       </div>
 
-      <div className="flex w-full flex-col gap-2 px-1">
-        <div className="flex w-full items-center justify-between gap-2">
+      <div className="flex w-full flex-col gap-1.5 px-0.5 sm:gap-2 sm:px-1">
+        <div className="flex w-full items-center justify-between gap-1.5">
           <span
-            className={`min-w-0 truncate text-[12px] font-bold leading-4 tracking-[0.3px] uppercase ${variant === "featured" ? "text-[#2796b4]" : "text-[#005fa8]"}`}
+            className={`min-w-0 truncate text-[11px] font-bold leading-4 tracking-[0.3px] uppercase sm:text-xs ${variant === "featured" ? "text-[#2796b4]" : "text-[#005fa8]"}`}
           >
             {product.category}
           </span>
-          <span className="flex shrink-0 items-center gap-1 text-[12px] leading-[18px]">
+          <span className="flex shrink-0 items-center gap-1 text-[11px] leading-4 sm:text-xs">
             <Image
               src={icons.star}
               alt=""
@@ -79,21 +79,21 @@ export default function ProductCard({
           </span>
         </div>
 
-        <h3 className="w-full truncate text-[18px] font-semibold leading-6 text-[#091b36]">
+        <h3 className="w-full truncate text-sm font-semibold leading-5 text-[#091b36] sm:text-base sm:leading-6">
           {product.title}
         </h3>
 
-        <div className="flex min-h-6 w-full flex-wrap items-baseline gap-x-1 whitespace-nowrap">
-          <span className="text-[20px] font-bold leading-6 text-[#091b36]">
+        <div className="flex min-h-6 w-full flex-wrap items-baseline gap-x-1.5 whitespace-nowrap">
+          <span className="text-base font-bold leading-6 text-[#091b36] sm:text-lg">
             {product.price}
           </span>
           {product.oldPrice && (
-            <span className="text-[14px] leading-5 text-[#717783] line-through">
+            <span className="text-xs leading-5 text-[#717783] line-through sm:text-sm">
               {product.oldPrice}
             </span>
           )}
           {product.discount && (
-            <span className="text-[12px] font-bold leading-4 text-[#ba1a1a]">
+            <span className="text-[11px] font-bold leading-4 text-[#ba1a1a] sm:text-xs">
               {product.discount}
             </span>
           )}
@@ -103,7 +103,7 @@ export default function ProductCard({
           variant="primary"
           size="sm"
           onClick={onAddToCart}
-          className={`!h-10 !w-full !rounded-full !px-0 !py-1 !text-[14px] !font-semibold !text-white !shadow-[0_1px_1px_rgba(0,0,0,0.05)] ${
+          className={`!h-9 !w-full !rounded-full !px-2 !py-1 !text-xs !font-semibold !text-white whitespace-nowrap !shadow-[0_1px_1px_rgba(0,0,0,0.05)] sm:!h-10 sm:!text-sm ${
             isAdded ? "!bg-[#0f718c]" : "!bg-[#2796b4]"
           }`}
         >
@@ -117,6 +117,16 @@ export default function ProductCard({
           />
           {isAdded ? "Added to Cart ✓" : "Add to Cart"}
         </Button>
+
+        {onQuickView && (
+          <button
+            className="h-8 w-full rounded-full border border-[#c3c3c3] bg-white px-2 text-xs font-semibold text-[#091b36] transition-colors hover:border-[#2796b4] hover:text-[#2796b4] sm:h-9"
+            onClick={onQuickView}
+            type="button"
+          >
+            Quick View
+          </button>
+        )}
       </div>
     </article>
   );
