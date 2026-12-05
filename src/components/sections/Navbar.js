@@ -95,9 +95,9 @@ function NavigationLinks({ onNavigate, mobile = false }) {
     >
       {links.map(([label, href]) => {
         const isActive =
-          (href === "/shop" && pathname === "/shop") ||
+          (href === "/shop" && pathname.startsWith("/shop")) ||
           (href === "/about" && pathname === "/about") ||
-          (href === "/" && pathname !== "/shop" && pathname !== "/about");
+          (href === "/" && !pathname.startsWith("/shop") && pathname !== "/about");
         return (
           <Link
             className={
