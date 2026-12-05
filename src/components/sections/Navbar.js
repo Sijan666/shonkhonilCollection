@@ -12,7 +12,7 @@ const links = [
   ["Shop", "/shop"],
   ["New Arrivals", "/#new-arrivals"],
   ["Offers", "/#offers"],
-  ["About", "/#about"],
+  ["About", "/about"],
   ["Contact", "/#contact"],
 ];
 
@@ -96,7 +96,8 @@ function NavigationLinks({ onNavigate, mobile = false }) {
       {links.map(([label, href]) => {
         const isActive =
           (href === "/shop" && pathname === "/shop") ||
-          (href === "/" && pathname !== "/shop");
+          (href === "/about" && pathname === "/about") ||
+          (href === "/" && pathname !== "/shop" && pathname !== "/about");
         return (
           <Link
             className={
