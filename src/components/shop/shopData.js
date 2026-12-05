@@ -40,6 +40,7 @@ export const SHOP_ICONS = {
 export const SHOP_PRODUCTS = [
   {
     id: "sh-01",
+    slug: "embroidered-premium-three-piece",
     badge: "Best Seller",
     badgeClass: "bg-[rgba(9,27,54,0.85)] text-[#f9f9ff]",
     category: "Luxury Pret",
@@ -62,6 +63,7 @@ export const SHOP_PRODUCTS = [
   },
   {
     id: "sh-02",
+    slug: "elegant-lawn-three-piece",
     badge: "New",
     badgeClass: "bg-[#0878d1] text-white",
     category: "Lawn Suits",
@@ -82,6 +84,7 @@ export const SHOP_PRODUCTS = [
   },
   {
     id: "sh-03",
+    slug: "graceful-pakistani-silk-suit",
     badge: "Trending",
     badgeClass: "bg-[#0878d1] text-white",
     category: "Silk & Muslin",
@@ -104,6 +107,7 @@ export const SHOP_PRODUCTS = [
   },
   {
     id: "sh-04",
+    slug: "royal-embroidered-kurti",
     badge: "Hot",
     badgeClass: "bg-[#ffdad6] text-[#93000a]",
     category: "Luxury Pret",
@@ -124,6 +128,7 @@ export const SHOP_PRODUCTS = [
   },
   {
     id: "sh-05",
+    slug: "premium-chiffon-festive-saree",
     badge: "Limited",
     badgeClass: "bg-[#333d4c] text-white",
     category: "Bridal & Festive",
@@ -146,6 +151,7 @@ export const SHOP_PRODUCTS = [
   },
   {
     id: "sh-06",
+    slug: "classic-cotton-three-piece",
     badge: "Restocked",
     badgeClass: "bg-[#333d4c] text-white",
     category: "Unstitched",
@@ -166,6 +172,7 @@ export const SHOP_PRODUCTS = [
   },
   {
     id: "sh-07",
+    slug: "luxury-organza-party-wear",
     badge: "-17%",
     badgeClass: "bg-[#ba1a1a] text-white",
     category: "Bridal & Festive",
@@ -188,6 +195,7 @@ export const SHOP_PRODUCTS = [
   },
   {
     id: "sh-08",
+    slug: "dhakai-muslin-floral-saree",
     badge: "Popular",
     badgeClass: "bg-[#0878d1] text-white",
     category: "Silk & Muslin",
@@ -208,6 +216,7 @@ export const SHOP_PRODUCTS = [
   },
   {
     id: "sh-09",
+    slug: "velvet-zari-party-ensemble",
     badge: "★ 5.0 Rated",
     badgeClass: "bg-[#005fa8] text-white",
     category: "Bridal & Festive",
@@ -230,6 +239,7 @@ export const SHOP_PRODUCTS = [
   },
   {
     id: "sh-10",
+    slug: "pastel-chikankari-kurti",
     badge: "Top Choice",
     badgeClass: "bg-[#5d4dbd] text-white",
     category: "Luxury Pret",
@@ -250,6 +260,7 @@ export const SHOP_PRODUCTS = [
   },
   {
     id: "sh-11",
+    slug: "digital-print-lawn-3-piece",
     badge: "Fast Selling",
     badgeClass: "bg-[#006581] text-white",
     category: "Lawn Suits",
@@ -272,6 +283,7 @@ export const SHOP_PRODUCTS = [
   },
   {
     id: "sh-12",
+    slug: "banarasi-georgette-saree",
     badge: "Heirloom",
     badgeClass: "bg-[#091b36] text-white",
     category: "Silk & Muslin",
@@ -294,6 +306,7 @@ export const SHOP_PRODUCTS = [
   },
   {
     id: "sh-13",
+    slug: "ivory-jamdani-muslin-ensemble",
     badge: "Atelier Edit",
     badgeClass: "bg-[#091b36] text-white",
     category: "Silk & Muslin",
@@ -314,6 +327,7 @@ export const SHOP_PRODUCTS = [
   },
   {
     id: "sh-14",
+    slug: "azure-festive-unstitched-lawn",
     badge: "New",
     badgeClass: "bg-[#0878d1] text-white",
     category: "Unstitched",
@@ -334,6 +348,7 @@ export const SHOP_PRODUCTS = [
   },
   {
     id: "sh-15",
+    slug: "midnight-teal-couture-lehenga",
     badge: "Sold Out",
     badgeClass: "bg-[#64748b] text-white",
     category: "Bridal & Festive",
@@ -354,6 +369,7 @@ export const SHOP_PRODUCTS = [
   },
   {
     id: "sh-16",
+    slug: "heritage-muslin-unstitched-set",
     badge: "Limited",
     badgeClass: "bg-[#2796b4] text-white",
     category: "Unstitched",
@@ -375,3 +391,132 @@ export const SHOP_PRODUCTS = [
       "Fine unstitched muslin suit length with woven border trims for custom-fitted festive attire.",
   },
 ];
+
+export const PRODUCT_SIZES = ["XS", "S", "M", "L", "XL"];
+
+const CATEGORY_GALLERY_MAP = {
+  "Luxury Pret": [
+    "/images/sections/featured-1.png",
+    "/images/sections/featured-4.png",
+    "/images/sections/bestseller-2.png",
+    "/images/sections/collection-editorial.png",
+  ],
+  "Lawn Suits": [
+    "/images/sections/featured-2.png",
+    "/images/sections/bestseller-3.png",
+    "/images/sections/insta-2.png",
+    "/images/sections/featured-6.png",
+  ],
+  "Silk & Muslin": [
+    "/images/sections/featured-3.png",
+    "/images/sections/featured-8.png",
+    "/images/sections/bestseller-4.png",
+    "/images/sections/insta-1.png",
+  ],
+  "Bridal & Festive": [
+    "/images/sections/featured-5.png",
+    "/images/sections/featured-7.png",
+    "/images/sections/bestseller-1.png",
+    "/images/sections/insta-3.png",
+  ],
+  Unstitched: [
+    "/images/sections/featured-6.png",
+    "/images/sections/insta-2.png",
+    "/images/sections/insta-4.png",
+    "/images/sections/promo-banner.png",
+  ],
+};
+
+export function getProductBySlug(slug) {
+  if (!slug) return null;
+  return SHOP_PRODUCTS.find((item) => item.slug === slug) ?? null;
+}
+
+export function getProductGallery(product) {
+  if (!product) return [];
+  const pool = CATEGORY_GALLERY_MAP[product.category] || [
+    "/images/sections/featured-1.png",
+    "/images/sections/collection-editorial.png",
+    "/images/sections/insta-1.png",
+    "/images/sections/insta-4.png",
+  ];
+  const unique = [product.image, ...pool.filter((img) => img !== product.image)];
+  return unique.slice(0, 4);
+}
+
+export function getRelatedProducts(product, limit = 4) {
+  if (!product) return SHOP_PRODUCTS.slice(0, limit);
+  const sameCategory = SHOP_PRODUCTS.filter(
+    (item) => item.slug !== product.slug && item.category === product.category
+  );
+  const others = SHOP_PRODUCTS.filter(
+    (item) => item.slug !== product.slug && item.category !== product.category
+  );
+  return [...sameCategory, ...others].slice(0, limit);
+}
+
+export function getProductRichDetails(product) {
+  const fabric = product?.fabric || "Pure Handloom";
+  const category = product?.category || "Couture";
+
+  return {
+    craftsmanship: [
+      `Woven and finished by master Bangladeshi artisans with signature ${fabric} drape and breathable comfort.`,
+      `Tailored in our Banani atelier featuring reinforced French seams, delicate border finishing, and balanced silhouette proportions.`,
+      `Each ${category.toLowerCase()} piece undergoes a 3-stage quality check for colorfastness, stitch density, and heirloom longevity.`,
+    ],
+    fabricCare: [
+      { label: "Primary Fabric", value: fabric },
+      { label: "Weave & Finish", value: "Hand-finished artisanal weave" },
+      { label: "Wash Care", value: "Dry clean recommended or gentle cold hand wash" },
+      { label: "Ironing", value: "Steam iron on low heat from reverse side" },
+      { label: "Storage", value: "Store folded in breathable muslin wrap away from direct sunlight" },
+    ],
+    shippingReturns: [
+      {
+        title: "Dhaka Metro Express",
+        detail: "24–48 hours doorstep delivery across Dhaka City (৳ 70 flat fee, free over ৳ 5,000).",
+      },
+      {
+        title: "Nationwide Courier",
+        detail: "2–4 business days across all 64 districts of Bangladesh with Cash on Delivery.",
+      },
+      {
+        title: "Easy 7-Day Exchange",
+        detail: "Complimentary size exchange or store credit within 7 days for unworn pieces with original tags.",
+      },
+    ],
+    reviews: [
+      {
+        id: "rev-1",
+        author: "Tasnim Rahman",
+        location: "Gulshan, Dhaka",
+        rating: 5,
+        date: "2 weeks ago",
+        verified: true,
+        comment:
+          "The fabric feels weightless and the embroidery is even finer in person. Received so many compliments at our family dawat.",
+      },
+      {
+        id: "rev-2",
+        author: "Nusrat Jahan",
+        location: "Chattogram",
+        rating: 5,
+        date: "1 month ago",
+        verified: true,
+        comment:
+          "True to size and arrived in signature ShonkHonil packaging within 3 days. Worth every taka.",
+      },
+      {
+        id: "rev-3",
+        author: "Farhana Karim",
+        location: "Sylhet",
+        rating: 4,
+        date: "1 month ago",
+        verified: true,
+        comment:
+          "Gorgeous drape and color tone. Cash on delivery was smooth and the tailoring finish is boutique-grade.",
+      },
+    ],
+  };
+}
