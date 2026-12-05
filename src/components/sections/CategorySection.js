@@ -82,7 +82,7 @@ function CategoryCard({ category }) {
   return (
     <Link
       className="flex min-w-0 flex-col overflow-hidden rounded-2xl bg-[rgba(255,255,255,0.9)] p-1 shadow-[0_4px_4px_rgba(0,0,0,0.06),0_8px_24px_-8px_rgba(9,27,54,0.06)]"
-      href="#shop"
+      href="/shop"
     >
       <div className="relative mb-1 h-[166.25px] w-full overflow-hidden rounded-xl bg-[#f0f3ff]">
         <Image
@@ -126,7 +126,7 @@ export default function CategorySection() {
           </div>
           <Link
             className="flex shrink-0 items-center gap-1 whitespace-nowrap text-[12px] font-semibold leading-4 text-[#0d6970]"
-            href="#shop"
+            href="/shop"
           >
             View All
             <Image
@@ -143,7 +143,7 @@ export default function CategorySection() {
           {categories.map((category) => (
             <Link
               className="flex min-w-0 flex-col items-center"
-              href="#shop"
+              href="/shop"
               key={category.name}
             >
               <div className="relative mb-[6px] h-[80px] w-full max-w-[64px] shrink-0 overflow-hidden rounded-[12px] border border-[#e2e8f0] bg-[#f1f5f9] p-px shadow-[0_1px_2px_rgba(0,0,0,0.05)]">
@@ -184,7 +184,7 @@ export default function CategorySection() {
         </div>
         <Link
           className="flex shrink-0 items-center gap-1 self-end whitespace-nowrap text-sm font-bold leading-5 text-[#2796b4] sm:self-auto"
-          href="#shop"
+          href="/shop"
         >
           View All Categories
           <Image
