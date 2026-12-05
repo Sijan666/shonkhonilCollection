@@ -6,6 +6,7 @@ import inter from "../ui/inter";
 const categories = [
   {
     name: "Three-Piece",
+    mobileName: "Three-Piece",
     count: "120+ Styles",
     image: "/images/categories/three-piece.jpg",
     imageWidth: 286,
@@ -14,6 +15,7 @@ const categories = [
   },
   {
     name: "Pakistani Dress",
+    mobileName: "Pakistani",
     count: "85+ Styles",
     image: "/images/categories/pakistani-dress-model.png",
     imageWidth: 512,
@@ -22,6 +24,7 @@ const categories = [
   },
   {
     name: "Saree",
+    mobileName: "Saree",
     count: "90+ Exclusive",
     image: "/images/categories/saree.jpg",
     imageWidth: 512,
@@ -30,6 +33,7 @@ const categories = [
   },
   {
     name: "Kurti",
+    mobileName: "Kurti",
     count: "60+ Designs",
     image: "/images/categories/kurti.jpg",
     imageWidth: 512,
@@ -38,6 +42,7 @@ const categories = [
   },
   {
     name: "Western Wear",
+    mobileName: "Western",
     count: "45+ Styles",
     image: "/images/categories/western-wear.jpg",
     imageWidth: 512,
@@ -46,6 +51,7 @@ const categories = [
   },
   {
     name: "Jewellery",
+    mobileName: "Jewellery",
     count: "110+ Pieces",
     image: "/images/categories/jewellery-craft.png",
     imageWidth: 512,
@@ -54,6 +60,7 @@ const categories = [
   },
   {
     name: "Bags",
+    mobileName: "Bags",
     count: "40+ Luxury",
     image: "/images/categories/bags.jpg",
     imageWidth: 512,
@@ -62,6 +69,7 @@ const categories = [
   },
   {
     name: "Accessories",
+    mobileName: "Accessories",
     count: "35+ Items",
     image: "/images/categories/accessories.jpg",
     imageWidth: 512,
@@ -101,11 +109,69 @@ function CategoryCard({ category }) {
 
 export default function CategorySection() {
   return (
-    <Container
-      as="section"
-      className={`${inter} pt-8 !px-3 sm:!px-4 lg:!px-0`}
-      id="shop"
-    >
+    <>
+      {/* Mobile Layout (< 768px) */}
+      <section
+        className="flex w-full flex-col gap-4 bg-white px-[14px] py-[28px] md:hidden"
+        id="shop-mobile"
+      >
+        <div className="flex w-full items-end justify-between gap-2">
+          <div className="min-w-0">
+            <h2 className="text-[20px] font-bold leading-[28px] tracking-[-0.5px] text-[#0f172a]">
+              Shop by Category
+            </h2>
+            <p className="text-[11px] leading-[16.5px] text-[#64748b]">
+              Wedding soirees, Eid festivities &amp; luxury staples.
+            </p>
+          </div>
+          <Link
+            className="flex shrink-0 items-center gap-1 whitespace-nowrap text-[12px] font-semibold leading-4 text-[#0d6970]"
+            href="#shop"
+          >
+            View All
+            <Image
+              src="/images/category-arrow.svg"
+              alt=""
+              width={9}
+              height={8}
+              className="h-2 w-[9px] shrink-0 object-contain"
+            />
+          </Link>
+        </div>
+
+        <div className="grid w-full grid-cols-4 gap-[10px]">
+          {categories.map((category) => (
+            <Link
+              className="flex min-w-0 flex-col items-center"
+              href="#shop"
+              key={category.name}
+            >
+              <div className="relative mb-[6px] h-[80px] w-full max-w-[64px] shrink-0 overflow-hidden rounded-[12px] border border-[#e2e8f0] bg-[#f1f5f9] p-px shadow-[0_1px_2px_rgba(0,0,0,0.05)]">
+                <Image
+                  src={category.image}
+                  alt=""
+                  fill
+                  sizes="64px"
+                  className="object-cover"
+                />
+              </div>
+              <h3 className="w-full truncate text-center text-[11px] font-semibold leading-[13.75px] text-[#1e293b]">
+                {category.mobileName}
+              </h3>
+              <span className="w-full truncate text-center text-[9px] font-medium leading-[13.5px] text-[#0d6970]">
+                {category.count}
+              </span>
+            </Link>
+          ))}
+        </div>
+      </section>
+
+      {/* Tablet & Desktop Layout (>= 768px) */}
+      <Container
+        as="section"
+        className={`${inter} hidden pt-8 !px-3 sm:!px-4 md:block lg:!px-0`}
+        id="shop"
+      >
       <div className="flex flex-col items-start gap-3 sm:flex-row sm:items-end sm:justify-between">
         <div className="min-w-0">
           <h2 className="pt-1 text-[clamp(1.75rem,3.3vw,40px)] font-semibold leading-[1.2] text-[#091b36]">
@@ -131,11 +197,12 @@ export default function CategorySection() {
         </Link>
       </div>
 
-      <div className="mt-4 grid grid-cols-2 gap-2 sm:grid-cols-4 min-[1184px]:!grid-cols-8">
-        {categories.map((category) => (
-          <CategoryCard category={category} key={category.name} />
-        ))}
-      </div>
-    </Container>
+        <div className="mt-4 grid grid-cols-2 gap-2 sm:grid-cols-4 min-[1184px]:!grid-cols-8">
+          {categories.map((category) => (
+            <CategoryCard category={category} key={category.name} />
+          ))}
+        </div>
+      </Container>
+    </>
   );
 }
