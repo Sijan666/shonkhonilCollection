@@ -2,17 +2,18 @@
 
 import Image from "next/image";
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import Button from "../ui/Button";
 import Container from "../ui/Container";
 
 const links = [
-  ["Home", "#hero"],
-  ["Shop", "#shop"],
-  ["New Arrivals", "#new-arrivals"],
-  ["Offers", "#offers"],
-  ["About", "#about"],
-  ["Contact", "#contact"],
+  ["Home", "/"],
+  ["Shop", "/shop"],
+  ["New Arrivals", "/#new-arrivals"],
+  ["Offers", "/#offers"],
+  ["About", "/#about"],
+  ["Contact", "/#contact"],
 ];
 
 function SearchField({ className = "", scrolled = false }) {
@@ -82,6 +83,8 @@ function IconAction({
 }
 
 function NavigationLinks({ onNavigate, mobile = false }) {
+  const pathname = usePathname();
+
   return (
     <div
       className={
@@ -90,22 +93,27 @@ function NavigationLinks({ onNavigate, mobile = false }) {
           : "hidden shrink-0 items-center gap-1.5 xl:flex"
       }
     >
-      {links.map(([label, href], index) => (
-        <Link
-          className={
-            index === 0
-              ? "rounded-full bg-[linear-gradient(109.65deg,#2796b4_11.68%,#01c0fb_95.23%)] px-4 py-1.5 text-sm font-semibold leading-[22px] text-white shadow-[0_4px_7px_rgba(8,120,209,0.25)]"
-              : mobile
-                ? "rounded-lg px-3 py-2 text-sm font-semibold text-white/90 hover:bg-white/10 hover:text-white"
-                : "whitespace-nowrap rounded-full px-2 py-1 text-sm font-semibold leading-5 text-white/90 transition-colors hover:bg-white/15 hover:text-white"
-          }
-          href={href}
-          key={label}
-          onClick={onNavigate}
-        >
-          {label}
-        </Link>
-      ))}
+      {links.map(([label, href]) => {
+        const isActive =
+          (href === "/shop" && pathname === "/shop") ||
+          (href === "/" && pathname !== "/shop");
+        return (
+          <Link
+            className={
+              isActive
+                ? "rounded-full bg-[linear-gradient(109.65deg,#2796b4_11.68%,#01c0fb_95.23%)] px-4 py-1.5 text-sm font-semibold leading-[22px] text-white shadow-[0_4px_7px_rgba(8,120,209,0.25)]"
+                : mobile
+                  ? "rounded-lg px-3 py-2 text-sm font-semibold text-white/90 hover:bg-white/10 hover:text-white"
+                  : "whitespace-nowrap rounded-full px-2 py-1 text-sm font-semibold leading-5 text-white/90 transition-colors hover:bg-white/15 hover:text-white"
+            }
+            href={href}
+            key={label}
+            onClick={onNavigate}
+          >
+            {label}
+          </Link>
+        );
+      })}
     </div>
   );
 }
@@ -142,7 +150,7 @@ export default function Navbar() {
         >
           {/* Desktop Layout */}
           <div className="hidden w-full items-center justify-between gap-4 xl:flex">
-            <Link aria-label="ShonkHonil home" className="shrink-0" href="#hero">
+            <Link aria-label="ShonkHonil home" className="shrink-0" href="/">
               <Image
                 src="/images/logo.png"
                 alt="ShonkHonil"
