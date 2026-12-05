@@ -42,11 +42,54 @@ function NewsletterIcon({ type }) {
 
 export default function NewsletterSection() {
   return (
-    <Container
-      as="section"
-      className={`${inter} pt-2 !px-3 sm:!px-4 lg:!px-0`}
-      id="newsletter"
-    >
+    <>
+      {/* Mobile Layout (< 768px) */}
+      <section
+        className="flex w-full flex-col items-start bg-white px-[14px] py-[24px] md:hidden"
+        id="newsletter-mobile"
+      >
+        <div className="flex w-full flex-col items-start gap-[3.3px] rounded-[16px] border border-[rgba(19,78,74,0.5)] bg-gradient-to-r from-[#0b151f] via-[#0f222f] to-[#0b151f] p-[21px] shadow-[0px_4px_6px_-1px_rgba(0,0,0,0.1),0px_2px_4px_-2px_rgba(0,0,0,0.1)]">
+          <p className="w-full break-words text-center text-[9px] font-semibold uppercase leading-[13.5px] tracking-[0.9px] text-[#2dd4bf]">
+            PRIVATE CLIENT SOCIETY
+          </p>
+
+          <h2 className="w-full break-words pt-[0.7px] text-center text-[18px] font-bold leading-[28px] text-white">
+            Stay in the Style Loop
+          </h2>
+
+          <p className="w-full break-words pb-[0.75px] text-center text-[11px] font-light leading-[16.5px] text-[#cbd5e1]">
+            Get exclusive VIP previews, seasonal lookbooks, and early access
+            discount codes delivered directly to your inbox.
+          </p>
+
+          <div className="flex w-full flex-col items-start gap-[8px] pt-[12.7px]">
+            <label className="w-full min-w-0">
+              <span className="sr-only">Email address</span>
+              <input
+                autoComplete="email"
+                className="w-full rounded-[12px] border border-[rgba(255,255,255,0.2)] bg-[rgba(255,255,255,0.1)] px-[13px] pt-[9px] pb-[10px] text-[12px] font-normal leading-normal text-white placeholder:text-[rgba(255,255,255,0.4)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#2dd4bf]"
+                placeholder="Enter your email address..."
+                type="email"
+              />
+            </label>
+
+            <button
+              className="flex w-full items-center justify-center gap-[4px] rounded-[12px] bg-[#2896b4] py-[8px] text-[12px] font-semibold uppercase leading-[16px] tracking-[0.6px] text-white"
+              type="button"
+            >
+              <span>SUBSCRIBE</span>
+              <NewsletterIcon type="arrow" />
+            </button>
+          </div>
+        </div>
+      </section>
+
+      {/* Tablet & Desktop Layout (>= 768px) */}
+      <Container
+        as="section"
+        className={`${inter} hidden pt-2 !px-3 sm:!px-4 md:block lg:!px-0 mb-[36px] sm:mb-[56px]`}
+        id="newsletter"
+      >
       <div className="relative isolate overflow-hidden rounded-[32px] bg-[#183a4f] px-4 py-10 shadow-[0_20px_45px_rgba(9,27,54,0.18)] sm:rounded-[40px] sm:px-8 lg:px-[208px]">
         <div className="pointer-events-none absolute right-[-80px] bottom-[-80px] size-[320px] rounded-full bg-[rgba(8,120,209,0.2)] blur-[90px]" />
         <div className="pointer-events-none absolute top-[-80px] left-[-80px] size-[320px] rounded-full bg-[rgba(0,140,255,0.2)] blur-[90px]" />
@@ -93,6 +136,7 @@ export default function NewsletterSection() {
           <div aria-hidden="true" className="h-4 w-full" />
         </div>
       </div>
-    </Container>
+      </Container>
+    </>
   );
 }
