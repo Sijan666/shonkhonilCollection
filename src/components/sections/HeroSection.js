@@ -1,9 +1,45 @@
 "use client";
 
 import Image from "next/image";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import Button from "../ui/Button";
 import Container from "../ui/Container";
+
+const slides = [
+  {
+    image: "/images/hero-background.png",
+    line1Prefix: "Style That ",
+    line1Accent: "Speaks",
+    line1Suffix: ",",
+    line2: "Elegance That Lasts.",
+    subtitle:
+      "Discover bespoke three-piece suits, artisanal sarees, and contemporary haute couture curated for festive celebrations across Bangladesh.",
+    primaryCta: { label: "Shop Now", href: "#shop" },
+    secondaryCta: { label: "Explore Runway", href: "#new-arrivals" },
+  },
+  {
+    image: "/images/sections/collection-editorial.png",
+    line1Prefix: "Heirloom ",
+    line1Accent: "Jamdani",
+    line1Suffix: ",",
+    line2: "Woven For Royalty.",
+    subtitle:
+      "Handloom-crafted Dhaka muslin and silk ensembles finished with intricate zari work for weddings, receptions, and timeless soirées.",
+    primaryCta: { label: "Shop Sarees", href: "#shop" },
+    secondaryCta: { label: "View Editorial", href: "#collection-showcase" },
+  },
+  {
+    image: "/images/sections/promo-banner.png",
+    line1Prefix: "Festive ",
+    line1Accent: "Couture",
+    line1Suffix: ",",
+    line2: "Tailored To Perfection.",
+    subtitle:
+      "Limited-edition three-piece silhouettes and contemporary eveningwear engineered for effortless grace and modern luxury.",
+    primaryCta: { label: "Shop New Arrivals", href: "#new-arrivals" },
+    secondaryCta: { label: "Privilege Offers", href: "#promotion" },
+  },
+];
 
 function SocialProof() {
   return (
@@ -55,12 +91,20 @@ function SocialProof() {
 
 export default function HeroSection() {
   const [activeSlide, setActiveSlide] = useState(0);
+  const currentSlide = slides[activeSlide];
+
+  useEffect(() => {
+    const timer = setInterval(() => {
+      setActiveSlide((current) => (current + 1) % slides.length);
+    }, 6000);
+    return () => clearInterval(timer);
+  }, [activeSlide]);
 
   const selectPreviousSlide = () => {
-    setActiveSlide((current) => (current + 2) % 3);
+    setActiveSlide((current) => (current + slides.length - 1) % slides.length);
   };
   const selectNextSlide = () => {
-    setActiveSlide((current) => (current + 1) % 3);
+    setActiveSlide((current) => (current + 1) % slides.length);
   };
 
   return (
@@ -69,42 +113,46 @@ export default function HeroSection() {
       className="relative isolate overflow-hidden rounded-b-[30px] bg-[#091b36] pb-10 pt-[130px] shadow-[0_4px_34.8px_rgba(0,0,0,0.58),0_24px_60px_-15px_rgba(9,27,54,0.18)] md:h-[650px] md:rounded-b-[50px] md:py-0"
       id="hero"
     >
-      <Image
-        src="/images/hero-background.png"
-        alt=""
-        fill
-        priority
-        sizes="100vw"
-        className="object-cover object-center"
-      />
+      {slides.map((slide, index) => (
+        <Image
+          key={slide.image}
+          src={slide.image}
+          alt=""
+          fill
+          priority={index === 0}
+          sizes="100vw"
+          className={`object-cover object-center transition-opacity duration-700 ease-in-out ${
+            activeSlide === index ? "opacity-100" : "opacity-0"
+          }`}
+        />
+      ))}
       <div className="absolute inset-0 bg-[linear-gradient(246.86deg,rgba(9,16,22,0.68)_56.35%,rgba(9,16,22,0.68)_75.79%,rgba(9,16,22,0.88)_89.17%)] md:bg-[linear-gradient(90deg,rgba(9,27,54,0.95)_0%,rgba(9,27,54,0.7)_50%,rgba(9,27,54,0)_100%)]" />
 
       {/* Mobile Hero Content (< 768px) */}
       <div className="relative z-10 mx-auto flex w-full max-w-[448px] flex-col items-center gap-[11.3px] px-4 text-center md:hidden">
         <h1 className="text-[30px] font-semibold leading-[37.5px] tracking-[-0.75px] text-white">
           <span className="block">
-            Style That{" "}
+            {currentSlide.line1Prefix}
             <span className="font-normal italic text-[#2dd4bf] underline decoration-[#0d9488]/40 decoration-[3px] decoration-wavy underline-offset-4">
-              Speaks
+              {currentSlide.line1Accent}
             </span>
-            ,
+            {currentSlide.line1Suffix}
           </span>
-          <span className="block">Elegance That Lasts.</span>
+          <span className="block">{currentSlide.line2}</span>
         </h1>
 
         <p className="px-2 text-[12px] leading-[19.5px] text-[#cbd5e1]/90">
-          Discover bespoke three-piece suits, artisanal sarees, and contemporary
-          haute couture curated for festive celebrations across Bangladesh.
+          {currentSlide.subtitle}
         </p>
 
         <div className="flex w-full flex-wrap items-center justify-center gap-3 py-[12.7px]">
           <Button
             as="a"
             className="!h-auto !min-w-[136px] !max-w-[172px] !flex-1 !rounded-full !bg-[#0d6970] !px-4 !py-[10px] !text-[12px] !font-semibold !leading-4 !tracking-[0.3px] text-white !shadow-[0_4px_6px_-1px_#042f2e,0_2px_4px_-2px_#042f2e]"
-            href="#shop"
+            href={currentSlide.primaryCta.href}
             variant="primary"
           >
-            Shop Now
+            {currentSlide.primaryCta.label}
             <Image
               src="/images/shop-arrow.svg"
               alt=""
@@ -116,10 +164,10 @@ export default function HeroSection() {
           <Button
             as="a"
             className="!h-auto !min-w-[136px] !max-w-[174px] !flex-1 !rounded-full !border !border-white/20 !bg-white/10 !px-[17px] !py-[11px] !text-[12px] !font-medium !leading-4 !tracking-[0.3px] !text-white !backdrop-blur-[4px] hover:!bg-white/20"
-            href="#new-arrivals"
+            href={currentSlide.secondaryCta.href}
             variant="glass"
           >
-            Explore Runway
+            {currentSlide.secondaryCta.label}
             <Image
               src="/images/sparkle.svg"
               alt=""
@@ -201,29 +249,27 @@ export default function HeroSection() {
         <div className="absolute inset-y-[118px] left-0 right-0 flex flex-col justify-center px-4 sm:left-[7%] sm:right-[12%] sm:px-6 md:inset-y-[125px] md:left-[8.55%] md:right-[18%] md:px-8 xl:inset-[125px_34%_59px_5.5%] xl:px-[42.949px]">
           <h1 className="text-[clamp(1.625rem,4.4vw,60.129px)] font-semibold leading-[1.08] tracking-[-1.5032px] text-[#f9f9ff] xl:text-[60.129px]">
             <span className="block sm:whitespace-nowrap">
-              Style That{" "}
+              {currentSlide.line1Prefix}
               <span className="bg-gradient-to-r from-[#62d4ff] via-[#d3e4ff] to-[#0f93a9] bg-clip-text text-transparent">
-                Speaks
+                {currentSlide.line1Accent}
               </span>
-              ,
+              {currentSlide.line1Suffix}
             </span>
-            <span className="block sm:whitespace-nowrap">Elegance That Lasts.</span>
+            <span className="block sm:whitespace-nowrap">{currentSlide.line2}</span>
           </h1>
 
           <p className="mt-[17.18px] max-w-[550px] text-sm leading-[1.55] text-[#c0c7d4] sm:text-base md:text-lg xl:text-[19.327px] xl:leading-[30.065px]">
-            Discover bespoke three-piece suits, artisanal sarees, and
-            contemporary haute couture curated for festive celebrations
-            across Bangladesh.
+            {currentSlide.subtitle}
           </p>
 
           <div className="mt-[17.18px] flex flex-wrap items-center gap-2 pt-1">
             <Button
               as="a"
               className="!h-auto !rounded-full !bg-gradient-to-b !from-[#11414e] !to-[#0f718c] !px-[25.77px] !py-[12px] !text-[15px] !font-normal !leading-[25.77px] text-white drop-shadow-[0_12.885px_17.18px_rgba(8,120,209,0.28)] xl:!py-[17.18px] xl:!text-[17.18px]"
-              href="#shop"
+              href={currentSlide.primaryCta.href}
               variant="primary"
             >
-              Shop Now
+              {currentSlide.primaryCta.label}
               <Image
                 src="/images/shop-arrow.svg"
                 alt=""
@@ -235,10 +281,10 @@ export default function HeroSection() {
             <Button
               as="a"
               className="!h-auto !rounded-full !border-0 !bg-white/20 !px-[25.77px] !py-[12px] !text-[15px] !font-normal !leading-[25.77px] !text-[#f9f9ff] !backdrop-blur-[25.77px] hover:!bg-white/30 xl:!py-[17.18px] xl:!text-[17.18px]"
-              href="#new-arrivals"
+              href={currentSlide.secondaryCta.href}
               variant="glass"
             >
-              Explore Runway
+              {currentSlide.secondaryCta.label}
               <Image
                 src="/images/sparkle.svg"
                 alt=""
