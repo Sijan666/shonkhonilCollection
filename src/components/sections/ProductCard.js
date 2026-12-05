@@ -5,6 +5,10 @@ export default function ProductCard({
   product,
   icons,
   variant = "featured",
+  isWishlisted = false,
+  onToggleWishlist,
+  isAdded = false,
+  onAddToCart,
 }) {
   const cardPadding =
     variant === "featured" ? "p-2" : "px-2 pt-2 pb-[14px]";
@@ -28,10 +32,20 @@ export default function ProductCard({
           {product.badge}
         </span>
         <Button
-          aria-label={`Add ${product.title} to wishlist`}
+          aria-label={
+            isWishlisted
+              ? `Remove ${product.title} from wishlist`
+              : `Add ${product.title} to wishlist`
+          }
+          aria-pressed={isWishlisted}
           variant="ghost"
           size="sm"
-          className="!absolute !top-3 !right-3 !size-9 !rounded-full !bg-[rgba(255,255,255,0.9)] !p-0 !text-[#091b36] shadow-[0_1px_2px_rgba(0,0,0,0.05)] backdrop-blur-[12px]"
+          onClick={onToggleWishlist}
+          className={`!absolute !top-3 !right-3 !size-9 !rounded-full !p-0 shadow-[0_1px_2px_rgba(0,0,0,0.05)] backdrop-blur-[12px] ${
+            isWishlisted
+              ? "!bg-[#ffe4e8] !text-[#ba1a1a] ring-1 ring-[#ba1a1a]/30"
+              : "!bg-[rgba(255,255,255,0.9)] !text-[#091b36]"
+          }`}
         >
           <Image
             src={icons.wishlist}
@@ -39,6 +53,7 @@ export default function ProductCard({
             width={15}
             height={14}
             className="shrink-0"
+            style={{ width: "auto", height: "auto" }}
           />
         </Button>
       </div>
@@ -57,6 +72,7 @@ export default function ProductCard({
               width={12}
               height={11}
               className="shrink-0"
+              style={{ width: "auto", height: "auto" }}
             />
             <span className="font-bold text-[#091b36]">{product.rating}</span>
             <span className="text-[#717783]">{product.reviews}</span>
@@ -86,7 +102,10 @@ export default function ProductCard({
         <Button
           variant="primary"
           size="sm"
-          className="!h-10 !w-full !rounded-full !bg-[#2796b4] !px-0 !py-1 !text-[14px] !font-semibold !text-white !shadow-[0_1px_1px_rgba(0,0,0,0.05)]"
+          onClick={onAddToCart}
+          className={`!h-10 !w-full !rounded-full !px-0 !py-1 !text-[14px] !font-semibold !text-white !shadow-[0_1px_1px_rgba(0,0,0,0.05)] ${
+            isAdded ? "!bg-[#0f718c]" : "!bg-[#2796b4]"
+          }`}
         >
           <Image
             src={icons.cart}
@@ -94,8 +113,9 @@ export default function ProductCard({
             width={11}
             height={14}
             className="shrink-0"
+            style={{ width: "auto", height: "auto" }}
           />
-          Add to Cart
+          {isAdded ? "Added to Cart ✓" : "Add to Cart"}
         </Button>
       </div>
     </article>
