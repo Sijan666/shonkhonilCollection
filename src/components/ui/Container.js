@@ -1,0 +1,17 @@
+export function Container({
+  children,
+  className = "",
+  as: Component = "div",
+  ...props
+}) {
+  return (
+    <Component
+      {...props}
+      className={`mx-auto w-full max-w-296 px-4 sm:px-6 lg:px-8 ${className}`}
+    >
+      {children}
+    </Component>
+  );
+}
+
+export default Container;
