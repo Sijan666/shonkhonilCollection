@@ -4,41 +4,76 @@ import inter from "../ui/inter";
 
 const galleryItems = [
   {
-    image: "/images/sections/featured-1.png",
-    alt: "A model wearing an embroidered teal ensemble",
+    image: "/images/sections/insta-1.png",
+    alt: "ShonkHonil runway showcase look 1",
     position: "left-[-64.69%] top-0 h-full w-[229.38%]",
   },
   {
-    image: "/images/categories/bags.jpg",
-    alt: "A ShonkHonil gift box and festive stationery",
+    image: "/images/sections/insta-2.png",
+    alt: "ShonkHonil runway showcase look 2",
     position: "left-[-64.69%] top-0 h-full w-[229.38%]",
   },
   {
-    image: "/images/sections/featured-6.png",
-    alt: "A model walking in a fashion show",
+    image: "/images/sections/insta-3.png",
+    alt: "ShonkHonil runway showcase look 3",
     position: "left-[-61.89%] top-0 h-full w-[223.77%]",
   },
   {
-    image: "/images/categories/jewellery-craft.png",
-    alt: "Artisan embroidery in progress",
+    image: "/images/sections/insta-4.png",
+    alt: "ShonkHonil runway showcase look 4",
     position: "left-[-61.88%] top-0 h-full w-[223.77%]",
   },
   {
-    image: "/images/categories/western-wear.jpg",
-    alt: "A model in a contemporary turquoise outfit",
+    image: "/images/sections/insta-5.png",
+    alt: "ShonkHonil runway showcase look 5",
     position: "left-[-61.89%] top-0 h-full w-[223.77%]",
   },
 ];
 
 export default function InstaGallery() {
   return (
-    <Container
-      as="section"
-      className={`${inter} pt-2 !px-3 sm:!px-4 lg:!px-0`}
-      id="instagram-gallery"
-    >
+    <>
+      {/* Mobile Layout (< 768px) */}
+      <section
+        className="flex w-full flex-col items-start gap-[12px] bg-[#f8fafc] px-[14px] py-[24px] md:hidden"
+        id="instagram-gallery-mobile"
+      >
+        <header className="flex w-full flex-col items-start">
+          <h2 className="w-full break-words text-center text-[14px] font-bold leading-[20px] text-[#0f172a]">
+            Follow Our Style @shonkhonil_collection
+          </h2>
+          <p className="w-full break-words text-center text-[10px] font-normal leading-[15px] text-[#64748b]">
+            Tag us in your festive moments to be featured on our official runway
+            feed.
+          </p>
+        </header>
+
+        <div className="grid w-full grid-cols-3 gap-[6px] overflow-hidden rounded-[12px]">
+          {[...galleryItems, galleryItems[0]].map((item, index) => (
+            <div
+              className="relative aspect-square min-w-0 overflow-hidden bg-[#e2e8f0]"
+              key={`${item.image}-${index}`}
+            >
+              <Image
+                src={item.image}
+                alt={item.alt}
+                fill
+                sizes="(max-width: 768px) 33vw, 20vw"
+                className="object-cover"
+              />
+            </div>
+          ))}
+        </div>
+      </section>
+
+      {/* Tablet & Desktop Layout (>= 768px) */}
+      <Container
+        as="section"
+        className={`${inter} hidden pt-2 !px-3 sm:!px-4 md:block lg:!px-0`}
+        id="instagram-gallery"
+      >
       <header className="mb-4">
-        <h2 className="text-[clamp(28px,3.3vw,40px)] font-semibold leading-[1.2] text-[#091b36]">
+        <h2 className="break-words text-[clamp(24px,3.3vw,40px)] font-semibold leading-[1.2] text-[#091b36]">
           Follow Our Style @shonkhonil_collection
         </h2>
         <p className="text-[16px] leading-6 text-[#404752]">
@@ -64,7 +99,8 @@ export default function InstaGallery() {
             />
           </div>
         ))}
-      </div>
-    </Container>
+        </div>
+      </Container>
+    </>
   );
 }
