@@ -9,6 +9,7 @@ import ProductCard from "./ProductCard";
 
 const products = [
   {
+    slug: "velvet-zari-party-ensemble",
     badge: "★ 5.0 Rated",
     badgeClass: "bg-[#005fa8] text-white",
     category: "Velvet Edit",
@@ -21,6 +22,7 @@ const products = [
     imagePosition: "left-[-72.34%] top-0 h-full w-[244.68%]",
   },
   {
+    slug: "pastel-chikankari-kurti",
     badge: "Top Choice",
     badgeClass: "bg-[#5d4dbd] text-white",
     category: "Chikankari",
@@ -32,6 +34,7 @@ const products = [
     imagePosition: "left-[-72.34%] top-0 h-full w-[244.68%]",
   },
   {
+    slug: "digital-print-lawn-3-piece",
     badge: "Fast Selling",
     badgeClass: "bg-[#006581] text-white",
     category: "Summer Lawn",
@@ -44,6 +47,7 @@ const products = [
     imagePosition: "left-[-69.35%] top-0 h-full w-[238.69%]",
   },
   {
+    slug: "banarasi-georgette-saree",
     badge: "Heirloom",
     badgeClass: "bg-[#091b36] text-white",
     category: "Heritage Saree",

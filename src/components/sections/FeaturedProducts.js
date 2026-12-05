@@ -19,6 +19,7 @@ const filters = [
 
 const products = [
   {
+    slug: "embroidered-premium-three-piece",
     badge: "Best Seller",
     badgeClass: "bg-[rgba(9,27,54,0.8)] text-[#f9f9ff]",
     category: "Three-Piece",
@@ -33,6 +34,7 @@ const products = [
       "left-[-9.45%] top-[-7.61%] h-[146.82%] w-[109.35%]",
   },
   {
+    slug: "elegant-lawn-three-piece",
     badge: "New",
     badgeClass: "bg-[#0878d1] text-white",
     category: "Summer Lawn",
@@ -44,6 +46,7 @@ const products = [
     imagePosition: "left-[-69.35%] top-0 h-full w-[238.69%]",
   },
   {
+    slug: "graceful-pakistani-silk-suit",
     badge: "Trending",
     badgeClass: "bg-[#0878d1] text-white",
     category: "Pakistani",
@@ -57,6 +60,7 @@ const products = [
     imagePosition: "left-[-72.34%] top-0 h-full w-[244.68%]",
   },
   {
+    slug: "royal-embroidered-kurti",
     badge: "Hot",
     badgeClass: "bg-[#ffdad6] text-[#93000a]",
     category: "Kurti",
@@ -68,6 +72,7 @@ const products = [
     imagePosition: "left-[-72.34%] top-0 h-full w-[244.68%]",
   },
   {
+    slug: "premium-chiffon-festive-saree",
     badge: "Limited",
     badgeClass: "bg-[#333d4c] text-white",
     category: "Saree",
@@ -81,6 +86,7 @@ const products = [
     imagePosition: "left-[-69.35%] top-0 h-full w-[238.69%]",
   },
   {
+    slug: "classic-cotton-three-piece",
     badge: "Restocked",
     badgeClass: "bg-[#333d4c] text-white",
     category: "Daily Wear",
@@ -92,6 +98,7 @@ const products = [
     imagePosition: "left-[-69.35%] top-0 h-full w-[238.69%]",
   },
   {
+    slug: "luxury-organza-party-wear",
     badge: "-17%",
     badgeClass: "bg-[#ba1a1a] text-white",
     category: "Festive",
@@ -105,6 +112,7 @@ const products = [
     imagePosition: "left-[-69.35%] top-0 h-full w-[238.69%]",
   },
   {
+    slug: "dhakai-muslin-floral-saree",
     badge: "Popular",
     badgeClass: "bg-[#0878d1] text-white",
     category: "Traditional",
