@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Container from "../ui/Container";
 import inter from "../ui/inter";
 
@@ -111,16 +112,155 @@ function FooterLinkGroup({ title, links }) {
 
 export default function Footer() {
   return (
-    <footer
-      className={`${inter} bg-[#0b283b] pt-10 pb-6`}
-      id="footer"
-    >
-      <Container className="!max-w-[1280px] !px-4 sm:!px-6 lg:!px-12">
-        <div className="grid min-h-[232px] grid-cols-1 gap-8 sm:grid-cols-2 lg:grid-cols-5 lg:gap-6">
-          <div className="flex min-w-0 flex-col items-start gap-4 sm:col-span-2 lg:pr-6">
-            <div className="text-[24px] font-bold leading-8 tracking-[-0.6px] text-[#f9f9ff]">
-              Shonk<span className="text-[#62d4ff]">Honil</span>
+    <>
+      {/* Mobile Layout (< 768px) */}
+      <footer
+        className="flex w-full flex-col items-start border-t border-[#1e293b] bg-[#070d13] px-[16px] pt-[33px] pb-[64px] md:hidden"
+        id="footer-mobile"
+      >
+        <div className="flex w-full flex-col items-start gap-[24px]">
+          <div className="flex w-full flex-col items-start gap-[4px]">
+            <div className="flex w-full items-center">
+              <Image
+                src="/images/logo.png"
+                alt="ShonkHonil"
+                width={64}
+                height={36}
+                className="h-[36.019px] w-[64px] shrink-0 object-cover"
+              />
             </div>
+            <p className="w-full break-words text-[11px] font-medium leading-[16px] text-[#cbd5e1]">
+              Fashion that speaks for you
+            </p>
+            <p className="w-full break-words pt-[3.375px] text-[11px] font-light leading-[17.88px] text-[#94a3b8]">
+              Handcrafted Bangladeshi heirloom weaves, bespoke jamdani
+              silhouettes, and international haute couture tailoring engineered
+              for discerning connoisseurs worldwide.
+            </p>
+            <div className="flex w-full items-center gap-[12px] pt-[7.99px]">
+              {[
+                ["Facebook", "facebook"],
+                ["Instagram", "instagram"],
+                ["YouTube", "youtube"],
+                ["TikTok", "tiktok"],
+              ].map(([label, icon]) => (
+                <a
+                  aria-label={label}
+                  className="flex size-[28px] shrink-0 items-center justify-center rounded-full bg-[rgba(255,255,255,0.1)] text-white"
+                  href="#footer-mobile"
+                  key={label}
+                >
+                  <FooterIcon
+                    className={
+                      icon === "instagram"
+                        ? "size-[10.5px] shrink-0"
+                        : "size-[12px] shrink-0"
+                    }
+                    name={icon}
+                  />
+                </a>
+              ))}
+            </div>
+          </div>
+
+          <div className="flex w-full items-start justify-center gap-[16px] border-t border-[rgba(30,41,59,0.8)] pt-[17px]">
+            <div className="flex min-w-0 flex-1 flex-col items-start gap-[8px]">
+              <h2 className="w-full break-words text-[11px] font-semibold uppercase leading-[16px] tracking-[0.55px] text-white">
+                QUICK LINKS
+              </h2>
+              <ul className="flex w-full flex-col items-start gap-[6px]">
+                {quickLinks.map(([label, href]) => (
+                  <li className="w-full" key={label}>
+                    <a
+                      className="block w-full break-words text-[11px] font-normal leading-[16px] text-[#94a3b8]"
+                      href={href}
+                    >
+                      {label}
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </div>
+
+            <div className="flex min-w-0 flex-1 flex-col items-start gap-[8px]">
+              <h2 className="w-full break-words text-[11px] font-semibold uppercase leading-[16px] tracking-[0.55px] text-white">
+                CUSTOMER CARE
+              </h2>
+              <ul className="flex w-full flex-col items-start gap-[6px]">
+                {customerCareLinks.map((label) => (
+                  <li className="w-full" key={label}>
+                    <a
+                      className="block w-full break-words text-[11px] font-normal leading-[16px] text-[#94a3b8]"
+                      href="#why-choose-shonkhonil"
+                    >
+                      {label}
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </div>
+
+          <div className="flex w-full flex-col items-start gap-[6px] border-t border-[rgba(30,41,59,0.8)] pt-[17px]">
+            <h2 className="w-full break-words text-[11px] font-semibold uppercase leading-[16px] tracking-[0.55px] text-white">
+              CONTACT ATELIER
+            </h2>
+            <address className="flex w-full flex-col items-start gap-[6px] text-[11px] font-normal not-italic leading-[16px] text-[#94a3b8]">
+              <p className="flex items-center gap-[8px]">
+                <FooterIcon className="size-[12px] shrink-0 text-[#62d4ff]" name="pin" />
+                <span className="break-words">Road 11, Banani, Dhaka-1213, Bangladesh</span>
+              </p>
+              <a className="flex items-center gap-[8px]" href="tel:+8801700000000">
+                <FooterIcon className="size-[12px] shrink-0 text-[#62d4ff]" name="phone" />
+                <span>+880 1700-000000</span>
+              </a>
+              <a
+                className="flex items-center gap-[8px] break-all"
+                href="mailto:concierge@shonkhonil.com"
+              >
+                <FooterIcon className="size-[12px] shrink-0 text-[#62d4ff]" name="mail" />
+                <span>concierge@shonkhonil.com</span>
+              </a>
+              <p className="flex items-center gap-[8px]">
+                <FooterIcon className="size-[12px] shrink-0 text-[#62d4ff]" name="clock" />
+                <span>Sat - Thu: 10:00 AM - 9:00 PM</span>
+              </p>
+            </address>
+          </div>
+
+          <div className="flex w-full flex-col items-start gap-[8px] border-t border-[rgba(30,41,59,0.8)] pt-[17px]">
+            <p className="w-full break-words text-[10px] font-normal leading-[16px] text-[#64748b]">
+              © 2026 ShonkHonil Collection. All rights reserved.
+            </p>
+            <nav
+              aria-label="Legal"
+              className="flex flex-wrap items-center gap-x-[12px] gap-y-1 text-[10px] font-normal leading-[16px] text-[#64748b]"
+            >
+              <a href="#footer-mobile">Privacy Notice</a>
+              <span aria-hidden="true">•</span>
+              <a href="#footer-mobile">Terms of Service</a>
+              <span aria-hidden="true">•</span>
+              <a href="#footer-mobile">Artisan Heritage Guarantee</a>
+            </nav>
+          </div>
+        </div>
+      </footer>
+
+      {/* Tablet & Desktop Layout (>= 768px) */}
+      <footer
+        className={`${inter} hidden mt-[38px] bg-[#0b283b] pt-10 pb-6 md:block`}
+        id="footer"
+      >
+        <Container className="!max-w-[1280px] !px-4 sm:!px-6 lg:!px-12">
+          <div className="grid min-h-[232px] grid-cols-1 gap-8 sm:grid-cols-2 lg:grid-cols-5 lg:gap-6">
+            <div className="flex min-w-0 flex-col items-start gap-4 sm:col-span-2 lg:pr-6">
+              <Image
+                src="/images/logo.png"
+                alt="ShonkHonil"
+                width={64}
+                height={36}
+                className="h-[36px] w-[64px] shrink-0 object-contain"
+              />
             <p className="text-[24px] font-medium leading-8 text-[#d6e3ff]">
               Fashion that speaks for you
             </p>
@@ -201,7 +341,8 @@ export default function Footer() {
             <a href="#footer">Artisan Heritage Guarantee</a>
           </nav>
         </div>
-      </Container>
-    </footer>
+        </Container>
+      </footer>
+    </>
   );
 }
