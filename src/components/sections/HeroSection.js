@@ -4,7 +4,6 @@ import Image from "next/image";
 import { useState } from "react";
 import Button from "../ui/Button";
 import Container from "../ui/Container";
-import Navbar from "./Navbar";
 
 function SocialProof() {
   return (
@@ -67,7 +66,7 @@ export default function HeroSection() {
   return (
     <section
       aria-label="Featured collection"
-      className="relative isolate h-[650px] w-full overflow-hidden rounded-b-[50px] bg-[#091b36] shadow-[0_4px_34.8px_rgba(0,0,0,0.58),0_24px_60px_-15px_rgba(9,27,54,0.18)]"
+      className="relative isolate overflow-hidden rounded-b-[30px] bg-[#091b36] pb-10 pt-[130px] shadow-[0_4px_34.8px_rgba(0,0,0,0.58),0_24px_60px_-15px_rgba(9,27,54,0.18)] md:h-[650px] md:rounded-b-[50px] md:py-0"
       id="hero"
     >
       <Image
@@ -78,21 +77,137 @@ export default function HeroSection() {
         sizes="100vw"
         className="object-cover object-center"
       />
-      <div className="absolute inset-0 bg-[linear-gradient(90deg,rgba(9,27,54,0.95)_0%,rgba(9,27,54,0.7)_50%,rgba(9,27,54,0)_100%)]" />
+      <div className="absolute inset-0 bg-[linear-gradient(246.86deg,rgba(9,16,22,0.68)_56.35%,rgba(9,16,22,0.68)_75.79%,rgba(9,16,22,0.88)_89.17%)] md:bg-[linear-gradient(90deg,rgba(9,27,54,0.95)_0%,rgba(9,27,54,0.7)_50%,rgba(9,27,54,0)_100%)]" />
 
-      <Container className="relative z-10 h-full">
-        <Navbar />
+      {/* Mobile Hero Content (< 768px) */}
+      <div className="relative z-10 mx-auto flex w-full max-w-[448px] flex-col items-center gap-[11.3px] px-4 text-center md:hidden">
+        <h1 className="text-[30px] font-semibold leading-[37.5px] tracking-[-0.75px] text-white">
+          <span className="block">
+            Style That{" "}
+            <span className="font-normal italic text-[#2dd4bf] underline decoration-[#0d9488]/40 decoration-[3px] decoration-wavy underline-offset-4">
+              Speaks
+            </span>
+            ,
+          </span>
+          <span className="block">Elegance That Lasts.</span>
+        </h1>
 
+        <p className="px-2 text-[12px] leading-[19.5px] text-[#cbd5e1]/90">
+          Discover bespoke three-piece suits, artisanal sarees, and contemporary
+          haute couture curated for festive celebrations across Bangladesh.
+        </p>
+
+        <div className="flex w-full flex-wrap items-center justify-center gap-3 py-[12.7px]">
+          <Button
+            as="a"
+            className="!h-auto !min-w-[136px] !max-w-[172px] !flex-1 !rounded-full !bg-[#0d6970] !px-4 !py-[10px] !text-[12px] !font-semibold !leading-4 !tracking-[0.3px] text-white !shadow-[0_4px_6px_-1px_#042f2e,0_2px_4px_-2px_#042f2e]"
+            href="#shop"
+            variant="primary"
+          >
+            Shop Now
+            <Image
+              src="/images/shop-arrow.svg"
+              alt=""
+              width={10}
+              height={10}
+              className="h-[10px] w-[10px] shrink-0 object-contain"
+            />
+          </Button>
+          <Button
+            as="a"
+            className="!h-auto !min-w-[136px] !max-w-[174px] !flex-1 !rounded-full !border !border-white/20 !bg-white/10 !px-[17px] !py-[11px] !text-[12px] !font-medium !leading-4 !tracking-[0.3px] !text-white !backdrop-blur-[4px] hover:!bg-white/20"
+            href="#new-arrivals"
+            variant="glass"
+          >
+            Explore Runway
+            <Image
+              src="/images/sparkle.svg"
+              alt=""
+              width={11}
+              height={11}
+              className="h-[11px] w-[11px] shrink-0 object-contain"
+            />
+          </Button>
+        </div>
+
+        <div className="flex items-center gap-[10px] rounded-full border border-white/10 bg-black/40 px-[15px] py-[7px] shadow-[inset_0_2px_4px_0_rgba(0,0,0,0.05)]">
+          <div aria-label="Over 10,000 customers" className="flex items-center">
+            <span className="relative z-20 -mr-[6px] size-5 shrink-0 overflow-hidden rounded-full border border-[#14b8a6]">
+              <Image
+                src="/images/customer-1.png"
+                alt=""
+                width={40}
+                height={24}
+                className="h-full w-full object-cover"
+              />
+            </span>
+            <span className="relative z-10 -mr-[6px] size-5 shrink-0 overflow-hidden rounded-full border border-[#14b8a6]">
+              <Image
+                src="/images/customer-2.png"
+                alt=""
+                width={24}
+                height={40}
+                className="h-full w-full object-cover"
+              />
+            </span>
+            <span className="relative z-0 flex h-5 min-w-[21px] shrink-0 items-center justify-center rounded-full border border-[#14b8a6] bg-[#115e59] px-1 text-[8px] font-bold leading-3 text-[#99f6e4]">
+              +10k
+            </span>
+          </div>
+
+          <div className="flex flex-col items-start gap-[0.5px] text-left">
+            <div className="flex items-center gap-1">
+              <Image
+                src="/images/star.svg"
+                alt=""
+                width={9}
+                height={9}
+                className="h-[9px] w-[9px] shrink-0 object-contain"
+              />
+              <span className="text-[10px] font-bold leading-[12.5px] text-white">
+                4.9/5
+              </span>
+            </div>
+            <span className="text-[9px] leading-[11.25px] text-[#94a3b8]">
+              Trusted by 10,000+ patrons
+            </span>
+          </div>
+        </div>
+
+        <div
+          aria-label="Choose slide"
+          className="flex w-full items-center justify-center gap-[6px] pt-[8.7px]"
+          role="group"
+        >
+          {[0, 1, 2].map((slide) => (
+            <button
+              aria-label={`Go to slide ${slide + 1}`}
+              aria-pressed={activeSlide === slide}
+              className={`h-[6px] rounded-full transition-all ${
+                activeSlide === slide
+                  ? "w-5 bg-[#2796b4]"
+                  : "w-[6px] bg-white/30"
+              }`}
+              key={slide}
+              onClick={() => setActiveSlide(slide)}
+              type="button"
+            />
+          ))}
+        </div>
+      </div>
+
+      {/* Tablet & Desktop Hero Content (>= 768px) */}
+      <Container className="relative z-10 hidden h-full md:block">
         <div className="absolute inset-y-[118px] left-0 right-0 flex flex-col justify-center px-4 sm:left-[7%] sm:right-[12%] sm:px-6 md:inset-y-[125px] md:left-[8.55%] md:right-[18%] md:px-8 xl:inset-[125px_34%_59px_5.5%] xl:px-[42.949px]">
-          <h1 className="text-[clamp(1.75rem,4.4vw,60.129px)] font-semibold leading-[1.08] tracking-[-1.5032px] text-[#f9f9ff] xl:text-[60.129px]">
-            <span className="block whitespace-nowrap">
+          <h1 className="text-[clamp(1.625rem,4.4vw,60.129px)] font-semibold leading-[1.08] tracking-[-1.5032px] text-[#f9f9ff] xl:text-[60.129px]">
+            <span className="block sm:whitespace-nowrap">
               Style That{" "}
               <span className="bg-gradient-to-r from-[#62d4ff] via-[#d3e4ff] to-[#0f93a9] bg-clip-text text-transparent">
                 Speaks
               </span>
               ,
             </span>
-            <span className="block whitespace-nowrap">Elegance That Lasts.</span>
+            <span className="block sm:whitespace-nowrap">Elegance That Lasts.</span>
           </h1>
 
           <p className="mt-[17.18px] max-w-[550px] text-sm leading-[1.55] text-[#c0c7d4] sm:text-base md:text-lg xl:text-[19.327px] xl:leading-[30.065px]">
@@ -173,7 +288,7 @@ export default function HeroSection() {
 
       <div
         aria-label="Choose slide"
-        className="absolute bottom-6 left-1/2 z-20 flex -translate-x-1/2 items-center gap-1 rounded-full bg-white/15 px-4 py-1.5 backdrop-blur-[24px]"
+        className="absolute bottom-6 left-1/2 z-20 hidden -translate-x-1/2 items-center gap-1 rounded-full bg-white/15 px-4 py-1.5 backdrop-blur-[24px] md:flex"
         role="group"
       >
         {[0, 1, 2].map((slide) => (
