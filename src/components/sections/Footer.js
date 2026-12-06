@@ -76,7 +76,7 @@ const quickLinks = [
   ["Our Atelier Story", "/about"],
   ["Curated Runway", "/shop"],
   ["Editorial Journal", "/#collection-showcase"],
-  ["Privilege Club Offers", "/#promotion"],
+  ["Privilege Club Offers", "/offers"],
   ["Artisan Sustainability", "/about"],
 ];
 
@@ -123,7 +123,7 @@ export default function Footer() {
             <div className="flex w-full items-center">
               <Image
                 src="/images/logo.png"
-                alt="ShonkHonil"
+                alt="Shonkhonil"
                 width={64}
                 height={36}
                 className="h-[36.019px] w-[64px] shrink-0 object-cover"
@@ -230,7 +230,7 @@ export default function Footer() {
 
           <div className="flex w-full flex-col items-start gap-[8px] border-t border-[rgba(30,41,59,0.8)] pt-[17px]">
             <p className="w-full break-words text-[10px] font-normal leading-[16px] text-[#64748b]">
-              © 2026 ShonkHonil Collection. All rights reserved.
+              © 2026 Shonkhonil Collection. All rights reserved.
             </p>
             <nav
               aria-label="Legal"
@@ -256,7 +256,7 @@ export default function Footer() {
             <div className="flex min-w-0 flex-col items-start gap-4 sm:col-span-2 lg:pr-6">
               <Image
                 src="/images/logo.png"
-                alt="ShonkHonil"
+                alt="Shonkhonil"
                 width={64}
                 height={36}
                 className="h-[36px] w-[64px] shrink-0 object-contain"
@@ -330,7 +330,7 @@ export default function Footer() {
 
         <div className="mt-10 flex flex-col gap-4 border-t border-[rgba(32,49,77,0.6)] pt-[17px] sm:flex-row sm:items-center sm:justify-between">
           <p className="text-[14px] leading-5 text-[#717783]">
-            © 2026 ShonkHonil Collection. All rights reserved.
+            © 2026 Shonkhonil Collection. All rights reserved.
           </p>
           <nav
             aria-label="Legal"

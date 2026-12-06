@@ -10,10 +10,10 @@ import Container from "../ui/Container";
 const links = [
   ["Home", "/"],
   ["Shop", "/shop"],
-  ["New Arrivals", "/#new-arrivals"],
-  ["Offers", "/#offers"],
+  ["New Arrivals", "/new-arrivals"],
+  ["Offers", "/offers"],
   ["About", "/about"],
-  ["Contact", "/#contact"],
+  ["Contact", "/contact"],
 ];
 
 function SearchField({ className = "", scrolled = false }) {
@@ -33,6 +33,7 @@ function SearchField({ className = "", scrolled = false }) {
         className={`h-[13.5px] w-[17.5px] shrink-0 transition-[filter] duration-300 ${
           scrolled ? "brightness-0 invert" : ""
         }`}
+        style={{ width: "auto", height: "auto" }}
       />
       <input
         aria-label="Search"
@@ -96,8 +97,16 @@ function NavigationLinks({ onNavigate, mobile = false }) {
       {links.map(([label, href]) => {
         const isActive =
           (href === "/shop" && pathname.startsWith("/shop")) ||
+          (href === "/new-arrivals" && pathname === "/new-arrivals") ||
+          (href === "/offers" && pathname === "/offers") ||
           (href === "/about" && pathname === "/about") ||
-          (href === "/" && !pathname.startsWith("/shop") && pathname !== "/about");
+          (href === "/contact" && pathname === "/contact") ||
+          (href === "/" &&
+            !pathname.startsWith("/shop") &&
+            pathname !== "/new-arrivals" &&
+            pathname !== "/offers" &&
+            pathname !== "/about" &&
+            pathname !== "/contact");
         return (
           <Link
             className={
@@ -151,10 +160,10 @@ export default function Navbar() {
         >
           {/* Desktop Layout */}
           <div className="hidden w-full items-center justify-between gap-4 xl:flex">
-            <Link aria-label="ShonkHonil home" className="shrink-0" href="/">
+            <Link aria-label="Shonkhonil home" className="shrink-0" href="/">
               <Image
                 src="/images/logo.png"
-                alt="ShonkHonil"
+                alt="Shonkhonil"
                 width={102}
                 height={57}
                 className={`h-auto transition-all duration-300 ${
@@ -227,14 +236,14 @@ export default function Navbar() {
                 </button>
 
                 <Link
-                  aria-label="ShonkHonil home"
+                  aria-label="Shonkhonil home"
                   className="shrink-0"
                   href="#hero"
                   onClick={() => setMenuOpen(false)}
                 >
                   <Image
                     src="/images/logo.png"
-                    alt="ShonkHonil"
+                    alt="Shonkhonil"
                     width={102}
                     height={57}
                     className="h-auto w-16"
@@ -316,14 +325,14 @@ export default function Navbar() {
           {/* Tablet Layout (768px to <1280px) */}
           <div className="hidden w-full items-center md:flex xl:hidden">
             <Link
-              aria-label="ShonkHonil home"
+              aria-label="Shonkhonil home"
               className="shrink-0"
               href="#hero"
               onClick={() => setMenuOpen(false)}
             >
               <Image
                 src="/images/logo.png"
-                alt="ShonkHonil"
+                alt="Shonkhonil"
                 width={102}
                 height={57}
                 className="h-auto w-16 sm:w-[84px]"

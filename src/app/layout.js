@@ -18,7 +18,7 @@ const playfairFont = Playfair_Display({
 });
 
 export const metadata = {
-  title: "ShonkHonil — Heritage Fashion",
+  title: "Shonkhonil — Heritage Fashion",
   description: "Bespoke fashion and curated collections for celebrations across Bangladesh.",
 };
 

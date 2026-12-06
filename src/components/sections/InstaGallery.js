@@ -5,27 +5,27 @@ import inter from "../ui/inter";
 const galleryItems = [
   {
     image: "/images/sections/insta-1.png",
-    alt: "ShonkHonil runway showcase look 1",
+    alt: "Shonkhonil runway showcase look 1",
     position: "left-[-64.69%] top-0 h-full w-[229.38%]",
   },
   {
     image: "/images/sections/insta-2.png",
-    alt: "ShonkHonil runway showcase look 2",
+    alt: "Shonkhonil runway showcase look 2",
     position: "left-[-64.69%] top-0 h-full w-[229.38%]",
   },
   {
     image: "/images/sections/insta-3.png",
-    alt: "ShonkHonil runway showcase look 3",
+    alt: "Shonkhonil runway showcase look 3",
     position: "left-[-61.89%] top-0 h-full w-[223.77%]",
   },
   {
     image: "/images/sections/insta-4.png",
-    alt: "ShonkHonil runway showcase look 4",
+    alt: "Shonkhonil runway showcase look 4",
     position: "left-[-61.88%] top-0 h-full w-[223.77%]",
   },
   {
     image: "/images/sections/insta-5.png",
-    alt: "ShonkHonil runway showcase look 5",
+    alt: "Shonkhonil runway showcase look 5",
     position: "left-[-61.89%] top-0 h-full w-[223.77%]",
   },
 ];

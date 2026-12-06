@@ -36,6 +36,7 @@ export default function CollectionShowcase() {
               src="/images/sections/collection-editorial.png"
               alt="A model wearing an embroidered teal festive dress"
               fill
+              priority
               sizes="100vw"
               className="object-cover"
             />
@@ -138,6 +139,7 @@ export default function CollectionShowcase() {
             alt="A model wearing an embroidered teal festive dress"
             width={512}
             height={640}
+            priority
             sizes="(max-width: 1024px) 100vw, 50vw"
             className="absolute top-0 left-[-61.89%] h-full w-[223.78%] max-w-none"
           />

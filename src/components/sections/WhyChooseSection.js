@@ -50,7 +50,7 @@ export default function WhyChooseSection() {
             The Heritage Standard
           </p>
           <h2 className="text-[20px] font-bold leading-[28px] text-[#0f172a]">
-            Why Choose ShonkHonil?
+            Why Choose Shonkhonil?
           </h2>
           <p className="text-[12px] leading-4 text-[#64748b]">
             Everything you need for an uncompromisingly smooth and trusted
@@ -99,7 +99,7 @@ export default function WhyChooseSection() {
             The Heritage Standard
           </p>
           <h2 className="pt-0.5 text-center text-[clamp(28px,3.3vw,40px)] font-semibold leading-[1.2] text-[#091b36]">
-            Why Choose ShonkHonil?
+            Why Choose Shonkhonil?
           </h2>
           <p className="text-center text-[16px] leading-6 text-[#404752]">
             Everything you need for an uncompromisingly smooth and trusted

@@ -18,7 +18,7 @@ const testimonials = [
   },
   {
     quote:
-      '"Finding genuine pure lawn dresses online in Chittagong that match the studio photos used to be impossible. ShonkHonil delivers authentic, high-grade tailoring every single time."',
+      '"Finding genuine pure lawn dresses online in Chittagong that match the studio photos used to be impossible. Shonkhonil delivers authentic, high-grade tailoring every single time."',
     name: "Sadia Islam",
     location: "Khulshi, Chittagong • Verified Buyer",
     avatar: "/images/sections/testimonial-avatar-2.png",
