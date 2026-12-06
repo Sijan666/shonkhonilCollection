@@ -1,8 +1,8 @@
-# ShonkHonil — Heritage Fashion & Lifestyle Storefront
+# Shonkhonil — Heritage Fashion & Lifestyle Storefront
 
 ## Project Overview
 
-ShonkHonil is a responsive heritage fashion and lifestyle storefront built for curated clothing and celebration wear in Bangladesh. The experience combines category discovery, promotional campaigns, featured and bestselling products, customer testimonials, social discovery, and newsletter engagement in a polished single-page storefront.
+Shonkhonil is a responsive heritage fashion and lifestyle storefront built for curated clothing and celebration wear in Bangladesh. The experience combines category discovery, promotional campaigns, featured and bestselling products, customer testimonials, social discovery, and newsletter engagement in a polished single-page storefront.
 
 ## Tech Stack
 
