@@ -169,6 +169,7 @@ export default function AboutPage() {
                       width={20}
                       height={20}
                       className="size-5 shrink-0 object-contain"
+                      style={{ width: "auto", height: "auto" }}
                     />
                   </span>
                 </div>

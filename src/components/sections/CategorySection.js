@@ -135,6 +135,7 @@ export default function CategorySection() {
               width={9}
               height={8}
               className="h-2 w-[9px] shrink-0 object-contain"
+              style={{ width: "auto", height: "auto" }}
             />
           </Link>
         </div>
@@ -193,6 +194,7 @@ export default function CategorySection() {
             width={11}
             height={11}
             className="h-[10.667px] w-[10.667px]"
+            style={{ width: "auto", height: "auto" }}
           />
         </Link>
       </div>

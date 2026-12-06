@@ -236,6 +236,7 @@ export default function ProductPurchaseInfo({ product }) {
             width={18}
             height={18}
             className="size-[18px] shrink-0 object-contain"
+            style={{ width: "auto", height: "auto" }}
           />
           <span className="text-[11px] font-semibold leading-4 text-[#091b36]">
             Authentic Bangladeshi Handloom
@@ -249,6 +250,7 @@ export default function ProductPurchaseInfo({ product }) {
             width={18}
             height={18}
             className="size-[18px] shrink-0 object-contain"
+            style={{ width: "auto", height: "auto" }}
           />
           <span className="text-[11px] font-semibold leading-4 text-[#091b36]">
             Cash on Delivery Available
@@ -262,6 +264,7 @@ export default function ProductPurchaseInfo({ product }) {
             width={18}
             height={18}
             className="size-[18px] shrink-0 object-contain"
+            style={{ width: "auto", height: "auto" }}
           />
           <span className="text-[11px] font-semibold leading-4 text-[#091b36]">
             Easy 7-Day Exchange
