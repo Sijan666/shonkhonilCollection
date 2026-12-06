@@ -2,12 +2,13 @@ import Image from "next/image";
 import Link from "next/link";
 import Button from "@/components/ui/Button";
 import Container from "@/components/ui/Container";
+import PageBanner from "@/components/ui/PageBanner";
 import inter from "@/components/ui/inter";
 
 export const metadata = {
-  title: "About Us — ShonkHonil",
+  title: "About Us — Shonkhonil",
   description:
-    "Discover how ShonkHonil weaves Bangladeshi handloom heritage, Dhakai Jamdani, and contemporary haute couture into timeless silhouettes.",
+    "Discover how Shonkhonil weaves Bangladeshi handloom heritage, Dhakai Jamdani, and contemporary haute couture into timeless silhouettes.",
 };
 
 const metrics = [
@@ -44,19 +45,19 @@ const pillars = [
 const atelierGallery = [
   {
     src: "/images/sections/insta-1.png",
-    alt: "ShonkHonil ivory jamdani muslin craftsmanship",
+    alt: "Shonkhonil ivory jamdani muslin craftsmanship",
   },
   {
     src: "/images/sections/insta-2.png",
-    alt: "ShonkHonil luxury packaging and atelier finish",
+    alt: "Shonkhonil luxury packaging and atelier finish",
   },
   {
     src: "/images/sections/insta-3.png",
-    alt: "ShonkHonil festive runway couture silhouette",
+    alt: "Shonkhonil festive runway couture silhouette",
   },
   {
     src: "/images/sections/insta-4.png",
-    alt: "ShonkHonil handwoven textile detail",
+    alt: "Shonkhonil handwoven textile detail",
   },
 ];
 
@@ -66,80 +67,25 @@ export default function AboutPage() {
       className={`${inter} flex min-h-screen flex-col gap-12 overflow-x-clip bg-[#fdfdfd] pb-14 md:gap-16`}
     >
       {/* 1. Hero / Brand Story Banner */}
-      <section className="relative isolate overflow-hidden rounded-b-[28px] bg-[#091b36] pt-[124px] pb-10 text-white shadow-[0_12px_32px_rgba(9,27,54,0.16)] sm:pt-[132px] md:rounded-b-[40px] md:pt-[104px] md:pb-14 xl:pt-[124px]">
-        <div className="pointer-events-none absolute -top-24 -right-24 size-80 rounded-full bg-[#2796b4]/20 blur-3xl" />
-        <Container className="!px-3.5 md:!px-4 lg:!px-0">
-          <nav
-            aria-label="Breadcrumb"
-            className="mb-4 flex items-center gap-2 text-[12px] font-medium text-[#cbd5e1]"
-          >
-            <Link className="transition-colors hover:text-[#62d4ff]" href="/">
-              Home
-            </Link>
-            <span aria-hidden="true">/</span>
-            <span className="text-[#62d4ff]">About</span>
-          </nav>
-
-          <div className="grid grid-cols-1 items-center gap-8 lg:grid-cols-12 lg:gap-10">
-            <div className="flex min-w-0 flex-col gap-4 lg:col-span-7">
-              <span className="w-fit rounded-full border border-white/15 bg-white/10 px-3.5 py-1 text-[11px] font-semibold tracking-[1px] text-[#62d4ff] uppercase backdrop-blur-md">
-                Our Atelier Story
-              </span>
-              <h1 className="break-words text-[28px] font-bold leading-[1.18] tracking-[-0.6px] text-white sm:text-[38px] lg:text-[46px]">
-                Weaving Bangladeshi Heritage Into Timeless Couture
-              </h1>
-              <p className="max-w-2xl break-words text-[13px] leading-6 text-[#cbd5e1] sm:text-[15px]">
-                Born in Dhaka with a reverence for ancestral handlooms,
-                ShonkHonil bridges centuries-old Jamdani and Muslin artistry
-                with contemporary luxury tailoring for celebrations around the
-                world.
-              </p>
-              <div className="flex flex-wrap items-center gap-3 pt-1">
-                <Button
-                  as="a"
-                  className="!h-10 !rounded-full !bg-[#2796b4] !px-6 !text-[13px] !font-semibold !text-white"
-                  href="/shop"
-                  size="sm"
-                  variant="primary"
-                >
-                  Explore Collections
-                </Button>
-                <Link
-                  className="inline-flex h-10 items-center justify-center rounded-full border border-white/25 bg-white/10 px-6 text-[13px] font-semibold text-white transition-colors hover:bg-white/20"
-                  href="/#why-choose-shonkhonil"
-                >
-                  Why ShonkHonil
-                </Link>
-              </div>
-            </div>
-
-            <div className="lg:col-span-5">
-              <div className="relative aspect-[4/3] w-full overflow-hidden rounded-2xl border border-white/15 bg-[#0f222f] shadow-[0_20px_45px_rgba(0,0,0,0.35)]">
-                <Image
-                  src="/images/sections/collection-editorial.png"
-                  alt="ShonkHonil bespoke couture editorial showcase"
-                  fill
-                  priority
-                  sizes="(max-width: 1024px) 100vw, 480px"
-                  className="object-cover"
-                />
-              </div>
-            </div>
-          </div>
-        </Container>
-      </section>
+      <PageBanner
+        currentPage="About"
+        eyebrow="Our Atelier Story"
+        subtitle="Born in Dhaka with a reverence for ancestral handlooms, Shonkhonil bridges Jamdani and Muslin artistry with contemporary luxury tailoring."
+        title="Weaving Bangladeshi Heritage Into Timeless Couture"
+      />
 
       {/* 2. Our Craft & Heritage Split Section */}
       <section aria-labelledby="craft-heritage-heading">
         <Container className="!px-3.5 md:!px-4 lg:!px-0">
           <div className="grid grid-cols-1 items-center gap-8 lg:grid-cols-12 lg:gap-10">
             <div className="lg:col-span-5">
-              <div className="relative aspect-[4/5] w-full overflow-hidden rounded-2xl border border-[#e2e8f0] bg-[#f0f3ff] shadow-[0_16px_40px_-14px_rgba(9,27,54,0.14)]">
+              <div className="relative aspect-[4/3] w-full overflow-hidden rounded-2xl border border-[#e2e8f0] bg-[#0f222f] shadow-[0_16px_40px_-14px_rgba(9,27,54,0.14)]">
                 <Image
-                  src="/images/sections/promo-banner.png"
-                  alt="Handcrafted ShonkHonil festive ensemble"
+                  src="/images/sections/collection-editorial.png"
+                  alt="Shonkhonil bespoke couture editorial showcase"
                   fill
-                  sizes="(max-width: 1024px) 100vw, 460px"
+                  priority
+                  sizes="(max-width: 1024px) 100vw, 480px"
                   className="object-cover"
                 />
               </div>
@@ -160,7 +106,7 @@ export default function AboutPage() {
 
               <div className="flex flex-col gap-3 text-[13px] leading-6 text-[#404752] sm:text-[15px]">
                 <p>
-                  Every ShonkHonil creation starts at the loom—where master
+                  Every Shonkhonil creation starts at the loom—where master
                   weavers interlace fine cotton, silk, and metallic zari threads
                   by hand over weeks of patient devotion.
                 </p>
@@ -202,7 +148,7 @@ export default function AboutPage() {
               className="break-words text-[24px] font-bold leading-tight text-[#091b36] sm:text-[32px]"
               id="pillars-heading"
             >
-              Three Pillars of ShonkHonil Craftsmanship
+              Three Pillars of Shonkhonil Craftsmanship
             </h2>
           </div>
 

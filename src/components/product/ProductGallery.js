@@ -2,8 +2,7 @@
 
 import Image from "next/image";
 import { useState } from "react";
-import Button from "../ui/Button";
-import { SHOP_ICONS } from "../shop/shopData";
+import WishlistHeartButton from "../ui/WishlistHeartButton";
 
 export default function ProductGallery({
   product,
@@ -35,31 +34,12 @@ export default function ProductGallery({
           </span>
         )}
 
-        <Button
-          aria-label={
-            isWishlisted
-              ? `Remove ${product.title} from wishlist`
-              : `Add ${product.title} to wishlist`
-          }
-          aria-pressed={isWishlisted}
-          variant="ghost"
-          size="sm"
+        <WishlistHeartButton
+          className="absolute top-3 right-3 z-10"
+          isWishlisted={isWishlisted}
           onClick={onToggleWishlist}
-          className={`!absolute !top-3 !right-3 !z-10 !size-10 !rounded-full !p-0 shadow-[0_2px_8px_rgba(9,27,54,0.12)] backdrop-blur-[12px] ${
-            isWishlisted
-              ? "!bg-[#ffe4e8] !text-[#ba1a1a] ring-1 ring-[#ba1a1a]/30"
-              : "!bg-[rgba(255,255,255,0.92)] !text-[#091b36] hover:!bg-white"
-          }`}
-        >
-          <Image
-            src={SHOP_ICONS.wishlist}
-            alt=""
-            width={16}
-            height={15}
-            className="shrink-0"
-            style={{ width: "auto", height: "auto" }}
-          />
-        </Button>
+          title={product.title}
+        />
 
         {!product.inStock && (
           <div className="pointer-events-none absolute inset-x-0 bottom-0 bg-[#091b36]/80 px-4 py-2 text-center text-[12px] font-semibold tracking-wide text-white uppercase backdrop-blur-sm">

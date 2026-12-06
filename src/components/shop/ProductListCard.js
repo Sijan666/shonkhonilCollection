@@ -3,6 +3,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import Button from "../ui/Button";
+import WishlistHeartButton from "../ui/WishlistHeartButton";
 import { SHOP_ICONS } from "./shopData";
 
 export default function ProductListCard({
@@ -20,7 +21,7 @@ export default function ProductListCard({
       <div className="relative aspect-[4/5] w-full shrink-0 overflow-hidden rounded-xl bg-[#f0f3ff] sm:w-44 md:w-52">
         <Link
           aria-label={`View ${product.title}`}
-          className="block h-full w-full"
+          className="relative block h-full w-full"
           href={productHref}
         >
           <Image
@@ -28,7 +29,7 @@ export default function ProductListCard({
             alt={product.title}
             fill
             sizes="(max-width: 640px) 100vw, 208px"
-            className="object-cover transition-transform duration-500 group-hover:scale-[1.03]"
+            className="object-cover"
           />
         </Link>
         <span
@@ -36,34 +37,12 @@ export default function ProductListCard({
         >
           {product.badge}
         </span>
-        <Button
-          aria-label={
-            isWishlisted
-              ? `Remove ${product.title} from wishlist`
-              : `Add ${product.title} to wishlist`
-          }
-          aria-pressed={isWishlisted}
-          variant="ghost"
-          size="sm"
-          onClick={(e) => {
-            e.stopPropagation();
-            onToggleWishlist?.(e);
-          }}
-          className={`!absolute !top-3 !right-3 !z-10 !size-9 !rounded-full !p-0 shadow-[0_1px_2px_rgba(0,0,0,0.05)] backdrop-blur-[12px] ${
-            isWishlisted
-              ? "!bg-[#ffe4e8] !text-[#ba1a1a] ring-1 ring-[#ba1a1a]/30"
-              : "!bg-[rgba(255,255,255,0.9)] !text-[#091b36]"
-          }`}
-        >
-          <Image
-            src={SHOP_ICONS.wishlist}
-            alt=""
-            width={15}
-            height={14}
-            className="shrink-0"
-            style={{ width: "auto", height: "auto" }}
-          />
-        </Button>
+        <WishlistHeartButton
+          className="absolute top-3 right-3 z-10"
+          isWishlisted={isWishlisted}
+          onClick={onToggleWishlist}
+          title={product.title}
+        />
       </div>
 
       <div className="flex min-w-0 flex-1 flex-col justify-between gap-4 py-0.5">

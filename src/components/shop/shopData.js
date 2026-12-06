@@ -505,7 +505,7 @@ export function getProductRichDetails(product) {
         date: "1 month ago",
         verified: true,
         comment:
-          "True to size and arrived in signature ShonkHonil packaging within 3 days. Worth every taka.",
+          "True to size and arrived in signature Shonkhonil packaging within 3 days. Worth every taka.",
       },
       {
         id: "rev-3",

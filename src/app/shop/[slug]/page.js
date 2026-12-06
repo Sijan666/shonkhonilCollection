@@ -20,14 +20,14 @@ export async function generateMetadata({ params }) {
 
   if (!product) {
     return {
-      title: "Design Not Found — ShonkHonil",
+      title: "Design Not Found — Shonkhonil",
       description:
         "The requested couture piece could not be found in our current collection.",
     };
   }
 
   return {
-    title: `${product.title} — ShonkHonil`,
+    title: `${product.title} — Shonkhonil`,
     description: product.description,
   };
 }

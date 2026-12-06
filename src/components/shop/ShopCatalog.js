@@ -5,6 +5,7 @@ import { useMemo, useRef, useState } from "react";
 import ProductCard from "../sections/ProductCard";
 import Button from "../ui/Button";
 import Container from "../ui/Container";
+import PageBanner from "../ui/PageBanner";
 import inter from "../ui/inter";
 import FilterSidebar from "./FilterSidebar";
 import ProductListCard from "./ProductListCard";
@@ -360,37 +361,12 @@ export default function ShopCatalog() {
       className={`${inter} min-h-screen overflow-x-clip bg-[#fdfdfd] pb-12`}
     >
       {/* Luxury Breadcrumb Header Banner */}
-      <section className="relative isolate overflow-hidden rounded-b-[28px] bg-[#091b36] pt-[124px] pb-7 text-white shadow-[0_12px_32px_rgba(9,27,54,0.16)] sm:pt-[132px] md:rounded-b-[40px] md:pt-[104px] md:pb-9 xl:pt-[124px]">
-        <div className="pointer-events-none absolute -top-24 -right-24 size-72 rounded-full bg-[#2796b4]/20 blur-3xl" />
-        <Container className="!px-3.5 md:!px-4 lg:!px-0">
-          <nav
-            aria-label="Breadcrumb"
-            className="mb-2.5 flex items-center gap-2 text-[12px] font-medium text-[#cbd5e1]"
-          >
-            <Link className="transition-colors hover:text-[#62d4ff]" href="/">
-              Home
-            </Link>
-            <span aria-hidden="true">/</span>
-            <span className="text-[#62d4ff]">Shop</span>
-          </nav>
-
-          <div className="flex flex-col justify-between gap-3 sm:flex-row sm:items-end">
-            <div className="min-w-0">
-              <h1 className="break-words text-[26px] font-bold leading-tight tracking-[-0.5px] text-white sm:text-[34px] lg:text-[40px]">
-                All Collections
-              </h1>
-              <p className="mt-1 max-w-xl break-words text-[12px] leading-[18px] text-[#cbd5e1] sm:text-[14px] sm:leading-5">
-                Bespoke Bangladeshi heirloom weaves, summer lawn ensembles, and
-                festive couture crafted for timeless elegance.
-              </p>
-            </div>
-            <p className="w-fit shrink-0 rounded-full border border-white/15 bg-white/10 px-3.5 py-1.5 text-[11px] font-semibold text-[#e2e8f0] backdrop-blur-md sm:text-[12px]">
-              Showing {paginatedProducts.length} of {filteredProducts.length}{" "}
-              designs
-            </p>
-          </div>
-        </Container>
-      </section>
+      <PageBanner
+        currentPage="Shop"
+        eyebrow="Curated Collections"
+        subtitle="Bespoke Bangladeshi heirloom weaves, summer lawn ensembles, and festive couture crafted for timeless elegance."
+        title="All Collections"
+      />
 
       {/* Main Shop Content */}
       <Container className="mt-5 !px-3.5 sm:mt-7 md:!px-4 lg:!px-0">

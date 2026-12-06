@@ -43,7 +43,7 @@ export default function SizeGuideModal({ open, onClose }) {
               className="mt-0.5 text-[20px] font-bold leading-7 text-[#091b36]"
               id="size-guide-title"
             >
-              ShonkHonil Size Guide
+              Shonkhonil Size Guide
             </h2>
           </div>
           <button
