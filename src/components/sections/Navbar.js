@@ -2,8 +2,8 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { usePathname } from "next/navigation";
-import { useEffect, useState } from "react";
+import { usePathname, useRouter } from "next/navigation";
+import { useEffect, useRef, useState } from "react";
 import Button from "../ui/Button";
 import Container from "../ui/Container";
 
@@ -16,14 +16,16 @@ const links = [
   ["Contact", "/contact"],
 ];
 
-function SearchField({ className = "", scrolled = false }) {
+function SearchField({ className = "", scrolled = false, onSearch }) {
+  const [query, setQuery] = useState("");
   return (
-    <label
+    <form
       className={`flex h-10 items-center gap-2 rounded-full px-4 transition-colors ${
         scrolled
           ? "border border-white/15 bg-white/10 focus-within:border-[#01c0fb]/60 focus-within:bg-white/15"
           : "bg-[#f0f3ff]"
       } ${className}`}
+      onSubmit={(event) => { event.preventDefault(); onSearch(query); }}
     >
       <Image
         src="/images/search.svg"
@@ -37,6 +39,8 @@ function SearchField({ className = "", scrolled = false }) {
       />
       <input
         aria-label="Search"
+        value={query}
+        onChange={(event) => setQuery(event.target.value)}
         className={`min-w-0 flex-1 bg-transparent text-sm outline-none ${
           scrolled
             ? "text-white placeholder:text-white/60"
@@ -45,7 +49,7 @@ function SearchField({ className = "", scrolled = false }) {
         placeholder="Search haute couture..."
         type="search"
       />
-    </label>
+    </form>
   );
 }
 
@@ -129,8 +133,20 @@ function NavigationLinks({ onNavigate, mobile = false }) {
 }
 
 export default function Navbar() {
+  const router = useRouter();
   const [menuOpen, setMenuOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
+  const drawerRef = useRef(null);
+  const menuButtonRef = useRef(null);
+  const pathname = usePathname();
+
+  const submitSearch = (query) => {
+    const value = query.trim();
+    if (value) {
+      setMenuOpen(false);
+      router.push(`/shop?search=${encodeURIComponent(value)}`);
+    }
+  };
 
   useEffect(() => {
     const handleScroll = () => {
@@ -142,6 +158,26 @@ export default function Navbar() {
     window.addEventListener("scroll", handleScroll, { passive: true });
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
+
+  useEffect(() => { setMenuOpen(false); }, [pathname]);
+
+  useEffect(() => {
+    if (!menuOpen) return;
+    const priorOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    const handlePointer = (event) => {
+      if (drawerRef.current?.contains(event.target) || menuButtonRef.current?.contains(event.target)) return;
+      setMenuOpen(false);
+    };
+    const handleKey = (event) => { if (event.key === "Escape") setMenuOpen(false); };
+    document.addEventListener("pointerdown", handlePointer);
+    document.addEventListener("keydown", handleKey);
+    return () => {
+      document.body.style.overflow = priorOverflow;
+      document.removeEventListener("pointerdown", handlePointer);
+      document.removeEventListener("keydown", handleKey);
+    };
+  }, [menuOpen]);
 
   return (
     <header
@@ -160,7 +196,7 @@ export default function Navbar() {
         >
           {/* Desktop Layout */}
           <div className="hidden w-full items-center justify-between gap-4 xl:flex">
-            <Link aria-label="Shonkhonil home" className="shrink-0" href="/">
+            <Link aria-label="Shonkhonil Home" className="shrink-0" href="/">
               <Image
                 src="/images/logo.png"
                 alt="Shonkhonil"
@@ -176,33 +212,24 @@ export default function Navbar() {
             <NavigationLinks />
 
             <div className="flex shrink-0 items-center gap-2">
-              <SearchField className="w-[190px] shrink-0" scrolled={scrolled} />
-              <IconAction
-                label="Wishlist"
-                src="/images/wishlist.svg"
-                iconHeight={18}
-              />
-              <IconAction
-                label="Shopping cart"
-                src="/images/cart.svg"
-                iconWidth={16}
-                iconHeight={20}
-              />
+              <SearchField className="w-[190px] shrink-0" scrolled={scrolled} onSearch={submitSearch} />
+              <IconAction label="Wishlist" src="/images/wishlist.svg" iconHeight={18} onClick={(event) => event.preventDefault()} />
+              <IconAction label="Shopping cart" src="/images/cart.svg" iconWidth={16} iconHeight={20} onClick={(event) => event.preventDefault()} />
               <span
                 aria-hidden="true"
                 className="h-6 w-px shrink-0 bg-white/25"
               />
               <IconAction label="Profile" src="/images/profile.svg" />
-              <Link
+              <button
                 className={`flex h-8 shrink-0 items-center justify-center rounded-full px-4 text-sm font-semibold leading-5 transition-all ${
                   scrolled
                     ? "bg-white text-[#091b36] shadow-sm hover:bg-[#f0f3ff]"
                     : "bg-[#252525] text-white shadow-[0_4px_8px_rgba(9,27,54,0.12)]"
                 }`}
-                href="#login"
+                type="button"
               >
                 Login
-              </Link>
+              </button>
             </div>
           </div>
 
@@ -214,6 +241,7 @@ export default function Navbar() {
                   aria-controls="mobile-navigation"
                   aria-expanded={menuOpen}
                   aria-label={menuOpen ? "Close menu" : "Open menu"}
+                  ref={menuButtonRef}
                   className="flex size-9 shrink-0 items-center justify-center rounded-full text-white transition-colors hover:bg-white/10"
                   onClick={() => setMenuOpen((open) => !open)}
                   type="button"
@@ -236,9 +264,9 @@ export default function Navbar() {
                 </button>
 
                 <Link
-                  aria-label="Shonkhonil home"
+                  aria-label="Shonkhonil Home"
                   className="shrink-0"
-                  href="#hero"
+                  href="/"
                   onClick={() => setMenuOpen(false)}
                 >
                   <Image
@@ -256,7 +284,7 @@ export default function Navbar() {
                 <button
                   aria-label="Search collection"
                   className="flex size-8 shrink-0 items-center justify-center rounded-full text-white transition-colors hover:bg-white/10"
-                  onClick={() => setMenuOpen(true)}
+                  onClick={(event) => { event.stopPropagation(); setMenuOpen(false); document.getElementById("mobile-search-input")?.focus(); }}
                   type="button"
                 >
                   <Image
@@ -269,10 +297,11 @@ export default function Navbar() {
                   />
                 </button>
 
-                <Link
+                <button
                   aria-label="Wishlist"
+                  type="button"
+                  onClick={(event) => event.preventDefault()}
                   className="relative flex size-8 shrink-0 items-center justify-center rounded-full text-white transition-colors hover:bg-white/10"
-                  href="#featured-products"
                 >
                   <Image
                     src="/images/wishlist.svg"
@@ -282,12 +311,13 @@ export default function Navbar() {
                     className="max-h-[13px] max-w-[14px] shrink-0 object-contain"
                     style={{ width: "auto", height: "auto" }}
                   />
-                </Link>
+                </button>
 
-                <Link
+                <button
                   aria-label="Shopping cart"
+                  type="button"
+                  onClick={(event) => event.preventDefault()}
                   className="relative flex size-8 shrink-0 items-center justify-center rounded-full bg-[#0d6970] text-white drop-shadow-[0_1px_1px_rgba(0,0,0,0.05)] transition-colors hover:bg-[#0f7b83]"
-                  href="#featured-products"
                 >
                   <Image
                     src="/images/cart.svg"
@@ -297,7 +327,7 @@ export default function Navbar() {
                     className="max-h-3 max-w-[11px] shrink-0 object-contain"
                     style={{ width: "auto", height: "auto" }}
                   />
-                </Link>
+                </button>
               </div>
             </div>
 
@@ -313,7 +343,11 @@ export default function Navbar() {
                   style={{ width: "auto", height: "auto" }}
                 />
                 <input
+                  id="mobile-search-input"
                   aria-label="Search collection"
+                  onClick={(event) => { event.stopPropagation(); setMenuOpen(false); }}
+                  onChange={() => setMenuOpen(false)}
+                  onKeyDown={(event) => { event.stopPropagation(); if (event.key === "Enter") { event.preventDefault(); submitSearch(event.currentTarget.value); } }}
                   className="h-8 w-full rounded-full border border-white/15 bg-white/10 pl-[33px] pr-[13px] text-[12px] text-white outline-none placeholder:text-white/50 focus-visible:border-white/40"
                   placeholder="Search bespoke lawn, banarasi sarees, kurtis..."
                   type="search"
@@ -325,9 +359,9 @@ export default function Navbar() {
           {/* Tablet Layout (768px to <1280px) */}
           <div className="hidden w-full items-center md:flex xl:hidden">
             <Link
-              aria-label="Shonkhonil home"
+              aria-label="Shonkhonil Home"
               className="shrink-0"
-              href="#hero"
+              href="/"
               onClick={() => setMenuOpen(false)}
             >
               <Image
@@ -346,7 +380,7 @@ export default function Navbar() {
                 src="/images/search.svg"
                 iconWidth={18}
                 iconHeight={14}
-                onClick={() => setMenuOpen(true)}
+                onClick={(event) => { event.stopPropagation(); setMenuOpen(false); document.getElementById("mobile-search-input")?.focus(); }}
               />
               <IconAction
                 label="Wishlist"
@@ -393,16 +427,17 @@ export default function Navbar() {
             <div
               className="absolute left-0 right-0 top-full mt-2 flex flex-col gap-3 rounded-2xl border border-white/15 bg-black/90 p-3 text-white shadow-2xl backdrop-blur-xl xl:hidden"
               id="mobile-navigation"
+              ref={drawerRef}
             >
               <NavigationLinks mobile onNavigate={() => setMenuOpen(false)} />
-              <SearchField className="w-full" scrolled />
-              <Link
+              <SearchField className="w-full" scrolled onSearch={submitSearch} />
+              <button
                 className="rounded-full bg-white px-4 py-2 text-center text-sm font-semibold text-[#091b36]"
-                href="#login"
+                type="button"
                 onClick={() => setMenuOpen(false)}
               >
                 Login
-              </Link>
+              </button>
             </div>
           )}
         </nav>
