@@ -1,12 +1,12 @@
 "use client";
 
 import Link from "next/link";
-import { useState } from "react";
 import Container from "../ui/Container";
 import inter from "../ui/inter";
 import ProductDetailsTabs from "./ProductDetailsTabs";
 import ProductGallery from "./ProductGallery";
 import ProductPurchaseInfo from "./ProductPurchaseInfo";
+import RecentlyViewedProducts from "./RecentlyViewedProducts";
 import RelatedProducts from "./RelatedProducts";
 
 export default function ProductDetailView({
@@ -15,8 +15,6 @@ export default function ProductDetailView({
   details,
   relatedProducts,
 }) {
-  const [isWishlisted, setIsWishlisted] = useState(false);
-
   return (
     <main
       className={`${inter} min-h-screen overflow-x-clip bg-[#fdfdfd] pb-14`}
@@ -58,8 +56,6 @@ export default function ProductDetailView({
           <div className="min-w-0 lg:col-span-6">
             <ProductGallery
               gallery={gallery}
-              isWishlisted={isWishlisted}
-              onToggleWishlist={() => setIsWishlisted((prev) => !prev)}
               product={product}
             />
           </div>
@@ -72,6 +68,8 @@ export default function ProductDetailView({
         <ProductDetailsTabs details={details} product={product} />
 
         <RelatedProducts products={relatedProducts} />
+
+        <RecentlyViewedProducts currentSlug={product.slug} />
       </Container>
     </main>
   );

@@ -1,21 +1,56 @@
 "use client";
 
 import Image from "next/image";
-import { useState } from "react";
+import { useRouter } from "next/navigation";
+import { useEffect, useState } from "react";
 import Button from "../ui/Button";
 import { PRODUCT_SIZES, SHOP_ICONS } from "../shop/shopData";
 import SizeGuideModal from "./SizeGuideModal";
+import { useCart } from "@/context/CartContext";
+import { getCurrentSession } from "../auth/authStorage";
+import {
+  getProductReviewSummary,
+  readSavedProductReviews,
+} from "./reviewStorage";
+
+const RESTOCK_STORAGE_KEY = "shonkhonil-restock-alerts";
 
 function parseNumericPrice(priceStr) {
   return Number(String(priceStr || "").replace(/[^\d]/g, "")) || 0;
 }
 
 export default function ProductPurchaseInfo({ product }) {
+  const router = useRouter();
+  const { addToCart } = useCart();
   const [selectedSize, setSelectedSize] = useState("M");
+  const [selectedColor, setSelectedColor] = useState(() => {
+    const firstColor = product.colors?.[0];
+    return typeof firstColor === "string" ? firstColor : firstColor?.name || "";
+  });
   const [quantity, setQuantity] = useState(1);
   const [isAdded, setIsAdded] = useState(false);
-  const [buyNowFeedback, setBuyNowFeedback] = useState(false);
+  const [actionNotice, setActionNotice] = useState("");
+  const [reviewSummary, setReviewSummary] = useState(() => ({
+    rating: Number(product.rating),
+    count: Number.parseInt(String(product.reviews).replace(/[^\d]/g, ""), 10) || 0,
+  }));
   const [sizeGuideOpen, setSizeGuideOpen] = useState(false);
+
+  useEffect(() => {
+    const syncReviewSummary = () => {
+      const savedReviews = readSavedProductReviews(product.slug);
+      setReviewSummary(getProductReviewSummary(product, savedReviews));
+    };
+
+    syncReviewSummary();
+    window.addEventListener("storage", syncReviewSummary);
+    window.addEventListener("shonkhonil-reviews-change", syncReviewSummary);
+
+    return () => {
+      window.removeEventListener("storage", syncReviewSummary);
+      window.removeEventListener("shonkhonil-reviews-change", syncReviewSummary);
+    };
+  }, [product]);
 
   const currentPrice = parseNumericPrice(product.price);
   const oldPrice = parseNumericPrice(product.oldPrice);
@@ -23,15 +58,65 @@ export default function ProductPurchaseInfo({ product }) {
 
   const handleAddToCart = () => {
     if (!product.inStock) return;
+    addToCart(product, {
+      size: selectedSize,
+      color: selectedColor,
+      quantity,
+    });
     setIsAdded(true);
     setTimeout(() => setIsAdded(false), 1800);
   };
 
   const handleBuyNow = () => {
     if (!product.inStock) return;
-    setBuyNowFeedback(true);
-    setTimeout(() => setBuyNowFeedback(false), 3200);
+    addToCart(product, {
+      size: selectedSize,
+      color: selectedColor,
+      quantity,
+    });
+    const destination = getCurrentSession()
+      ? "/checkout"
+      : "/login?redirect=/checkout";
+
+    router.push(destination);
   };
+
+  const handleRestockAlert = () => {
+    const alert = {
+      productId: product.id ?? product.slug,
+      slug: product.slug || "",
+      title: product.title,
+      email: getCurrentSession()?.email || "",
+      createdAt: new Date().toISOString(),
+    };
+
+    try {
+      const savedAlerts = JSON.parse(
+        window.localStorage.getItem(RESTOCK_STORAGE_KEY) || "[]",
+      );
+      const alerts = Array.isArray(savedAlerts) ? savedAlerts : [];
+      const alreadySaved = alerts.some(
+        (entry) =>
+          entry?.slug === alert.slug &&
+          String(entry?.email || "").toLowerCase() === alert.email.toLowerCase(),
+      );
+
+      if (alreadySaved) {
+        setActionNotice("You’re already on the restock list for this piece.");
+        return;
+      }
+
+      window.localStorage.setItem(
+        RESTOCK_STORAGE_KEY,
+        JSON.stringify([...alerts, alert]),
+      );
+      setActionNotice("We’ll keep your restock request on file for this piece.");
+    } catch {
+      setActionNotice("Your restock request could not be saved. Please try again.");
+    }
+  };
+
+  const colorOptions = Array.isArray(product.colors) ? product.colors : [];
 
   return (
     <div className="flex min-w-0 flex-col gap-5">
@@ -63,25 +148,60 @@ export default function ProductPurchaseInfo({ product }) {
         </h1>
 
         <div className="flex flex-wrap items-center gap-2 text-[13px]">
-          <div className="flex items-center gap-1">
-            {Array.from({ length: 5 }).map((_, idx) => (
-              <Image
-                key={idx}
-                src={SHOP_ICONS.star}
-                alt=""
-                width={13}
-                height={12}
-                className="shrink-0"
-                style={{ width: "auto", height: "auto" }}
-              />
+          <div
+            aria-label={`${reviewSummary.rating.toFixed(1)} out of 5 stars`}
+            className="flex items-center gap-1"
+          >
+            {Array.from({ length: 5 }, (_, index) => (
+              <span
+                aria-hidden="true"
+                className={
+                  index < Math.round(reviewSummary.rating)
+                    ? "text-[#d39b35]"
+                    : "text-[#cbd5e1]"
+                }
+                key={index}
+              >
+                ★
+              </span>
             ))}
           </div>
-          <span className="font-bold text-[#091b36]">{product.rating}</span>
+          <span className="font-bold text-[#091b36]">
+            {reviewSummary.rating.toFixed(1)}
+          </span>
           <span className="text-[#64748b]">
-            {product.reviews} Verified Reviews
+            ({reviewSummary.count}) Customer Reviews
           </span>
         </div>
       </div>
+
+      {colorOptions.length > 0 && (
+        <div className="flex flex-col gap-2.5 border-t border-[#e2e8f0] pt-4">
+          <p className="text-[13px] font-semibold text-[#091b36]">
+            Select Color: <span className="text-[#2796b4]">{selectedColor}</span>
+          </p>
+          <div className="flex flex-wrap gap-2">
+            {colorOptions.map((color) => {
+              const label = typeof color === "string" ? color : color.name;
+              return (
+                <button
+                  aria-pressed={selectedColor === label}
+                  className={`min-h-9 rounded-full border px-3 text-[12px] font-semibold transition-colors ${
+                    selectedColor === label
+                      ? "border-[#091b36] bg-[#091b36] text-white"
+                      : "border-[#c3c3c3] bg-white text-[#091b36] hover:border-[#2796b4]"
+                  }`}
+                  key={label}
+                  onClick={() => setSelectedColor(label)}
+                  type="button"
+                >
+                  {label}
+                </button>
+              );
+            })}
+          </div>
+        </div>
+      )}
 
       {/* Price Block */}
       <div className="flex flex-wrap items-baseline gap-2.5 rounded-2xl border border-[#e2e8f0] bg-[#f8fafc]/80 px-4 py-3.5">
@@ -208,21 +328,21 @@ export default function ProductPurchaseInfo({ product }) {
         {/* Secondary Buy Now */}
         <Button
           className="!h-11 !w-full !rounded-full !border-[#091b36] !bg-[#091b36] !text-[14px] !font-semibold !text-white hover:!bg-[#132c52]"
-          disabled={!product.inStock}
-          onClick={handleBuyNow}
+          onClick={product.inStock ? handleBuyNow : handleRestockAlert}
           size="md"
           variant="primary"
         >
-          {product.inStock ? "Buy Now — Express Checkout" : "Notify When Restocked"}
+          {product.inStock
+            ? "Buy Now — Express Checkout"
+            : "Notify When Restocked"}
         </Button>
 
-        {buyNowFeedback && (
+        {actionNotice && (
           <div
             aria-live="polite"
             className="rounded-xl border border-[#2796b4]/30 bg-[#f0f9ff] px-4 py-2.5 text-[12px] font-medium text-[#091b36]"
           >
-            Express order reserved: <strong>{quantity} × {product.title}</strong>{" "}
-            (Size {selectedSize}). Cash on Delivery ready across Bangladesh.
+            {actionNotice}
           </div>
         )}
       </div>

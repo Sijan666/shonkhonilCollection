@@ -4,12 +4,7 @@ import Image from "next/image";
 import { useState } from "react";
 import WishlistHeartButton from "../ui/WishlistHeartButton";
 
-export default function ProductGallery({
-  product,
-  gallery,
-  isWishlisted,
-  onToggleWishlist,
-}) {
+export default function ProductGallery({ product, gallery }) {
   const [activeIndex, setActiveIndex] = useState(0);
   const activeImage = gallery[activeIndex] || product.image;
 
@@ -36,8 +31,7 @@ export default function ProductGallery({
 
         <WishlistHeartButton
           className="absolute top-3 right-3 z-10"
-          isWishlisted={isWishlisted}
-          onClick={onToggleWishlist}
+          product={product}
           title={product.title}
         />
 

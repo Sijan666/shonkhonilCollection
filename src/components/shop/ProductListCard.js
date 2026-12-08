@@ -5,15 +5,15 @@ import Link from "next/link";
 import Button from "../ui/Button";
 import WishlistHeartButton from "../ui/WishlistHeartButton";
 import { SHOP_ICONS } from "./shopData";
+import { useCart } from "@/context/CartContext";
 
 export default function ProductListCard({
   product,
-  isWishlisted = false,
-  onToggleWishlist,
   isAdded = false,
   onAddToBag,
   onQuickView,
 }) {
+  const { addToCart } = useCart();
   const productHref = product.slug ? `/shop/${product.slug}` : "/shop";
 
   return (
@@ -39,8 +39,7 @@ export default function ProductListCard({
         </span>
         <WishlistHeartButton
           className="absolute top-3 right-3 z-10"
-          isWishlisted={isWishlisted}
-          onClick={onToggleWishlist}
+          product={product}
           title={product.title}
         />
       </div>
@@ -107,6 +106,7 @@ export default function ProductListCard({
             size="sm"
             onClick={(e) => {
               e.stopPropagation();
+              addToCart(product);
               onAddToBag?.(e);
             }}
             disabled={!product.inStock}

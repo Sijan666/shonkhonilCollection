@@ -4,6 +4,7 @@ import Image from "next/image";
 import { useEffect, useState } from "react";
 import Button from "../ui/Button";
 import { SHOP_ICONS } from "./shopData";
+import { useCart } from "@/context/CartContext";
 
 const SIZES = ["XS", "S", "M", "L", "XL"];
 
@@ -13,6 +14,7 @@ export default function QuickViewModal({
   isAdded,
   onAddToBag,
 }) {
+  const { addToCart } = useCart();
   const [selectedSize, setSelectedSize] = useState("M");
 
   useEffect(() => {
@@ -166,7 +168,10 @@ export default function QuickViewModal({
                   : "!bg-[#2796b4]"
             }`}
             disabled={!product.inStock}
-            onClick={() => onAddToBag(product.id, selectedSize)}
+            onClick={() => {
+              addToCart(product, { size: selectedSize, quantity: 1 });
+              onAddToBag?.(product.id, selectedSize);
+            }}
             size="md"
             variant="primary"
           >
