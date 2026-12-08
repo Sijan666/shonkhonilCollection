@@ -1,4 +1,5 @@
 import Image from "next/image";
+import Link from "next/link";
 import Container from "../ui/Container";
 import inter from "../ui/inter";
 
@@ -75,17 +76,18 @@ function FooterIcon({ name, className = "size-4" }) {
 const quickLinks = [
   ["Our Atelier Story", "/about"],
   ["Curated Runway", "/shop"],
-  ["Editorial Journal", "/#collection-showcase"],
+  ["Editorial Journal", "/about"],
   ["Privilege Club Offers", "/offers"],
   ["Artisan Sustainability", "/about"],
 ];
 
 const customerCareLinks = [
-  "Bespoke Fitting & Tailoring",
-  "Dhaka & Global Shipping",
-  "Returns & Exchanges",
-  "bKash, Nagad & Cards",
-  "Client FAQs",
+  ["Bespoke Fitting & Tailoring", "/contact"],
+  ["Dhaka & Global Shipping", "/terms#shipping"],
+  ["Returns & Exchanges", "/terms#shipping"],
+  ["bKash, Nagad & Cards", "/contact#contact-faq-heading"],
+  ["Track an Order", "/track-order"],
+  ["Client FAQs", "/contact#contact-faq-heading"],
 ];
 
 function FooterLinkGroup({ title, links }) {
@@ -97,12 +99,12 @@ function FooterLinkGroup({ title, links }) {
       <ul className="flex flex-col gap-1">
         {links.map(([label, href]) => (
           <li key={label}>
-            <a
+            <Link
               className="text-[14px] leading-5 text-[#c0c7d4] transition-colors hover:text-white"
               href={href}
             >
               {label}
-            </a>
+            </Link>
           </li>
         ))}
       </ul>
@@ -147,7 +149,11 @@ export default function Footer() {
                 <a
                   aria-label={label}
                   className="flex size-[28px] shrink-0 items-center justify-center rounded-full bg-[rgba(255,255,255,0.1)] text-white"
-                  href="#footer-mobile"
+                  href={
+                    icon === "instagram"
+                      ? "https://www.instagram.com/shonkhonil_collection"
+                      : `https://www.${icon}.com`
+                  }
                   key={label}
                 >
                   <FooterIcon
@@ -187,14 +193,14 @@ export default function Footer() {
                 CUSTOMER CARE
               </h2>
               <ul className="flex w-full flex-col items-start gap-[6px]">
-                {customerCareLinks.map((label) => (
+                {customerCareLinks.map(([label, href]) => (
                   <li className="w-full" key={label}>
-                    <a
+                    <Link
                       className="block w-full break-words text-[11px] font-normal leading-[16px] text-[#94a3b8]"
-                      href="#why-choose-shonkhonil"
+                      href={href}
                     >
                       {label}
-                    </a>
+                    </Link>
                   </li>
                 ))}
               </ul>
@@ -236,11 +242,11 @@ export default function Footer() {
               aria-label="Legal"
               className="flex flex-wrap items-center gap-x-[12px] gap-y-1 text-[10px] font-normal leading-[16px] text-[#64748b]"
             >
-              <a href="#footer-mobile">Privacy Notice</a>
+              <Link href="/privacy-policy">Privacy Policy</Link>
               <span aria-hidden="true">•</span>
-              <a href="#footer-mobile">Terms of Service</a>
+              <Link href="/terms">Terms &amp; Conditions</Link>
               <span aria-hidden="true">•</span>
-              <a href="#footer-mobile">Artisan Heritage Guarantee</a>
+              <Link href="/about">Artisan Heritage</Link>
             </nav>
           </div>
         </div>
@@ -279,7 +285,11 @@ export default function Footer() {
                 <a
                   aria-label={label}
                   className="flex size-9 items-center justify-center rounded-full bg-[#20314d] text-[#f9f9ff] transition-colors hover:bg-[#2796b4]"
-                  href="#footer"
+                  href={
+                    icon === "instagram"
+                      ? "https://www.instagram.com/shonkhonil_collection"
+                      : `https://www.${icon}.com`
+                  }
                   key={label}
                 >
                   <FooterIcon
@@ -294,10 +304,7 @@ export default function Footer() {
           <FooterLinkGroup title="Quick Links" links={quickLinks} />
           <FooterLinkGroup
             title="Customer Care"
-            links={customerCareLinks.map((label) => [
-              label,
-              "#why-choose-shonkhonil",
-            ])}
+            links={customerCareLinks}
           />
 
           <div className="flex min-w-0 flex-col items-start gap-2">
@@ -336,9 +343,9 @@ export default function Footer() {
             aria-label="Legal"
             className="flex flex-wrap gap-x-4 gap-y-2 text-[14px] leading-5 text-[#717783]"
           >
-            <a href="#footer">Privacy Notice</a>
-            <a href="#footer">Terms of Service</a>
-            <a href="#footer">Artisan Heritage Guarantee</a>
+            <Link href="/privacy-policy">Privacy Policy</Link>
+            <Link href="/terms">Terms &amp; Conditions</Link>
+            <Link href="/about">Artisan Heritage</Link>
           </nav>
         </div>
         </Container>

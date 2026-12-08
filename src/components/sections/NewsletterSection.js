@@ -1,6 +1,12 @@
+"use client";
+
+import { useState } from "react";
 import Button from "../ui/Button";
 import Container from "../ui/Container";
 import inter from "../ui/inter";
+import { newsletterEmailSchema } from "./newsletterSchema";
+
+const NEWSLETTER_STORAGE_KEY = "shonkhonil-newsletter";
 
 function NewsletterIcon({ type }) {
   if (type === "mail") {
@@ -41,6 +47,65 @@ function NewsletterIcon({ type }) {
 }
 
 export default function NewsletterSection() {
+  const [email, setEmail] = useState("");
+  const [feedback, setFeedback] = useState({ message: "", status: "" });
+
+  function handleSubscription(event) {
+    event.preventDefault();
+    const result = newsletterEmailSchema.safeParse(email);
+
+    if (!result.success) {
+      setFeedback({
+        message: result.error.issues[0]?.message || "Enter a valid email address.",
+        status: "error",
+      });
+      return;
+    }
+
+    const normalizedEmail = result.data.toLowerCase();
+
+    try {
+      const savedEmails = JSON.parse(
+        window.localStorage.getItem(NEWSLETTER_STORAGE_KEY) || "[]",
+      );
+      const subscriptions = Array.isArray(savedEmails) ? savedEmails : [];
+      const alreadySubscribed = subscriptions.some(
+        (savedEmail) =>
+          String(savedEmail).trim().toLowerCase() === normalizedEmail,
+      );
+
+      if (alreadySubscribed) {
+        setFeedback({
+          message: "This email address is already subscribed.",
+          status: "error",
+        });
+        return;
+      }
+
+      window.localStorage.setItem(
+        NEWSLETTER_STORAGE_KEY,
+        JSON.stringify([...subscriptions, normalizedEmail]),
+      );
+      setEmail("");
+      setFeedback({
+        message: "Thank you for joining our mailing list.",
+        status: "success",
+      });
+    } catch {
+      setFeedback({
+        message: "Your subscription could not be saved. Please try again.",
+        status: "error",
+      });
+    }
+  }
+
+  function handleEmailChange(value) {
+    setEmail(value);
+    if (feedback.status === "error") {
+      setFeedback({ message: "", status: "" });
+    }
+  }
+
   return (
     <>
       {/* Mobile Layout (< 768px) */}
@@ -62,25 +127,32 @@ export default function NewsletterSection() {
             discount codes delivered directly to your inbox.
           </p>
 
-          <div className="flex w-full flex-col items-start gap-[8px] pt-[12.7px]">
+          <form
+            className="flex w-full flex-col items-start gap-[8px] pt-[12.7px]"
+            noValidate
+            onSubmit={handleSubscription}
+          >
             <label className="w-full min-w-0">
               <span className="sr-only">Email address</span>
               <input
                 autoComplete="email"
                 className="w-full rounded-[12px] border border-[rgba(255,255,255,0.2)] bg-[rgba(255,255,255,0.1)] px-[13px] pt-[9px] pb-[10px] text-[12px] font-normal leading-normal text-white placeholder:text-[rgba(255,255,255,0.4)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#2dd4bf]"
                 placeholder="Enter your email address..."
+                onChange={(event) => handleEmailChange(event.target.value)}
+                value={email}
                 type="email"
               />
             </label>
 
             <button
               className="flex w-full items-center justify-center gap-[4px] rounded-[12px] bg-[#2896b4] py-[8px] text-[12px] font-semibold uppercase leading-[16px] tracking-[0.6px] text-white"
-              type="button"
+              type="submit"
             >
               <span>SUBSCRIBE</span>
               <NewsletterIcon type="arrow" />
             </button>
-          </div>
+            <SubscriptionFeedback feedback={feedback} />
+          </form>
         </div>
       </section>
 
@@ -109,7 +181,11 @@ export default function NewsletterSection() {
             </p>
           </div>
 
-          <div className="flex w-full max-w-[512px] flex-col items-stretch justify-center gap-3 pt-1 sm:flex-row sm:items-center sm:gap-5">
+          <form
+            className="flex w-full max-w-[512px] flex-col items-stretch justify-center gap-3 pt-1 sm:flex-row sm:items-center sm:gap-5"
+            noValidate
+            onSubmit={handleSubscription}
+          >
             <label className="relative min-w-0 flex-1">
               <span className="sr-only">Email address</span>
               <span className="pointer-events-none absolute inset-y-0 left-4 flex items-center text-[#c0c7d4]">
@@ -119,6 +195,8 @@ export default function NewsletterSection() {
                 autoComplete="email"
                 className="h-[52px] w-full rounded-full bg-[rgba(255,255,255,0.1)] py-4 pr-4 pl-11 text-[14px] leading-5 text-white placeholder:text-[#d6e3ff] focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#62d4ff] backdrop-blur-[12px]"
                 placeholder="Enter your email address..."
+                onChange={(event) => handleEmailChange(event.target.value)}
+                value={email}
                 type="email"
               />
             </label>
@@ -126,17 +204,37 @@ export default function NewsletterSection() {
             <Button
               variant="primary"
               size="lg"
+              type="submit"
               className="!h-auto !w-full !rounded-full !bg-gradient-to-r !from-[#0878d1] !to-[#62d4ff] !px-6 !py-4 !text-[18px] !font-semibold !leading-6 !text-white !shadow-[0_4px_6px_-1px_rgba(0,0,0,0.1)] sm:!w-auto"
             >
               Subscribe
               <NewsletterIcon type="arrow" />
             </Button>
-          </div>
+            <SubscriptionFeedback feedback={feedback} />
+          </form>
 
           <div aria-hidden="true" className="h-4 w-full" />
         </div>
       </div>
       </Container>
     </>
+  );
+}
+
+function SubscriptionFeedback({ feedback }) {
+  if (!feedback.message) {
+    return null;
+  }
+
+  const feedbackColor =
+    feedback.status === "success" ? "text-[#a7f3d0]" : "text-[#fecaca]";
+
+  return (
+    <p
+      aria-live="polite"
+      className={`w-full text-[11px] leading-4 ${feedbackColor}`}
+    >
+      {feedback.message}
+    </p>
   );
 }

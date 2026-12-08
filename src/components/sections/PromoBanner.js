@@ -25,7 +25,7 @@ export default function PromoBanner() {
                 </span>
               </span>
               <span className="block text-[24px] leading-[30px]">
-                On your first bespoke designer order
+                On your designer order
               </span>
             </h2>
 
@@ -105,7 +105,7 @@ export default function PromoBanner() {
                 </span>
               </h2>
               <p className="text-[clamp(20px,2vw,24px)] font-semibold leading-8 text-[#dfe8ff]">
-                On your first bespoke designer order
+                On your designer order
               </p>
             </div>
 

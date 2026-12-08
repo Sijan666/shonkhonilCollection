@@ -1,18 +1,20 @@
+"use client";
+
 import Image from "next/image";
 import Link from "next/link";
 import Button from "../ui/Button";
 import WishlistHeartButton from "../ui/WishlistHeartButton";
+import { useCart } from "@/context/CartContext";
 
 export default function ProductCard({
   product,
   icons,
   variant = "featured",
-  isWishlisted = false,
-  onToggleWishlist,
   isAdded = false,
   onAddToCart,
   onQuickView,
 }) {
+  const { addToCart } = useCart();
   const cardPadding =
     variant === "featured" ? "p-2" : "px-2 pt-2 pb-[14px]";
   const productHref = product.slug ? `/shop/${product.slug}` : "/shop";
@@ -42,8 +44,7 @@ export default function ProductCard({
         </span>
         <WishlistHeartButton
           className="absolute top-2.5 right-2.5 z-10"
-          isWishlisted={isWishlisted}
-          onClick={onToggleWishlist}
+          product={product}
           title={product.title}
         />
       </div>
@@ -99,6 +100,7 @@ export default function ProductCard({
           size="sm"
           onClick={(e) => {
             e.stopPropagation();
+            addToCart(product);
             onAddToCart?.(e);
           }}
           className={`!h-9 !w-full !rounded-full !px-2 !py-1 !text-xs !font-semibold !text-white whitespace-nowrap !shadow-[0_1px_1px_rgba(0,0,0,0.05)] sm:!h-10 sm:!text-sm ${

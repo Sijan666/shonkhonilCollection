@@ -6,6 +6,69 @@ import { usePathname, useRouter } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import Button from "../ui/Button";
 import Container from "../ui/Container";
+import { useCart } from "@/context/CartContext";
+import { useWishlist } from "@/context/WishlistContext";
+
+function WishlistAction({ mobile = false, onNavigate }) {
+  const { wishlistCount, mounted } = useWishlist();
+
+  return (
+    <Link
+      aria-label={mounted && wishlistCount > 0 ? `Wishlist, ${wishlistCount} saved pieces` : "Wishlist"}
+      className={`relative flex size-8 shrink-0 items-center justify-center rounded-full text-white transition-colors ${
+        mobile ? "hover:bg-white/10" : "hover:bg-white/15"
+      }`}
+      href="/wishlist"
+      onClick={onNavigate}
+    >
+      <svg
+        aria-hidden="true"
+        className="size-[18px]"
+        fill="none"
+        stroke="currentColor"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+        strokeWidth="1.7"
+        viewBox="0 0 24 24"
+      >
+        <path d="M20.8 8.7c0 4.2-8.8 10.1-8.8 10.1S3.2 12.9 3.2 8.7A4.7 4.7 0 0 1 12 6.1a4.7 4.7 0 0 1 8.8 2.6Z" />
+      </svg>
+      {mounted && wishlistCount > 0 && (
+        <span className="absolute -right-1 -top-1 flex min-h-4 min-w-4 items-center justify-center rounded-full bg-[#2796b4] px-1 text-[9px] font-bold leading-none text-white ring-2 ring-[#091b36]">
+          {wishlistCount > 99 ? "99+" : wishlistCount}
+        </span>
+      )}
+    </Link>
+  );
+}
+
+function CartAction({ mobile = false, onNavigate }) {
+  const { totalItems, mounted } = useCart();
+
+  return (
+    <Link
+      aria-label={mounted && totalItems > 0 ? `Shopping cart, ${totalItems} items` : "Shopping cart"}
+      className={`relative flex size-8 shrink-0 items-center justify-center rounded-full text-white transition-colors ${
+        mobile ? "bg-[#0d6970] hover:bg-[#0f7b83]" : "hover:bg-white/15"
+      }`}
+      href="/cart"
+      onClick={onNavigate}
+    >
+      <Image
+        src="/images/cart.svg"
+        alt=""
+        width={mobile ? 10 : 16}
+        height={mobile ? 12 : 20}
+        className="h-auto w-auto"
+      />
+      {mounted && totalItems > 0 && (
+        <span className="absolute -right-1 -top-1 flex min-h-4 min-w-4 items-center justify-center rounded-full bg-[#2796b4] px-1 text-[9px] font-bold leading-none text-white ring-2 ring-[#091b36]">
+          {totalItems > 99 ? "99+" : totalItems}
+        </span>
+      )}
+    </Link>
+  );
+}
 
 const links = [
   ["Home", "/"],
@@ -25,7 +88,10 @@ function SearchField({ className = "", scrolled = false, onSearch }) {
           ? "border border-white/15 bg-white/10 focus-within:border-[#01c0fb]/60 focus-within:bg-white/15"
           : "bg-[#f0f3ff]"
       } ${className}`}
-      onSubmit={(event) => { event.preventDefault(); onSearch(query); }}
+      onSubmit={(event) => {
+        event.preventDefault();
+        onSearch(query);
+      }}
     >
       <Image
         src="/images/search.svg"
@@ -40,7 +106,9 @@ function SearchField({ className = "", scrolled = false, onSearch }) {
       <input
         aria-label="Search"
         value={query}
-        onChange={(event) => setQuery(event.target.value)}
+        onChange={(event) => {
+          setQuery(event.target.value);
+        }}
         className={`min-w-0 flex-1 bg-transparent text-sm outline-none ${
           scrolled
             ? "text-white placeholder:text-white/60"
@@ -136,6 +204,7 @@ export default function Navbar() {
   const router = useRouter();
   const [menuOpen, setMenuOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
+  const [hasAccount, setHasAccount] = useState(false);
   const drawerRef = useRef(null);
   const menuButtonRef = useRef(null);
   const pathname = usePathname();
@@ -159,7 +228,31 @@ export default function Navbar() {
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
-  useEffect(() => { setMenuOpen(false); }, [pathname]);
+  useEffect(() => {
+    // Close the drawer after route navigation.
+    // eslint-disable-next-line react-hooks/set-state-in-effect
+    setMenuOpen(false);
+  }, [pathname]);
+
+  useEffect(() => {
+    const syncAccountState = () => {
+      try {
+        const savedAccount = window.localStorage.getItem("shonkhonil-account");
+        setHasAccount(Boolean(savedAccount));
+      } catch {
+        setHasAccount(false);
+      }
+    };
+
+    syncAccountState();
+    window.addEventListener("storage", syncAccountState);
+    window.addEventListener("shonkhonil-auth-change", syncAccountState);
+
+    return () => {
+      window.removeEventListener("storage", syncAccountState);
+      window.removeEventListener("shonkhonil-auth-change", syncAccountState);
+    };
+  }, [pathname]);
 
   useEffect(() => {
     if (!menuOpen) return;
@@ -213,23 +306,27 @@ export default function Navbar() {
 
             <div className="flex shrink-0 items-center gap-2">
               <SearchField className="w-[190px] shrink-0" scrolled={scrolled} onSearch={submitSearch} />
-              <IconAction label="Wishlist" src="/images/wishlist.svg" iconHeight={18} onClick={(event) => event.preventDefault()} />
-              <IconAction label="Shopping cart" src="/images/cart.svg" iconWidth={16} iconHeight={20} onClick={(event) => event.preventDefault()} />
+              <WishlistAction />
+              <CartAction />
               <span
                 aria-hidden="true"
                 className="h-6 w-px shrink-0 bg-white/25"
               />
-              <IconAction label="Profile" src="/images/profile.svg" />
-              <button
+              <IconAction
+                label={hasAccount ? "Profile" : "Sign in"}
+                onClick={() => router.push(hasAccount ? "/profile" : "/login")}
+                src="/images/profile.svg"
+              />
+              <Link
                 className={`flex h-8 shrink-0 items-center justify-center rounded-full px-4 text-sm font-semibold leading-5 transition-all ${
                   scrolled
                     ? "bg-white text-[#091b36] shadow-sm hover:bg-[#f0f3ff]"
                     : "bg-[#252525] text-white shadow-[0_4px_8px_rgba(9,27,54,0.12)]"
                 }`}
-                type="button"
+                href={hasAccount ? "/profile" : "/login"}
               >
-                Login
-              </button>
+                {hasAccount ? "Profile" : "Login"}
+              </Link>
             </div>
           </div>
 
@@ -284,7 +381,11 @@ export default function Navbar() {
                 <button
                   aria-label="Search collection"
                   className="flex size-8 shrink-0 items-center justify-center rounded-full text-white transition-colors hover:bg-white/10"
-                  onClick={(event) => { event.stopPropagation(); setMenuOpen(false); document.getElementById("mobile-search-input")?.focus(); }}
+                  onClick={(event) => {
+                    event.stopPropagation();
+                    setMenuOpen(false);
+                    document.getElementById("mobile-search-input")?.focus();
+                  }}
                   type="button"
                 >
                   <Image
@@ -297,37 +398,9 @@ export default function Navbar() {
                   />
                 </button>
 
-                <button
-                  aria-label="Wishlist"
-                  type="button"
-                  onClick={(event) => event.preventDefault()}
-                  className="relative flex size-8 shrink-0 items-center justify-center rounded-full text-white transition-colors hover:bg-white/10"
-                >
-                  <Image
-                    src="/images/wishlist.svg"
-                    alt=""
-                    width={14}
-                    height={13}
-                    className="max-h-[13px] max-w-[14px] shrink-0 object-contain"
-                    style={{ width: "auto", height: "auto" }}
-                  />
-                </button>
+                <WishlistAction mobile onNavigate={() => setMenuOpen(false)} />
 
-                <button
-                  aria-label="Shopping cart"
-                  type="button"
-                  onClick={(event) => event.preventDefault()}
-                  className="relative flex size-8 shrink-0 items-center justify-center rounded-full bg-[#0d6970] text-white drop-shadow-[0_1px_1px_rgba(0,0,0,0.05)] transition-colors hover:bg-[#0f7b83]"
-                >
-                  <Image
-                    src="/images/cart.svg"
-                    alt=""
-                    width={10}
-                    height={12}
-                    className="max-h-3 max-w-[11px] shrink-0 object-contain"
-                    style={{ width: "auto", height: "auto" }}
-                  />
-                </button>
+                <CartAction mobile onNavigate={() => setMenuOpen(false)} />
               </div>
             </div>
 
@@ -345,9 +418,20 @@ export default function Navbar() {
                 <input
                   id="mobile-search-input"
                   aria-label="Search collection"
-                  onClick={(event) => { event.stopPropagation(); setMenuOpen(false); }}
-                  onChange={() => setMenuOpen(false)}
-                  onKeyDown={(event) => { event.stopPropagation(); if (event.key === "Enter") { event.preventDefault(); submitSearch(event.currentTarget.value); } }}
+                  onClick={(event) => {
+                    event.stopPropagation();
+                    setMenuOpen(false);
+                  }}
+                  onChange={() => {
+                    setMenuOpen(false);
+                  }}
+                  onKeyDown={(event) => {
+                    event.stopPropagation();
+                    if (event.key === "Enter") {
+                      event.preventDefault();
+                      submitSearch(event.currentTarget.value);
+                    }
+                  }}
                   className="h-8 w-full rounded-full border border-white/15 bg-white/10 pl-[33px] pr-[13px] text-[12px] text-white outline-none placeholder:text-white/50 focus-visible:border-white/40"
                   placeholder="Search bespoke lawn, banarasi sarees, kurtis..."
                   type="search"
@@ -380,20 +464,19 @@ export default function Navbar() {
                 src="/images/search.svg"
                 iconWidth={18}
                 iconHeight={14}
-                onClick={(event) => { event.stopPropagation(); setMenuOpen(false); document.getElementById("mobile-search-input")?.focus(); }}
+                onClick={(event) => {
+                  event.stopPropagation();
+                  setMenuOpen(false);
+                  document.getElementById("mobile-search-input")?.focus();
+                }}
               />
+              <WishlistAction onNavigate={() => setMenuOpen(false)} />
+              <CartAction onNavigate={() => setMenuOpen(false)} />
               <IconAction
-                label="Wishlist"
-                src="/images/wishlist.svg"
-                iconHeight={18}
+                label={hasAccount ? "Profile" : "Sign in"}
+                onClick={() => router.push(hasAccount ? "/profile" : "/login")}
+                src="/images/profile.svg"
               />
-              <IconAction
-                label="Shopping cart"
-                src="/images/cart.svg"
-                iconWidth={16}
-                iconHeight={20}
-              />
-              <IconAction label="Profile" src="/images/profile.svg" />
               <Button
                 aria-controls="mobile-navigation"
                 aria-expanded={menuOpen}
@@ -431,13 +514,13 @@ export default function Navbar() {
             >
               <NavigationLinks mobile onNavigate={() => setMenuOpen(false)} />
               <SearchField className="w-full" scrolled onSearch={submitSearch} />
-              <button
+              <Link
                 className="rounded-full bg-white px-4 py-2 text-center text-sm font-semibold text-[#091b36]"
-                type="button"
+                href={hasAccount ? "/profile" : "/login"}
                 onClick={() => setMenuOpen(false)}
               >
-                Login
-              </button>
+                {hasAccount ? "Profile" : "Login"}
+              </Link>
             </div>
           )}
         </nav>

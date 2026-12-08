@@ -103,7 +103,7 @@ export default function FestiveOfferSpotlight() {
             </Button>
             <a
               className="inline-flex h-11 items-center justify-center rounded-full border border-white/20 bg-white/10 px-5 text-[13px] font-semibold text-white transition-colors hover:bg-white/20"
-              href="#discounted-deals"
+              href="/offers#discounted-deals"
             >
               Browse Deals Below
             </a>

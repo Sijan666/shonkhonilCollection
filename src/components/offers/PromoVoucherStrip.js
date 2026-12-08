@@ -4,6 +4,12 @@ import { useState } from "react";
 
 const VOUCHERS = [
   {
+    code: "SHONKHONIL30",
+    benefit: "30% Off Your Order",
+    terms: "Valid on ready-to-wear and custom atelier pieces",
+    badge: "Seasonal Offer",
+  },
+  {
     code: "SHONKHONIL15",
     benefit: "15% Off First Order",
     terms: "No minimum spend • Valid on all ready-to-wear edits",

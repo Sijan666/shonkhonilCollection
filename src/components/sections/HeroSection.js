@@ -15,7 +15,7 @@ const slides = [
     subtitle:
       "Discover bespoke three-piece suits, artisanal sarees, and contemporary haute couture curated for festive celebrations across Bangladesh.",
     primaryCta: { label: "Shop Now", href: "/shop" },
-    secondaryCta: { label: "Explore Runway", href: "#new-arrivals" },
+    secondaryCta: { label: "Explore Runway", href: "/new-arrivals" },
   },
   {
     image: "/images/sections/collection-editorial.png",
@@ -26,7 +26,7 @@ const slides = [
     subtitle:
       "Handloom-crafted Dhaka muslin and silk ensembles finished with intricate zari work for weddings, receptions, and timeless soirées.",
     primaryCta: { label: "Shop Sarees", href: "/shop" },
-    secondaryCta: { label: "View Editorial", href: "#collection-showcase" },
+    secondaryCta: { label: "View Editorial", href: "/about" },
   },
   {
     image: "/images/sections/promo-banner.png",
@@ -36,8 +36,8 @@ const slides = [
     line2: "Tailored To Perfection.",
     subtitle:
       "Limited-edition three-piece silhouettes and contemporary eveningwear engineered for effortless grace and modern luxury.",
-    primaryCta: { label: "Shop New Arrivals", href: "#new-arrivals" },
-    secondaryCta: { label: "Privilege Offers", href: "#promotion" },
+    primaryCta: { label: "Shop New Arrivals", href: "/new-arrivals" },
+    secondaryCta: { label: "Privilege Offers", href: "/offers" },
   },
 ];
 
@@ -76,6 +76,7 @@ function SocialProof() {
             width={13}
             height={12}
             className="h-[11.9px] w-[12.53px]"
+            style={{ width: "auto", height: "auto" }}
           />
           <span className="pl-1 text-[17.18px] font-bold leading-[25.77px] text-[#f9f9ff]">
             4.9 / 5
@@ -159,6 +160,7 @@ export default function HeroSection() {
               width={10}
               height={10}
               className="h-[10px] w-[10px] shrink-0 object-contain"
+              style={{ width: "auto", height: "auto" }}
             />
           </Button>
           <Button
@@ -174,6 +176,7 @@ export default function HeroSection() {
               width={11}
               height={11}
               className="h-[11px] w-[11px] shrink-0 object-contain"
+              style={{ width: "auto", height: "auto" }}
             />
           </Button>
         </div>
@@ -211,6 +214,7 @@ export default function HeroSection() {
                 width={9}
                 height={9}
                 className="h-[9px] w-[9px] shrink-0 object-contain"
+                style={{ width: "auto", height: "auto" }}
               />
               <span className="text-[10px] font-bold leading-[12.5px] text-white">
                 4.9/5
@@ -276,6 +280,7 @@ export default function HeroSection() {
                 width={13}
                 height={13}
                 className="h-[12.885px] w-[12.885px]"
+                style={{ width: "auto", height: "auto" }}
               />
             </Button>
             <Button
@@ -291,6 +296,7 @@ export default function HeroSection() {
                 width={18}
                 height={18}
                 className="h-[17.7166px] w-[17.7166px]"
+                style={{ width: "auto", height: "auto" }}
               />
             </Button>
           </div>
@@ -314,6 +320,7 @@ export default function HeroSection() {
           width={16}
           height={16}
           className="h-4 w-4"
+          style={{ width: "auto", height: "auto" }}
         />
       </Button>
       <Button
@@ -329,6 +336,7 @@ export default function HeroSection() {
           width={16}
           height={16}
           className="h-4 w-4"
+          style={{ width: "auto", height: "auto" }}
         />
       </Button>
 
