@@ -70,7 +70,7 @@ export default function EditorialDropHighlight() {
             <Button
               as="a"
               className="!h-11 !rounded-full !bg-[linear-gradient(109.65deg,#2796b4_11.68%,#01c0fb_95.23%)] !px-7 !text-[13px] !font-semibold !text-white shadow-[0_6px_18px_rgba(8,120,209,0.28)] hover:!opacity-95"
-              href="#new-arrivals-catalog"
+              href="/new-arrivals#new-arrivals-catalog"
             >
               Explore New Pieces
             </Button>

@@ -34,10 +34,14 @@ const DIRECT_CARDS = [
 ];
 
 const SOCIAL_CHANNELS = [
-  { label: "Facebook", icon: "facebook", href: "#footer" },
-  { label: "Instagram", icon: "instagram", href: "#footer" },
-  { label: "YouTube", icon: "youtube", href: "#footer" },
-  { label: "TikTok", icon: "tiktok", href: "#footer" },
+  { label: "Facebook", icon: "facebook", href: "https://www.facebook.com" },
+  {
+    label: "Instagram",
+    icon: "instagram",
+    href: "https://www.instagram.com/shonkhonil_collection",
+  },
+  { label: "YouTube", icon: "youtube", href: "https://www.youtube.com" },
+  { label: "TikTok", icon: "tiktok", href: "https://www.tiktok.com" },
 ];
 
 function ContactIcon({ name, className = "size-5 shrink-0" }) {

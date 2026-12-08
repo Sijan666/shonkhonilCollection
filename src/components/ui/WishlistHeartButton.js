@@ -1,32 +1,39 @@
+"use client";
+
+import { useWishlist } from "@/context/WishlistContext";
+
 export default function WishlistHeartButton({
-  isWishlisted = false,
+  product,
   title,
-  onClick,
   className = "",
 }) {
+  const { isWishlisted, toggleWishlist, mounted } = useWishlist();
+  const active = mounted && isWishlisted(product);
+
   return (
     <button
       aria-label={
-        isWishlisted
+        active
           ? `Remove ${title} from wishlist`
           : `Add ${title} to wishlist`
       }
-      aria-pressed={isWishlisted}
+      aria-pressed={active}
       className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-full border backdrop-blur-md transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#091b36] sm:h-9 sm:w-9 ${
-        isWishlisted
+        active
           ? "border-[#091b36] bg-[#091b36] text-white shadow-[0_4px_14px_rgba(9,27,54,0.25)] ring-2 ring-[#2796b4]/30"
           : "border-[#091b36]/10 bg-white/85 text-[#091b36]/75 shadow-[0_2px_10px_rgba(9,27,54,0.08)] hover:border-[#091b36]/25 hover:bg-white hover:text-[#091b36]"
       } ${className}`}
       onClick={(e) => {
+        e.preventDefault();
         e.stopPropagation();
-        onClick?.(e);
+        toggleWishlist(product);
       }}
       type="button"
     >
       <svg
         aria-hidden="true"
         className={`size-4 shrink-0 ${
-          isWishlisted ? "fill-white text-white" : "fill-none text-current"
+          active ? "fill-white text-white" : "fill-none text-current"
         }`}
         stroke="currentColor"
         strokeLinecap="round"
