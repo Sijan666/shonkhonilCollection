@@ -20,7 +20,7 @@ export default function ProductDetailView({
       className={`${inter} min-h-screen overflow-x-clip bg-[#fdfdfd] pb-14`}
     >
       {/* Top Navbar Backdrop & Breadcrumb Header */}
-      <section className="relative isolate overflow-hidden rounded-b-[28px] bg-[#091b36] pt-[124px] pb-6 text-white shadow-[0_12px_32px_rgba(9,27,54,0.16)] md:rounded-b-[36px] md:pt-[104px] md:pb-8 xl:pt-[124px]">
+      <section className="relative isolate overflow-hidden rounded-b-[28px] bg-[#091b36] pt-32 pb-14 text-white shadow-[0_12px_32px_rgba(9,27,54,0.16)] sm:pt-36 sm:pb-16 md:rounded-b-[36px] md:pt-40 md:pb-20">
         <div className="pointer-events-none absolute -top-24 -right-24 size-72 rounded-full bg-[#2796b4]/20 blur-3xl" />
         <Container className="!px-3.5 md:!px-4 lg:!px-0">
           <nav

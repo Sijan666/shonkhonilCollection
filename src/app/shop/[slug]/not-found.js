@@ -7,7 +7,7 @@ export default function ProductNotFound() {
     <main
       className={`${inter} min-h-[75vh] overflow-x-clip bg-[#fdfdfd] pb-16`}
     >
-      <section className="relative isolate overflow-hidden rounded-b-[28px] bg-[#091b36] pt-[124px] pb-7 text-white shadow-[0_12px_32px_rgba(9,27,54,0.16)] md:rounded-b-[36px] md:pt-[104px] md:pb-8 xl:pt-[124px]">
+      <section className="relative isolate overflow-hidden rounded-b-[28px] bg-[#091b36] pt-32 pb-14 text-white shadow-[0_12px_32px_rgba(9,27,54,0.16)] sm:pt-36 sm:pb-16 md:rounded-b-[36px] md:pt-40 md:pb-20">
         <Container className="!px-3.5 md:!px-4 lg:!px-0">
           <nav
             aria-label="Breadcrumb"

@@ -1,5 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
+import { FaLongArrowAltRight } from "react-icons/fa";
 import Container from "../ui/Container";
 import inter from "../ui/inter";
 
@@ -129,14 +130,7 @@ export default function CategorySection() {
             href="/shop"
           >
             View All
-            <Image
-              src="/images/category-arrow.svg"
-              alt=""
-              width={9}
-              height={8}
-              className="h-2 w-[9px] shrink-0 object-contain"
-              style={{ width: "auto", height: "auto" }}
-            />
+            <FaLongArrowAltRight aria-hidden="true" className="size-3" />
           </Link>
         </div>
 
@@ -188,14 +182,7 @@ export default function CategorySection() {
           href="/shop"
         >
           View All Categories
-          <Image
-            src="/images/category-arrow.svg"
-            alt=""
-            width={11}
-            height={11}
-            className="h-[10.667px] w-[10.667px]"
-            style={{ width: "auto", height: "auto" }}
-          />
+          <FaLongArrowAltRight aria-hidden="true" className="size-3.5" />
         </Link>
       </div>
 

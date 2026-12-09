@@ -1,5 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
+import { FaLongArrowAltRight } from "react-icons/fa";
 import Button from "../ui/Button";
 import Container from "../ui/Container";
 import inter from "../ui/inter";
@@ -113,14 +114,7 @@ export default function CollectionShowcase() {
               href="#featured-products"
             >
               Explore Full Collection
-              <Image
-                src="/images/sections/collection-arrow.svg"
-                alt=""
-                width={10}
-                height={9}
-                className="shrink-0"
-                style={{ width: "auto", height: "auto" }}
-              />
+              <FaLongArrowAltRight className="w-4 h-4 shrink-0" />
             </Link>
           </div>
         </div>
@@ -230,13 +224,7 @@ export default function CollectionShowcase() {
             className="!h-auto !rounded-full !bg-[#2796b4] !px-6 !py-4 !text-[18px] !font-semibold !leading-6 !text-white !shadow-[0_4px_6px_-1px_rgba(0,0,0,0.1)]"
           >
             Explore Full Collection
-            <Image
-              src="/images/sections/collection-arrow.svg"
-              alt=""
-              width={12}
-              height={12}
-              style={{ width: "auto", height: "auto" }}
-            />
+            <FaLongArrowAltRight className="w-4 h-4 shrink-0" />
           </Button>
         </div>
       </div>

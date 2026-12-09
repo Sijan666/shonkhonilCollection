@@ -1,5 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
+import { FaLongArrowAltRight } from "react-icons/fa";
 import Button from "../ui/Button";
 import Container from "../ui/Container";
 import inter from "../ui/inter";
@@ -76,7 +77,7 @@ export default function PromoBanner() {
                 className="flex w-full items-center justify-center rounded-[26px] bg-[#2796b4] py-[10px] text-[12px] font-bold leading-4 tracking-[0.6px] text-white uppercase transition-colors hover:bg-[#22829d]"
                 href="#featured-products"
               >
-                SHOP THE DEAL →
+                SHOP THE DEAL <FaLongArrowAltRight aria-hidden="true" />
               </Link>
             </div>
           </div>
@@ -126,13 +127,7 @@ export default function PromoBanner() {
               className="!h-auto !rounded-full !bg-gradient-to-r !from-[#2796b4] !to-[#62d4ff] !px-6 !py-4 !text-[18px] !font-semibold !leading-6 !text-white !shadow-[0_10px_15px_-3px_rgba(0,0,0,0.1)]"
             >
               Shop the Deal
-              <Image
-                src="/images/sections/promo-arrow.svg"
-                alt=""
-                width={12}
-                height={12}
-                style={{ width: "auto", height: "auto" }}
-              />
+              <FaLongArrowAltRight aria-hidden="true" />
             </Button>
           </div>
 
