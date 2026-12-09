@@ -23,7 +23,7 @@ function WishlistAction({ mobile = false, onNavigate }) {
     >
       <svg
         aria-hidden="true"
-        className="size-[18px]"
+        className="size-4.5"
         fill="none"
         stroke="currentColor"
         strokeLinecap="round"
@@ -114,7 +114,7 @@ function SearchField({ className = "", scrolled = false, onSearch }) {
             ? "text-white placeholder:text-white/60"
             : "text-[#252525] placeholder:text-[#717783]"
         }`}
-        placeholder="Search haute couture..."
+        placeholder="Search . . ."
         type="search"
       />
     </form>
@@ -133,7 +133,7 @@ function IconAction({
   return (
     <button
       aria-label={label}
-      className="relative flex h-8 w-8 shrink-0 items-center justify-center rounded-full text-white transition-colors hover:bg-white/15 focus-visible:outline focus-visible:outline-2 focus-visible:outline-white"
+      className="relative flex h-8 w-8 shrink-0 items-center justify-center rounded-full text-white transition-colors hover:bg-white/15 focus-visible:outline-2' focus-visible:outline-2 focus-visible:outline-white"
       onClick={onClick}
       type="button"
     >
@@ -162,7 +162,7 @@ function NavigationLinks({ onNavigate, mobile = false }) {
     <div
       className={
         mobile
-          ? "flex flex-col gap-1"
+          ? "flex flex-col items-start gap-1"
           : "hidden shrink-0 items-center gap-1.5 xl:flex"
       }
     >
@@ -183,7 +183,7 @@ function NavigationLinks({ onNavigate, mobile = false }) {
           <Link
             className={
               isActive
-                ? "rounded-full bg-[linear-gradient(109.65deg,#2796b4_11.68%,#01c0fb_95.23%)] px-4 py-1.5 text-sm font-semibold leading-[22px] text-white shadow-[0_4px_7px_rgba(8,120,209,0.25)]"
+                ? `inline-flex w-fit rounded-full bg-[linear-gradient(109.65deg,#2796b4_11.68%,#01c0fb_95.23%)] ${mobile ? "px-5 py-2.5" : "px-4 py-1.5"} text-sm font-semibold leading-5.5 text-white shadow-[0_4px_7px_rgba(8,120,209,0.25)]`
                 : mobile
                   ? "rounded-lg px-3 py-2 text-sm font-semibold text-white/90 hover:bg-white/10 hover:text-white"
                   : "whitespace-nowrap rounded-full px-2 py-1 text-sm font-semibold leading-5 text-white/90 transition-colors hover:bg-white/15 hover:text-white"
@@ -203,7 +203,7 @@ function NavigationLinks({ onNavigate, mobile = false }) {
 export default function Navbar() {
   const router = useRouter();
   const [menuOpen, setMenuOpen] = useState(false);
-  const [scrolled, setScrolled] = useState(false);
+  const scrolled = true;
   const [hasAccount, setHasAccount] = useState(false);
   const drawerRef = useRef(null);
   const menuButtonRef = useRef(null);
@@ -216,17 +216,6 @@ export default function Navbar() {
       router.push(`/shop?search=${encodeURIComponent(value)}`);
     }
   };
-
-  useEffect(() => {
-    const handleScroll = () => {
-      const currentScroll =
-        window.scrollY || document.documentElement.scrollTop || 0;
-      setScrolled(currentScroll > 40);
-    };
-    handleScroll();
-    window.addEventListener("scroll", handleScroll, { passive: true });
-    return () => window.removeEventListener("scroll", handleScroll);
-  }, []);
 
   useEffect(() => {
     // Close the drawer after route navigation.
@@ -275,16 +264,16 @@ export default function Navbar() {
   return (
     <header
       className={`fixed inset-x-0 z-40 transition-all duration-300 ${
-        scrolled ? "top-0 md:top-2.5" : "top-0 md:top-5 xl:top-[30px]"
+        scrolled ? "top-0 md:top-2.5" : "top-0 md:top-5 xl:top-7.5"
       }`}
     >
-      <Container className="!px-0 md:!px-4 lg:!px-0">
+      <Container className="px-0! md:px-4! lg:px-0!">
         <nav
           aria-label="Main navigation"
           className={`relative flex w-full flex-col text-white transition-all duration-300 md:flex-row md:items-center md:rounded-2xl md:px-3 ${
             scrolled
               ? "border-b border-white/10 bg-[#0b141c] shadow-[0_10px_15px_-3px_rgba(0,0,0,0.1),0_4px_6px_-4px_rgba(0,0,0,0.1)] md:h-14 md:border md:border-white/15 md:bg-black/75 md:shadow-[0_14px_34px_-8px_rgba(0,0,0,0.45)] md:backdrop-blur-xl xl:h-16"
-              : "border-b border-white/10 bg-[#0b141c] shadow-[0_10px_15px_-3px_rgba(0,0,0,0.1),0_4px_6px_-4px_rgba(0,0,0,0.1)] md:h-16 md:border md:border-white/15 md:bg-white/[0.11] md:shadow-[0_10px_35px_-10px_rgba(9,27,54,0.08)] md:backdrop-blur-[40px] xl:h-20"
+              : "border-b border-white/10 bg-[#0b141c] shadow-[0_10px_15px_-3px_rgba(0,0,0,0.1),0_4px_6px_-4px_rgba(0,0,0,0.1)] md:h-16 md:border md:border-white/15 md:bg-white/11 md:shadow-[0_10px_35px_-10px_rgba(9,27,54,0.08)] md:backdrop-blur-2xl xl:h-20"
           }`}
         >
           {/* Desktop Layout */}
@@ -296,7 +285,7 @@ export default function Navbar() {
                 width={102}
                 height={57}
                 className={`h-auto transition-all duration-300 ${
-                  scrolled ? "w-[88px]" : "w-[102px]"
+                  scrolled ? "w-22" : "w-25.5"
                 }`}
                 priority
               />
@@ -305,7 +294,7 @@ export default function Navbar() {
             <NavigationLinks />
 
             <div className="flex shrink-0 items-center gap-2">
-              <SearchField className="w-[190px] shrink-0" scrolled={scrolled} onSearch={submitSearch} />
+              <SearchField className="w-47.5 shrink-0" scrolled={scrolled} onSearch={submitSearch} />
               <WishlistAction />
               <CartAction />
               <span
@@ -331,9 +320,9 @@ export default function Navbar() {
           </div>
 
           {/* Mobile Sticky Header (< 768px) */}
-          <div className="flex w-full flex-col pb-[11px] md:hidden">
-            <div className="flex items-center justify-between px-[14px] py-[10px]">
-              <div className="flex items-center gap-[10px]">
+          <div className="flex w-full flex-col pb-2.75 md:hidden">
+            <div className="flex items-center justify-between px-3.5 py-2.5">
+              <div className="flex items-center gap-2.5">
                 <button
                   aria-controls="mobile-navigation"
                   aria-expanded={menuOpen}
@@ -393,7 +382,7 @@ export default function Navbar() {
                     alt=""
                     width={14}
                     height={11}
-                    className="max-h-[14px] max-w-[14px] shrink-0 object-contain brightness-0 invert"
+                    className="max-h-3.5 max-w-3.5 shrink-0 object-contain brightness-0 invert"
                     style={{ width: "auto", height: "auto" }}
                   />
                 </button>
@@ -404,7 +393,7 @@ export default function Navbar() {
               </div>
             </div>
 
-            <div className="w-full px-[14px]">
+            <div className="w-full px-3.5">
               <label className="relative block w-full">
                 <span className="sr-only">Search collection</span>
                 <Image
@@ -412,7 +401,7 @@ export default function Navbar() {
                   alt=""
                   width={11}
                   height={9}
-                  className="pointer-events-none absolute left-3 top-1/2 max-h-[11px] max-w-[11px] shrink-0 -translate-y-1/2 object-contain opacity-60 brightness-0 invert"
+                  className="pointer-events-none absolute left-3 top-1/2 max-h-2.75 max-w-2.75 shrink-0 -translate-y-1/2 object-contain opacity-60 brightness-0 invert"
                   style={{ width: "auto", height: "auto" }}
                 />
                 <input
@@ -432,7 +421,7 @@ export default function Navbar() {
                       submitSearch(event.currentTarget.value);
                     }
                   }}
-                  className="h-8 w-full rounded-full border border-white/15 bg-white/10 pl-[33px] pr-[13px] text-[12px] text-white outline-none placeholder:text-white/50 focus-visible:border-white/40"
+                  className="h-8 w-full rounded-full border border-white/15 bg-white/10 pl-8.25 pr-3.25 text-[12px] text-white outline-none placeholder:text-white/50 focus-visible:border-white/40"
                   placeholder="Search bespoke lawn, banarasi sarees, kurtis..."
                   type="search"
                 />
@@ -453,7 +442,7 @@ export default function Navbar() {
                 alt="Shonkhonil"
                 width={102}
                 height={57}
-                className="h-auto w-16 sm:w-[84px]"
+                className="h-auto w-16 sm:w-21"
                 priority
               />
             </Link>
@@ -481,7 +470,7 @@ export default function Navbar() {
                 aria-controls="mobile-navigation"
                 aria-expanded={menuOpen}
                 aria-label={menuOpen ? "Close menu" : "Open menu"}
-                className="!h-8 !w-8 !rounded-full !border-0 !bg-transparent !p-1 !text-white hover:!bg-white/15"
+                className="h-8! w-8! rounded-full! border-0! bg-transparent! p-1! text-white! hover:bg-white/15!"
                 onClick={() => setMenuOpen((open) => !open)}
                 size="sm"
                 variant="glass"
@@ -508,12 +497,11 @@ export default function Navbar() {
           {/* Mobile Drawer */}
           {menuOpen && (
             <div
-              className="absolute left-0 right-0 top-full mt-2 flex flex-col gap-3 rounded-2xl border border-white/15 bg-black/90 p-3 text-white shadow-2xl backdrop-blur-xl xl:hidden"
+              className="absolute left-0 right-0 top-full flex flex-col gap-3 rounded-2xl border border-white/15 bg-black/90 p-3 text-white shadow-2xl backdrop-blur-xl xl:hidden"
               id="mobile-navigation"
               ref={drawerRef}
             >
               <NavigationLinks mobile onNavigate={() => setMenuOpen(false)} />
-              <SearchField className="w-full" scrolled onSearch={submitSearch} />
               <Link
                 className="rounded-full bg-white px-4 py-2 text-center text-sm font-semibold text-[#091b36]"
                 href={hasAccount ? "/profile" : "/login"}

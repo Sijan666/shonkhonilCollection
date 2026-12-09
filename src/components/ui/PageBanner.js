@@ -8,7 +8,7 @@ export default function PageBanner({
   subtitle,
 }) {
   return (
-    <section className="relative isolate overflow-hidden rounded-b-[28px] bg-[#091b36] pt-[124px] pb-12 text-white shadow-[0_4px_34.8px_rgba(0,0,0,0.58),0_24px_60px_-15px_rgba(9,27,54,0.18)] md:rounded-b-[36px] md:pt-[116px] md:pb-14">
+    <section className="relative isolate overflow-hidden rounded-b-[28px] bg-[#091b36] pt-32 pb-14 text-white shadow-[0_4px_34.8px_rgba(0,0,0,0.58),0_24px_60px_-15px_rgba(9,27,54,0.18)] sm:pt-36 sm:pb-16 md:rounded-b-[36px] md:pt-40 md:pb-20">
       <div
         aria-hidden="true"
         className="pointer-events-none absolute -top-24 -right-24 size-80 rounded-full bg-[#2796b4]/20 blur-3xl"
