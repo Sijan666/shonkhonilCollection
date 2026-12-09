@@ -1,3 +1,10 @@
+import {
+  FaFacebookF,
+  FaInstagram,
+  FaTiktok,
+  FaYoutube,
+} from "react-icons/fa";
+
 const DIRECT_CARDS = [
   {
     id: "address",
@@ -85,32 +92,13 @@ function ContactIcon({ name, className = "size-5 shrink-0" }) {
         </svg>
       );
     case "facebook":
-      return (
-        <svg {...commonProps} fill="currentColor" stroke="none">
-          <path d="M13.7 21v-8h2.7l.4-3h-3.1V8.1c0-.9.3-1.6 1.6-1.6h1.7V3.8c-.3 0-1.3-.1-2.4-.1-2.4 0-4.1 1.5-4.1 4.2V10H7.8v3h2.7v8h3.2Z" />
-        </svg>
-      );
+      return <FaFacebookF aria-hidden="true" className={className} />;
     case "instagram":
-      return (
-        <svg {...commonProps}>
-          <rect height="16" rx="4" width="16" x="4" y="4" />
-          <circle cx="12" cy="12" r="3.5" />
-          <path d="M17.5 6.8h.01" />
-        </svg>
-      );
+      return <FaInstagram aria-hidden="true" className={className} />;
     case "youtube":
-      return (
-        <svg {...commonProps}>
-          <path d="M21 8.2a2.5 2.5 0 0 0-1.7-1.8C17.8 6 12 6 12 6s-5.8 0-7.3.4A2.5 2.5 0 0 0 3 8.2a26 26 0 0 0 0 7.6 2.5 2.5 0 0 0 1.7 1.8c1.5.4 7.3.4 7.3.4s5.8 0 7.3-.4a2.5 2.5 0 0 0 1.7-1.8 26 26 0 0 0 0-7.6Z" />
-          <path d="m10 15 5-3-5-3v6Z" fill="currentColor" stroke="none" />
-        </svg>
-      );
+      return <FaYoutube aria-hidden="true" className={className} />;
     case "tiktok":
-      return (
-        <svg {...commonProps} fill="currentColor" stroke="none">
-          <path d="M14 3h3c.2 2.1 1.4 3.4 3.5 3.6v3.1a8.6 8.6 0 0 1-3.5-1v6.2a5.4 5.4 0 1 1-5.4-5.4c.5 0 1 .1 1.4.2v3.2a2.4 2.4 0 1 0 1.1 2V3Z" />
-        </svg>
-      );
+      return <FaTiktok aria-hidden="true" className={className} />;
     default:
       return null;
   }
