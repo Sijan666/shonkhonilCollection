@@ -1,6 +1,8 @@
 "use client";
 
 import Link from "next/link";
+import { FaChevronLeft, FaChevronRight } from "react-icons/fa";
+import { FiGrid, FiList, FiSliders } from "react-icons/fi";
 import { useMemo, useRef, useState } from "react";
 import ProductCard from "../sections/ProductCard";
 import Button from "../ui/Button";
@@ -20,103 +22,6 @@ import {
 
 const ITEMS_PER_PAGE = 9;
 
-function LayoutGridIcon() {
-  return (
-    <svg
-      aria-hidden="true"
-      className="size-4 shrink-0"
-      fill="none"
-      stroke="currentColor"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-      strokeWidth={1.8}
-      viewBox="0 0 24 24"
-    >
-      <rect height="7" rx="1.5" width="7" x="3" y="3" />
-      <rect height="7" rx="1.5" width="7" x="14" y="3" />
-      <rect height="7" rx="1.5" width="7" x="14" y="14" />
-      <rect height="7" rx="1.5" width="7" x="3" y="14" />
-    </svg>
-  );
-}
-
-function ListIcon() {
-  return (
-    <svg
-      aria-hidden="true"
-      className="size-4 shrink-0"
-      fill="none"
-      stroke="currentColor"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-      strokeWidth={1.8}
-      viewBox="0 0 24 24"
-    >
-      <line x1="8" x2="21" y1="6" y2="6" />
-      <line x1="8" x2="21" y1="12" y2="12" />
-      <line x1="8" x2="21" y1="18" y2="18" />
-      <circle cx="4" cy="6" fill="currentColor" r="1" stroke="none" />
-      <circle cx="4" cy="12" fill="currentColor" r="1" stroke="none" />
-      <circle cx="4" cy="18" fill="currentColor" r="1" stroke="none" />
-    </svg>
-  );
-}
-
-function SlidersIcon() {
-  return (
-    <svg
-      aria-hidden="true"
-      className="size-3.5 shrink-0"
-      fill="none"
-      stroke="currentColor"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-      strokeWidth={1.8}
-      viewBox="0 0 24 24"
-    >
-      <line x1="4" x2="20" y1="6" y2="6" />
-      <line x1="4" x2="20" y1="12" y2="12" />
-      <line x1="4" x2="20" y1="18" y2="18" />
-      <circle cx="8" cy="6" fill="currentColor" r="2" />
-      <circle cx="16" cy="12" fill="currentColor" r="2" />
-      <circle cx="10" cy="18" fill="currentColor" r="2" />
-    </svg>
-  );
-}
-
-function ChevronLeftIcon() {
-  return (
-    <svg
-      aria-hidden="true"
-      className="size-4 shrink-0"
-      fill="none"
-      stroke="currentColor"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-      strokeWidth={1.8}
-      viewBox="0 0 24 24"
-    >
-      <path d="m15 18-6-6 6-6" />
-    </svg>
-  );
-}
-
-function ChevronRightIcon() {
-  return (
-    <svg
-      aria-hidden="true"
-      className="size-4 shrink-0"
-      fill="none"
-      stroke="currentColor"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-      strokeWidth={1.8}
-      viewBox="0 0 24 24"
-    >
-      <path d="m9 18 6-6-6-6" />
-    </svg>
-  );
-}
 
 function getPageWindow(current, total) {
   if (total <= 5) {
@@ -381,7 +286,10 @@ export default function ShopCatalog() {
             onClick={() => setMobileDrawerOpen(true)}
             type="button"
           >
-            <SlidersIcon />
+            <FiSliders
+              aria-hidden="true"
+              className="size-3.5 shrink-0"
+            />
             <span>Filters</span>
             {activeChips.length > 0 && (
               <span className="flex size-4 items-center justify-center rounded-full bg-[#2796b4] text-[10px] font-bold text-white">
@@ -439,7 +347,10 @@ export default function ShopCatalog() {
                 onClick={() => setViewMode("grid")}
                 type="button"
               >
-                <LayoutGridIcon />
+                <FiGrid
+                  aria-hidden="true"
+                  className="size-4 shrink-0"
+                />
               </button>
               <button
                 aria-label="List view"
@@ -452,7 +363,10 @@ export default function ShopCatalog() {
                 onClick={() => setViewMode("list")}
                 type="button"
               >
-                <ListIcon />
+                <FiList
+                  aria-hidden="true"
+                  className="size-4 shrink-0"
+                />
               </button>
             </div>
           </div>
@@ -494,38 +408,38 @@ export default function ShopCatalog() {
               inStockOnly={inStockOnly}
               maxPrice={maxPrice}
               onChangeMaxPrice={(value) => {
-                setSelectedBracket(null);
-                setMaxPrice(value);
-                setCurrentPage(1);
+              setSelectedBracket(null);
+              setMaxPrice(value);
+              setCurrentPage(1);
               }}
               onClearAll={resetAllFilters}
               onSelectBracket={(bracketId) => {
-                setSelectedBracket(bracketId);
-                setCurrentPage(1);
+              setSelectedBracket(bracketId);
+              setCurrentPage(1);
               }}
               onSelectCategory={(cat) => {
-                setSelectedCategory(cat);
-                setCurrentPage(1);
+              setSelectedCategory(cat);
+              setCurrentPage(1);
               }}
               onToggleFabric={(fabric) => {
-                setSelectedFabrics((prev) =>
-                  prev.includes(fabric)
-                    ? prev.filter((f) => f !== fabric)
-                    : [...prev, fabric]
-                );
-                setCurrentPage(1);
+              setSelectedFabrics((prev) =>
+              prev.includes(fabric)
+              ? prev.filter((f) => f !== fabric)
+              : [...prev, fabric]
+              );
+              setCurrentPage(1);
               }}
               onToggleInStock={() => {
-                setInStockOnly((prev) => !prev);
-                setCurrentPage(1);
+              setInStockOnly((prev) => !prev);
+              setCurrentPage(1);
               }}
               onToggleTag={(tag) => {
-                setSelectedTags((prev) =>
-                  prev.includes(tag)
-                    ? prev.filter((t) => t !== tag)
-                    : [...prev, tag]
-                );
-                setCurrentPage(1);
+              setSelectedTags((prev) =>
+              prev.includes(tag)
+              ? prev.filter((t) => t !== tag)
+              : [...prev, tag]
+              );
+              setCurrentPage(1);
               }}
               selectedBracket={selectedBracket}
               selectedCategory={selectedCategory}
@@ -617,7 +531,10 @@ export default function ShopCatalog() {
                         }
                         type="button"
                       >
-                        <ChevronLeftIcon />
+                        <FaChevronLeft
+                          aria-hidden="true"
+                          className="size-4 shrink-0"
+                        />
                       </button>
 
                       {getPageWindow(safePage, totalPages).map((item, idx) =>
@@ -656,7 +573,10 @@ export default function ShopCatalog() {
                         }
                         type="button"
                       >
-                        <ChevronRightIcon />
+                        <FaChevronRight
+                          aria-hidden="true"
+                          className="size-4 shrink-0"
+                        />
                       </button>
                     </nav>
                   )}
@@ -700,38 +620,38 @@ export default function ShopCatalog() {
               inStockOnly={inStockOnly}
               maxPrice={maxPrice}
               onChangeMaxPrice={(value) => {
-                setSelectedBracket(null);
-                setMaxPrice(value);
-                setCurrentPage(1);
+              setSelectedBracket(null);
+              setMaxPrice(value);
+              setCurrentPage(1);
               }}
               onClearAll={resetAllFilters}
               onSelectBracket={(bracketId) => {
-                setSelectedBracket(bracketId);
-                setCurrentPage(1);
+              setSelectedBracket(bracketId);
+              setCurrentPage(1);
               }}
               onSelectCategory={(cat) => {
-                setSelectedCategory(cat);
-                setCurrentPage(1);
+              setSelectedCategory(cat);
+              setCurrentPage(1);
               }}
               onToggleFabric={(fabric) => {
-                setSelectedFabrics((prev) =>
-                  prev.includes(fabric)
-                    ? prev.filter((f) => f !== fabric)
-                    : [...prev, fabric]
-                );
-                setCurrentPage(1);
+              setSelectedFabrics((prev) =>
+              prev.includes(fabric)
+              ? prev.filter((f) => f !== fabric)
+              : [...prev, fabric]
+              );
+              setCurrentPage(1);
               }}
               onToggleInStock={() => {
-                setInStockOnly((prev) => !prev);
-                setCurrentPage(1);
+              setInStockOnly((prev) => !prev);
+              setCurrentPage(1);
               }}
               onToggleTag={(tag) => {
-                setSelectedTags((prev) =>
-                  prev.includes(tag)
-                    ? prev.filter((t) => t !== tag)
-                    : [...prev, tag]
-                );
-                setCurrentPage(1);
+              setSelectedTags((prev) =>
+              prev.includes(tag)
+              ? prev.filter((t) => t !== tag)
+              : [...prev, tag]
+              );
+              setCurrentPage(1);
               }}
               selectedBracket={selectedBracket}
               selectedCategory={selectedCategory}

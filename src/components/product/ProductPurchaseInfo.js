@@ -1,6 +1,7 @@
 "use client";
 
 import Image from "next/image";
+import { FiAward, FiCreditCard, FiRefreshCw } from "react-icons/fi";
 import { useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
 import Button from "../ui/Button";
@@ -309,14 +310,10 @@ export default function ProductPurchaseInfo({ product }) {
             size="md"
             variant="primary"
           >
-            <Image
-              src={SHOP_ICONS.cart}
-              alt=""
-              width={13}
-              height={16}
-              className="shrink-0"
-              style={{ width: "auto", height: "auto" }}
-            />
+              <SHOP_ICONS.cart
+                aria-hidden="true"
+                className="size-4 shrink-0 text-white"
+              />
             {!product.inStock
               ? "Sold Out"
               : isAdded
@@ -350,42 +347,30 @@ export default function ProductPurchaseInfo({ product }) {
       {/* Trust Highlights */}
       <div className="grid grid-cols-1 gap-2.5 border-t border-[#e2e8f0] pt-4 sm:grid-cols-3">
         <div className="flex items-center gap-2.5 rounded-xl border border-[#e2e8f0] bg-white p-3">
-          <Image
-            src="/images/sections/collection-purity.svg"
-            alt=""
-            width={18}
-            height={18}
-            className="size-[18px] shrink-0 object-contain"
-            style={{ width: "auto", height: "auto" }}
-          />
+            <FiAward
+              aria-hidden="true"
+              className="size-[18px] shrink-0 text-[#005fa8]"
+            />
           <span className="text-[11px] font-semibold leading-4 text-[#091b36]">
             Authentic Bangladeshi Handloom
           </span>
         </div>
 
         <div className="flex items-center gap-2.5 rounded-xl border border-[#e2e8f0] bg-white p-3">
-          <Image
-            src="/images/sections/why-payment.svg"
-            alt=""
-            width={18}
-            height={18}
-            className="size-[18px] shrink-0 object-contain"
-            style={{ width: "auto", height: "auto" }}
-          />
+            <FiCreditCard
+              aria-hidden="true"
+              className="size-[18px] shrink-0 text-[#5d4dbd]"
+            />
           <span className="text-[11px] font-semibold leading-4 text-[#091b36]">
             Cash on Delivery Available
           </span>
         </div>
 
         <div className="flex items-center gap-2.5 rounded-xl border border-[#e2e8f0] bg-white p-3">
-          <Image
-            src="/images/sections/why-returns.svg"
-            alt=""
-            width={18}
-            height={18}
-            className="size-[18px] shrink-0 object-contain"
-            style={{ width: "auto", height: "auto" }}
-          />
+            <FiRefreshCw
+              aria-hidden="true"
+              className="size-[18px] shrink-0 text-[#006581]"
+            />
           <span className="text-[11px] font-semibold leading-4 text-[#091b36]">
             Easy 7-Day Exchange
           </span>

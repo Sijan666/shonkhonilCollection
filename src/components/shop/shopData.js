@@ -1,3 +1,6 @@
+import { FaRegHeart, FaStar } from "react-icons/fa";
+import { FiShoppingBag } from "react-icons/fi";
+
 export const SHOP_CATEGORIES = [
   "All",
   "Lawn Suits",
@@ -32,9 +35,9 @@ export const SORT_OPTIONS = [
 ];
 
 export const SHOP_ICONS = {
-  wishlist: "/images/sections/featured-wishlist.svg",
-  star: "/images/sections/featured-star.svg",
-  cart: "/images/sections/featured-cart.svg",
+  wishlist: FaRegHeart,
+  star: FaStar,
+  cart: FiShoppingBag,
 };
 
 export const SHOP_PRODUCTS = [

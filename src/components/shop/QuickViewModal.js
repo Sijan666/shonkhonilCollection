@@ -15,6 +15,8 @@ export default function QuickViewModal({
   onAddToBag,
 }) {
   const { addToCart } = useCart();
+  const StarIcon = SHOP_ICONS.star;
+  const CartIcon = SHOP_ICONS.cart;
   const [selectedSize, setSelectedSize] = useState("M");
 
   useEffect(() => {
@@ -71,13 +73,9 @@ export default function QuickViewModal({
                 {product.category}
               </span>
               <span className="flex items-center gap-1 text-[12px]">
-                <Image
-                  src={SHOP_ICONS.star}
-                  alt=""
-                  width={12}
-                  height={11}
-                  className="shrink-0"
-                  style={{ width: "auto", height: "auto" }}
+                <StarIcon
+                  aria-hidden="true"
+                  className="size-3 shrink-0 text-[#f59e0b]"
                 />
                 <span className="font-bold text-[#091b36]">
                   {product.rating}
@@ -175,13 +173,9 @@ export default function QuickViewModal({
             size="md"
             variant="primary"
           >
-            <Image
-              src={SHOP_ICONS.cart}
-              alt=""
-              width={11}
-              height={14}
-              className="shrink-0"
-              style={{ width: "auto", height: "auto" }}
+            <CartIcon
+              aria-hidden="true"
+              className="size-3.5 shrink-0 text-white"
             />
             {!product.inStock
               ? "Currently Sold Out"

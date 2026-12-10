@@ -14,6 +14,8 @@ export default function ProductListCard({
   onQuickView,
 }) {
   const { addToCart } = useCart();
+  const StarIcon = SHOP_ICONS.star;
+  const CartIcon = SHOP_ICONS.cart;
   const productHref = product.slug ? `/shop/${product.slug}` : "/shop";
 
   return (
@@ -57,13 +59,9 @@ export default function ProductListCard({
             </div>
 
             <span className="flex shrink-0 items-center gap-1 text-[12px] leading-[18px]">
-              <Image
-                src={SHOP_ICONS.star}
-                alt=""
-                width={12}
-                height={11}
-                className="shrink-0"
-                style={{ width: "auto", height: "auto" }}
+              <StarIcon
+                aria-hidden="true"
+                className="size-3 shrink-0 text-[#f59e0b]"
               />
               <span className="font-bold text-[#091b36]">{product.rating}</span>
               <span className="text-[#717783]">{product.reviews}</span>
@@ -118,13 +116,9 @@ export default function ProductListCard({
                   : "!bg-[#2796b4]"
             }`}
           >
-            <Image
-              src={SHOP_ICONS.cart}
-              alt=""
-              width={11}
-              height={14}
-              className="shrink-0"
-              style={{ width: "auto", height: "auto" }}
+            <CartIcon
+              aria-hidden="true"
+              className="size-3.5 shrink-0 text-white"
             />
             {!product.inStock
               ? "Sold Out"
