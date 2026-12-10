@@ -7,6 +7,7 @@ import Container from "@/components/ui/Container";
 import PageBanner from "@/components/ui/PageBanner";
 import { useCart } from "@/context/CartContext";
 import { useWishlist } from "@/context/WishlistContext";
+import { FaRegHeart } from "react-icons/fa";
 
 function formatPrice(amount) {
   return `৳ ${Number(amount || 0).toLocaleString("en-BD")}`;
@@ -162,18 +163,10 @@ function EmptyWishlist() {
   return (
     <section className="mx-auto flex max-w-xl flex-col items-center rounded-2xl border border-[#e2e8f0] bg-white px-5 py-12 text-center shadow-[0_12px_35px_-20px_rgba(9,27,54,0.22)] sm:py-16">
       <span className="flex size-14 items-center justify-center rounded-full bg-[#eff8fb] text-[#2796b4]">
-        <svg
+        <FaRegHeart
           aria-hidden="true"
           className="size-7"
-          fill="none"
-          stroke="currentColor"
-          strokeLinecap="round"
-          strokeLinejoin="round"
-          strokeWidth="1.5"
-          viewBox="0 0 24 24"
-        >
-          <path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z" />
-        </svg>
+        />
       </span>
       <h2 className="mt-4 text-[20px] font-semibold text-[#091b36]">
         Your wishlist is currently empty

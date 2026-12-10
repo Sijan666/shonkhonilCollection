@@ -9,6 +9,7 @@ import PromoCodeField from "@/components/checkout/PromoCodeField";
 import { getCurrentSession } from "@/components/auth/authStorage";
 import { useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
+import { HiOutlineShoppingBag } from "react-icons/hi2";
 
 function formatPrice(amount) {
   return `৳ ${amount.toLocaleString("en-BD")}`;
@@ -218,19 +219,10 @@ function EmptyCart() {
   return (
     <section className="mx-auto flex max-w-xl flex-col items-center rounded-2xl border border-[#e2e8f0] bg-white px-5 py-12 text-center shadow-[0_12px_35px_-20px_rgba(9,27,54,0.22)] sm:py-16">
       <span className="flex size-14 items-center justify-center rounded-full bg-[#eff8fb] text-[#2796b4]">
-        <svg
+        <HiOutlineShoppingBag
           aria-hidden="true"
           className="size-7"
-          fill="none"
-          stroke="currentColor"
-          strokeLinecap="round"
-          strokeLinejoin="round"
-          strokeWidth="1.5"
-          viewBox="0 0 24 24"
-        >
-          <path d="M5 8h14l1 12H4L5 8Z" />
-          <path d="M9 9V6a3 3 0 0 1 6 0v3" />
-        </svg>
+        />
       </span>
       <h2 className="mt-4 text-[20px] font-semibold text-[#091b36]">
         Your shopping bag is currently empty

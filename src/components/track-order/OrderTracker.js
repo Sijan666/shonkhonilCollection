@@ -5,6 +5,7 @@ import { useEffect, useState } from "react";
 import { z } from "zod";
 import { normalizePhone } from "@/components/auth/authStorage";
 import { FieldError, inputClassName } from "@/components/auth/AuthControls";
+import { FaLongArrowAltRight } from "react-icons/fa";
 
 const orderLookupSchema = z.object({
   orderId: z.string().trim().min(1, "Enter your order reference."),
@@ -280,20 +281,10 @@ function TrackerGuidance() {
   return (
     <div className="flex min-h-72 flex-col justify-center rounded-2xl border border-dashed border-[#cbd5e1] bg-white p-6 text-center sm:p-8">
       <span className="mx-auto flex size-12 items-center justify-center rounded-full bg-[#eff8fb] text-[#2796b4]">
-        <svg
+        <FaLongArrowAltRight
           aria-hidden="true"
           className="size-6"
-          fill="none"
-          stroke="currentColor"
-          strokeWidth="1.7"
-          viewBox="0 0 24 24"
-        >
-          <path
-            d="M3 12h18M13 4l8 8-8 8"
-            strokeLinecap="round"
-            strokeLinejoin="round"
-          />
-        </svg>
+        />
       </span>
       <h2 className="mt-4 text-[16px] font-semibold text-[#091b36]">
         Your order journey, at a glance

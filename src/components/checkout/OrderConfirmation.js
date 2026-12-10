@@ -2,6 +2,7 @@
 
 import Image from "next/image";
 import Link from "next/link";
+import { FiCheck } from "react-icons/fi";
 
 const paymentLabels = {
   cod: "Cash on Delivery",
@@ -23,18 +24,10 @@ export default function OrderConfirmation({ order }) {
     <section className="mx-auto max-w-4xl overflow-hidden rounded-3xl border border-[#dce4ec] bg-white shadow-[0_20px_55px_-25px_rgba(9,27,54,0.28)]">
       <div className="bg-[#091b36] px-5 py-8 text-center text-white sm:px-8 sm:py-10">
         <span className="mx-auto flex size-12 items-center justify-center rounded-full border border-white/20 bg-white/10 text-[#71d5ee]">
-          <svg
+          <FiCheck
             aria-hidden="true"
             className="size-6"
-            fill="none"
-            stroke="currentColor"
-            strokeLinecap="round"
-            strokeLinejoin="round"
-            strokeWidth="1.8"
-            viewBox="0 0 24 24"
-          >
-            <path d="m5 12 4 4L19 6" />
-          </svg>
+          />
         </span>
         <p className="mt-4 text-[10px] font-semibold tracking-[1.5px] text-[#71d5ee] uppercase">
           Order received
