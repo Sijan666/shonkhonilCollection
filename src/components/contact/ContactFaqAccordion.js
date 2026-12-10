@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { FaChevronDown } from "react-icons/fa";
 
 const FAQ_ITEMS = [
   {
@@ -73,20 +74,9 @@ export default function ContactFaqAccordion() {
                     : "bg-[#f1f5f9] text-[#475569]"
                 }`}
               >
-                <svg
+                <FaChevronDown
                   aria-hidden="true"
-                  className={`size-4 shrink-0 transition-transform duration-200 ${
-                    isOpen ? "rotate-180" : ""
-                  }`}
-                  fill="none"
-                  stroke="currentColor"
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                  strokeWidth="2"
-                  viewBox="0 0 24 24"
-                >
-                  <path d="m6 9 6 6 6-6" />
-                </svg>
+                />
               </span>
             </button>
 

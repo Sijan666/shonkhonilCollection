@@ -1,6 +1,10 @@
 import {
+  FaClock,
+  FaEnvelope,
   FaFacebookF,
+  FaMapMarkerAlt,
   FaInstagram,
+  FaPhoneAlt,
   FaTiktok,
   FaYoutube,
 } from "react-icons/fa";
@@ -52,53 +56,39 @@ const SOCIAL_CHANNELS = [
 ];
 
 function ContactIcon({ name, className = "size-5 shrink-0" }) {
-  const commonProps = {
-    "aria-hidden": true,
-    className,
-    fill: "none",
-    stroke: "currentColor",
-    strokeLinecap: "round",
-    strokeLinejoin: "round",
-    strokeWidth: 1.8,
-    viewBox: "0 0 24 24",
-  };
-
   switch (name) {
     case "pin":
-      return (
-        <svg {...commonProps}>
-          <path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z" />
-          <circle cx="12" cy="10" r="2.5" />
-        </svg>
-      );
+      return <FaMapMarkerAlt
+  aria-hidden="true"
+/>;
     case "phone":
-      return (
-        <svg {...commonProps}>
-          <path d="M7 3H4a1 1 0 0 0-1 1c0 9.4 7.6 17 17 17a1 1 0 0 0 1-1v-3l-5-2-2 2a14 14 0 0 1-6-6l2-2-2-5Z" />
-        </svg>
-      );
+      return <FaPhoneAlt
+  aria-hidden="true"
+/>;
     case "mail":
-      return (
-        <svg {...commonProps}>
-          <rect height="15" rx="2" width="20" x="2" y="4.5" />
-          <path d="m3 6 9 7 9-7" />
-        </svg>
-      );
+      return <FaEnvelope
+  aria-hidden="true"
+/>;
     case "clock":
-      return (
-        <svg {...commonProps}>
-          <circle cx="12" cy="12" r="9" />
-          <path d="M12 7v5l3 2" />
-        </svg>
-      );
+      return <FaClock
+  aria-hidden="true"
+/>;
     case "facebook":
-      return <FaFacebookF aria-hidden="true" className={className} />;
+      return <FaFacebookF
+  aria-hidden="true"
+/>;
     case "instagram":
-      return <FaInstagram aria-hidden="true" className={className} />;
+      return <FaInstagram
+  aria-hidden="true"
+/>;
     case "youtube":
-      return <FaYoutube aria-hidden="true" className={className} />;
+      return <FaYoutube
+  aria-hidden="true"
+/>;
     case "tiktok":
-      return <FaTiktok aria-hidden="true" className={className} />;
+      return <FaTiktok
+  aria-hidden="true"
+/>;
     default:
       return null;
   }

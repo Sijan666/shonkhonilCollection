@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import Button from "@/components/ui/Button";
+import { FiCheck } from "react-icons/fi";
 
 const SUBJECT_OPTIONS = [
   "Order & Delivery Support",
@@ -97,18 +98,10 @@ export default function ContactInquiryForm() {
       <div className="flex h-full min-w-0 flex-col justify-between rounded-[24px] border border-[#2796b4]/25 bg-white p-5 shadow-[0_12px_36px_rgba(9,27,54,0.06)] sm:p-8">
         <div className="flex flex-col items-start gap-4">
           <div className="flex size-12 shrink-0 items-center justify-center rounded-2xl bg-[#091b36] text-[#62d4ff] shadow-[0_8px_20px_rgba(9,27,54,0.16)]">
-            <svg
+            <FiCheck
               aria-hidden="true"
               className="size-6 shrink-0"
-              fill="none"
-              stroke="currentColor"
-              strokeLinecap="round"
-              strokeLinejoin="round"
-              strokeWidth="2"
-              viewBox="0 0 24 24"
-            >
-              <path d="M20 6 9 17l-5-5" />
-            </svg>
+            />
           </div>
 
           <span className="rounded-full bg-[#e6f7fc] px-3 py-1 text-[11px] font-semibold tracking-[0.9px] text-[#0f5b78] uppercase">

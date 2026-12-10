@@ -1,6 +1,8 @@
 "use client";
 
 import { useRouter } from "next/navigation";
+import { FaMapMarkerAlt } from "react-icons/fa";
+import { FiLock, FiLogOut, FiPackage, FiUser } from "react-icons/fi";
 import { signOutUser } from "@/components/auth/authStorage";
 
 const profileTabs = [
@@ -99,50 +101,16 @@ export default function ProfileSidebar({
 }
 
 function TabIcon({ name }) {
-  const iconPaths = {
-    person: (
-      <>
-        <circle cx="12" cy="8" r="3.5" />
-        <path d="M5 20c.8-3.2 3.2-4.8 7-4.8s6.2 1.6 7 4.8" />
-      </>
-    ),
-    orders: (
-      <>
-        <path d="M5 5.5h14v15H5z" />
-        <path d="M8 9h8M8 12.5h8M8 16h5" />
-      </>
-    ),
-    pin: (
-      <>
-        <path d="M19 10c0 5-7 11-7 11S5 15 5 10a7 7 0 1 1 14 0Z" />
-        <circle cx="12" cy="10" r="2.2" />
-      </>
-    ),
-    lock: (
-      <>
-        <rect height="10" rx="2" width="14" x="5" y="10" />
-        <path d="M8 10V7a4 4 0 0 1 8 0v3M12 14v2" />
-      </>
-    ),
-    logout: (
-      <>
-        <path d="M10 5H5v14h5M14 8l4 4-4 4M18 12H9" />
-      </>
-    ),
+  const icons = {
+    person: FiUser,
+    orders: FiPackage,
+    pin: FaMapMarkerAlt,
+    lock: FiLock,
+    logout: FiLogOut,
   };
+  const Icon = icons[name];
 
-  return (
-    <svg
-      aria-hidden="true"
-      className="size-[17px] shrink-0"
-      fill="none"
-      stroke="currentColor"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-      strokeWidth="1.6"
-      viewBox="0 0 24 24"
-    >
-      {iconPaths[name]}
-    </svg>
-  );
+  return Icon ? (
+    <Icon aria-hidden="true" className="size-[17px] shrink-0" />
+  ) : null;
 }

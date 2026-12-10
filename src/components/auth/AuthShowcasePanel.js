@@ -1,4 +1,5 @@
 import Image from "next/image";
+import { FiShield } from "react-icons/fi";
 
 const memberPerks = [
   "Early access to new atelier collections",
@@ -25,24 +26,10 @@ export default function AuthShowcasePanel({ children }) {
 
         <div className="flex items-center gap-3">
           <span className="flex size-12 items-center justify-center rounded-full border border-white/40 bg-white/10 text-[#bfeeff]">
-            <svg
+            <FiShield
               aria-hidden="true"
               className="size-7"
-              fill="none"
-              viewBox="0 0 32 32"
-            >
-              <path
-                d="M16 3.5 26 7v8.2c0 6.1-4.1 10.8-10 13.3-5.9-2.5-10-7.2-10-13.3V7l10-3.5Z"
-                stroke="currentColor"
-                strokeWidth="1.5"
-              />
-              <path
-                d="M16 9v14M10.5 13.5h11M11.5 18.5h9"
-                stroke="currentColor"
-                strokeLinecap="round"
-                strokeWidth="1.5"
-              />
-            </svg>
+            />
           </span>
           <div>
             <p className="text-[17px] font-semibold tracking-[0.08em]">
