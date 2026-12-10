@@ -15,6 +15,8 @@ export default function ProductCard({
   onQuickView,
 }) {
   const { addToCart } = useCart();
+  const StarIcon = icons.star;
+  const CartIcon = icons.cart;
   const cardPadding =
     variant === "featured" ? "p-2" : "px-2 pt-2 pb-[14px]";
   const productHref = product.slug ? `/shop/${product.slug}` : "/shop";
@@ -57,13 +59,9 @@ export default function ProductCard({
             {product.category}
           </span>
           <span className="flex shrink-0 items-center gap-1 text-[11px] leading-4 sm:text-xs">
-            <Image
-              src={icons.star}
-              alt=""
-              width={12}
-              height={11}
-              className="shrink-0"
-              style={{ width: "auto", height: "auto" }}
+            <StarIcon
+              aria-hidden="true"
+              className="size-3 shrink-0 text-[#f59e0b]"
             />
             <span className="font-bold text-[#091b36]">{product.rating}</span>
             <span className="text-[#717783]">{product.reviews}</span>
@@ -107,13 +105,9 @@ export default function ProductCard({
             isAdded ? "!bg-[#0f718c]" : "!bg-[#2796b4]"
           }`}
         >
-          <Image
-            src={icons.cart}
-            alt=""
-            width={11}
-            height={14}
-            className="shrink-0"
-            style={{ width: "auto", height: "auto" }}
+          <CartIcon
+            aria-hidden="true"
+            className="size-3.5 shrink-0 text-white"
           />
           {isAdded ? "Added to Cart ✓" : "Add to Cart"}
         </Button>

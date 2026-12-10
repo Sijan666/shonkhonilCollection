@@ -1,4 +1,9 @@
-import Image from "next/image";
+import {
+  FiCreditCard,
+  FiHeadphones,
+  FiRefreshCw,
+  FiTruck,
+} from "react-icons/fi";
 import Container from "../ui/Container";
 import inter from "../ui/inter";
 
@@ -7,7 +12,8 @@ const benefits = [
     title: "Fast Nationwide Delivery",
     description:
       "Express delivery within 24-48 hours across Dhaka city and door-to-door coverage nationwide throughout Bangladesh.",
-    icon: "/images/sections/why-delivery.svg",
+    icon: FiTruck,
+    iconColor: "text-[#005fa8]",
     iconBackground: "bg-[rgba(0,95,168,0.1)]",
     mobileIconBackground: "bg-[#f0fdfa]",
   },
@@ -15,7 +21,8 @@ const benefits = [
     title: "Secure Local Payment",
     description:
       "100% encrypted checkout with instant bKash, Nagad, Visa, Mastercard, and Cash on Delivery at your doorstep.",
-    icon: "/images/sections/why-payment.svg",
+    icon: FiCreditCard,
+    iconColor: "text-[#5d4dbd]",
     iconBackground: "bg-[rgba(93,77,189,0.1)]",
     mobileIconBackground: "bg-[#ecfdf5]",
   },
@@ -23,7 +30,8 @@ const benefits = [
     title: "7-Day Easy Returns",
     description:
       "Simple hassle-free size exchanges and returns policy designed to ensure complete peace of mind for every ensemble.",
-    icon: "/images/sections/why-returns.svg",
+    icon: FiRefreshCw,
+    iconColor: "text-[#006581]",
     iconBackground: "bg-[rgba(0,101,129,0.1)]",
     mobileIconBackground: "bg-[#eff6ff]",
   },
@@ -31,7 +39,8 @@ const benefits = [
     title: "24/7 Dedicated Support",
     description:
       "Direct WhatsApp concierge and telephone assistance for fabric guidance, sizing advice, and tracking queries.",
-    icon: "/images/sections/why-support.svg",
+    icon: FiHeadphones,
+    iconColor: "text-[#0878d1]",
     iconBackground: "bg-[rgba(8,120,209,0.1)]",
     mobileIconBackground: "bg-[#f5f3ff]",
   },
@@ -67,13 +76,9 @@ export default function WhyChooseSection() {
               <div
                 className={`mb-2 flex size-8 shrink-0 items-center justify-center rounded-[8px] ${benefit.mobileIconBackground}`}
               >
-                <Image
-                  src={benefit.icon}
-                  alt=""
-                  width={16}
-                  height={16}
-                  className="max-h-4 max-w-4 shrink-0 object-contain"
-                  style={{ width: "auto", height: "auto" }}
+                <benefit.icon
+                  aria-hidden="true"
+                  className={`size-4 shrink-0 ${benefit.iconColor}`}
                 />
               </div>
               <h3 className="mb-1 text-[12px] font-semibold leading-4 text-[#0f172a]">
@@ -116,13 +121,9 @@ export default function WhyChooseSection() {
               <div
                 className={`flex size-12 shrink-0 items-center justify-center rounded-xl ${benefit.iconBackground}`}
               >
-                <Image
-                  src={benefit.icon}
-                  alt=""
-                  width={22}
-                  height={22}
-                  className="shrink-0"
-                  style={{ width: "auto", height: "auto" }}
+                <benefit.icon
+                  aria-hidden="true"
+                  className={`size-[22px] shrink-0 ${benefit.iconColor}`}
                 />
               </div>
               <h3 className="text-[20px] font-bold leading-7 text-[#091b36]">

@@ -1,6 +1,7 @@
 "use client";
 
-import Image from "next/image";
+import { FaChevronDown, FaStar } from "react-icons/fa";
+import { FiShoppingBag } from "react-icons/fi";
 import { useMemo, useState } from "react";
 import Container from "../ui/Container";
 import inter from "../ui/inter";
@@ -126,9 +127,8 @@ const products = [
 ];
 
 const icons = {
-  wishlist: "/images/sections/featured-wishlist.svg",
-  star: "/images/sections/featured-star.svg",
-  cart: "/images/sections/featured-cart.svg",
+  star: FaStar,
+  cart: FiShoppingBag,
 };
 
 const sortOptions = [
@@ -228,13 +228,9 @@ export default function FeaturedProducts() {
                 type="button"
               >
                 {sortBy}
-                <Image
-                  src="/images/sections/featured-chevron.svg"
-                  alt=""
-                  width={7}
-                  height={5}
-                  className="shrink-0"
-                  style={{ width: "auto", height: "auto" }}
+                <FaChevronDown
+                  aria-hidden="true"
+                  className="size-2 shrink-0 text-[#404752]"
                 />
               </button>
 
@@ -361,12 +357,9 @@ export default function FeaturedProducts() {
               type="button"
             >
               {sortBy}
-              <Image
-                src="/images/sections/featured-chevron.svg"
-                alt=""
-                width={7}
-                height={5}
-                style={{ width: "auto", height: "auto" }}
+              <FaChevronDown
+                aria-hidden="true"
+                className="size-2 shrink-0 text-[#091b36]"
               />
             </button>
 

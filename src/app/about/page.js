@@ -1,5 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
+import { FiAward, FiCheckCircle } from "react-icons/fi";
+import { HiOutlineSparkles } from "react-icons/hi2";
 import Button from "@/components/ui/Button";
 import Container from "@/components/ui/Container";
 import PageBanner from "@/components/ui/PageBanner";
@@ -24,21 +26,24 @@ const pillars = [
     title: "Pure Fabrics",
     description:
       "Every silhouette begins with authentic Dhakai Jamdani, featherlight Muslin, and breathable Pure Lawn sourced directly from heritage weaving clusters.",
-    icon: "/images/sections/collection-purity.svg",
+    icon: FiAward,
+    iconColor: "text-[#005fa8]",
   },
   {
     eyebrow: "02 • Heritage Looms",
     title: "Ethical Artisan Craft",
     description:
       "We partner directly with multi-generational weavers and embroiderers across Bangladesh, ensuring fair-wage livelihoods and living craft preservation.",
-    icon: "/images/sections/collection-artisan.svg",
+    icon: HiOutlineSparkles,
+    iconColor: "text-[#5d4dbd]",
   },
   {
     eyebrow: "03 • Atelier Standard",
     title: "Bespoke Tailoring Precision",
     description:
       "From hand-finished zari hems to modern structured drapes, each garment undergoes meticulous pattern engineering and multi-point quality inspection.",
-    icon: "/images/sections/collection-check.svg",
+    icon: FiCheckCircle,
+    iconColor: "text-[#001c38]",
   },
 ];
 
@@ -163,13 +168,9 @@ export default function AboutPage() {
                     {pillar.eyebrow}
                   </span>
                   <span className="flex size-10 shrink-0 items-center justify-center rounded-xl bg-[#f0f3ff]">
-                    <Image
-                      src={pillar.icon}
-                      alt=""
-                      width={20}
-                      height={20}
-                      className="size-5 shrink-0 object-contain"
-                      style={{ width: "auto", height: "auto" }}
+                    <pillar.icon
+                      aria-hidden="true"
+                      className={`size-5 shrink-0 ${pillar.iconColor}`}
                     />
                   </span>
                 </div>

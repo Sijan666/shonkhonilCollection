@@ -6,6 +6,7 @@ import { Autoplay, Navigation } from "swiper/modules";
 import "swiper/css";
 import Container from "../ui/Container";
 import inter from "../ui/inter";
+import { FaCheckCircle, FaLongArrowAltRight, FaStar } from "react-icons/fa";
 
 const testimonials = [
   {
@@ -40,13 +41,10 @@ function TestimonialCard({ testimonial }) {
       <div className="flex flex-col gap-2">
         <div aria-label="5 out of 5 stars" className="flex items-center">
           {Array.from({ length: 5 }, (_, index) => (
-            <Image
+            <FaStar
+              aria-hidden="true"
+              className="size-3.5 shrink-0 text-[#f59e0b]"
               key={index}
-              src="/images/sections/testimonial-star.svg"
-              alt=""
-              width={14}
-              height={13}
-              style={{ width: "auto", height: "auto" }}
             />
           ))}
         </div>
@@ -70,13 +68,9 @@ function TestimonialCard({ testimonial }) {
             <h3 className="truncate text-[16px] font-bold leading-6 text-[#091b36]">
               {testimonial.name}
             </h3>
-            <Image
-              src="/images/sections/testimonial-verified.svg"
-              alt="Verified buyer"
-              width={13}
-              height={12}
-              className="shrink-0"
-              style={{ width: "auto", height: "auto" }}
+            <FaCheckCircle
+              aria-label="Verified buyer"
+              className="size-[13px] shrink-0 text-[#005fa8]"
             />
           </div>
           <p className="text-[12px] leading-[18px] text-[#717783]">
@@ -129,14 +123,10 @@ export default function Testimonials() {
                   <div className="flex flex-col gap-2">
                     <div aria-label="5 out of 5 stars" className="flex items-center gap-0.5">
                       {Array.from({ length: 5 }, (_, index) => (
-                        <Image
+                        <FaStar
+                          aria-hidden="true"
+                          className="size-3 shrink-0 text-[#f59e0b]"
                           key={index}
-                          src="/images/sections/testimonial-star.svg"
-                          alt=""
-                          width={12}
-                          height={11}
-                          className="shrink-0"
-                          style={{ width: "auto", height: "auto" }}
                         />
                       ))}
                     </div>
@@ -160,13 +150,9 @@ export default function Testimonials() {
                         <h3 className="truncate text-[12px] font-bold leading-4 text-[#0f172a]">
                           {testimonial.name}
                         </h3>
-                        <Image
-                          src="/images/sections/testimonial-verified.svg"
-                          alt="Verified buyer"
-                          width={11}
-                          height={10}
-                          className="shrink-0"
-                          style={{ width: "auto", height: "auto" }}
+                        <FaCheckCircle
+                          aria-label="Verified buyer"
+                          className="size-[11px] shrink-0 text-[#005fa8]"
                         />
                       </div>
                       <p className="truncate text-[10px] leading-[14px] text-[#64748b]">
@@ -185,18 +171,10 @@ export default function Testimonials() {
               className="testimonials-prev flex h-9 w-9 items-center justify-center rounded-full border border-[#091b36]/20 bg-[#fdfdfd] text-[#091b36] shadow-sm transition-all hover:bg-[#091b36] hover:text-white active:scale-95"
               type="button"
             >
-              <svg
+              <FaLongArrowAltRight
                 aria-hidden="true"
-                className="h-4 w-4"
-                fill="none"
-                stroke="currentColor"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-                strokeWidth={2}
-                viewBox="0 0 24 24"
-              >
-                <path d="m15 18-6-6 6-6" />
-              </svg>
+                className="h-4 w-4 rotate-180"
+              />
             </button>
 
             <button
@@ -204,18 +182,10 @@ export default function Testimonials() {
               className="testimonials-next flex h-9 w-9 items-center justify-center rounded-full border border-[#091b36]/20 bg-[#fdfdfd] text-[#091b36] shadow-sm transition-all hover:bg-[#091b36] hover:text-white active:scale-95"
               type="button"
             >
-              <svg
+              <FaLongArrowAltRight
                 aria-hidden="true"
                 className="h-4 w-4"
-                fill="none"
-                stroke="currentColor"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-                strokeWidth={2}
-                viewBox="0 0 24 24"
-              >
-                <path d="m9 18 6-6-6-6" />
-              </svg>
+              />
             </button>
           </div>
         </div>

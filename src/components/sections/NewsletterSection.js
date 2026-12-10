@@ -6,30 +6,24 @@ import Button from "../ui/Button";
 import Container from "../ui/Container";
 import inter from "../ui/inter";
 import { newsletterEmailSchema } from "./newsletterSchema";
+import { FaEnvelope } from "react-icons/fa";
 
 const NEWSLETTER_STORAGE_KEY = "shonkhonil-newsletter";
 
 function NewsletterIcon({ type }) {
   if (type === "mail") {
     return (
-      <svg
+      <FaEnvelope
         aria-hidden="true"
         className="size-3.75 shrink-0"
-        fill="none"
-        viewBox="0 0 20 16"
-      >
-        <path
-          d="M2 2h16v12H2zM2.5 3l7.5 6 7.5-6"
-          stroke="currentColor"
-          strokeLinecap="round"
-          strokeLinejoin="round"
-          strokeWidth="1.7"
-        />
-      </svg>
+      />
     );
   }
 
-  return <FaLongArrowAltRight aria-hidden="true" className="w-4 h-4 shrink-0" />;
+  return <FaLongArrowAltRight
+  aria-hidden="true"
+  className="w-4 h-4 shrink-0"
+/>;
 }
 
 export default function NewsletterSection() {

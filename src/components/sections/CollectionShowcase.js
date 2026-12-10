@@ -1,6 +1,8 @@
 import Image from "next/image";
 import Link from "next/link";
 import { FaLongArrowAltRight } from "react-icons/fa";
+import { FiAward, FiCheck } from "react-icons/fi";
+import { HiOutlineSparkles } from "react-icons/hi2";
 import Button from "../ui/Button";
 import Container from "../ui/Container";
 import inter from "../ui/inter";
@@ -43,13 +45,9 @@ export default function CollectionShowcase() {
             />
 
             <div className="absolute left-3 top-3 flex items-center gap-1 rounded-full border border-white/20 bg-black/60 px-[11px] py-[5px] backdrop-blur-[12px]">
-              <Image
-                src="/images/sections/collection-purity.svg"
-                alt=""
-                width={10}
-                height={9}
-                className="max-h-[9px] max-w-[10px] shrink-0 object-contain brightness-0 invert"
-                style={{ width: "auto", height: "auto" }}
+              <FiAward
+                aria-hidden="true"
+                className="size-[10px] shrink-0 text-white"
               />
               <span className="text-[10px] font-semibold leading-[15px] text-white">
                 100% Pure Fabrics
@@ -57,13 +55,9 @@ export default function CollectionShowcase() {
             </div>
 
             <div className="absolute bottom-3 right-3 flex items-center gap-1 rounded-full border border-[#e2e8f0] bg-white/90 px-[11px] py-[5px] shadow-[0_1px_3px_rgba(0,0,0,0.1)] backdrop-blur-[12px]">
-              <Image
-                src="/images/sections/collection-artisan.svg"
-                alt=""
-                width={10}
-                height={10}
-                className="max-h-[10px] max-w-[10px] shrink-0 object-contain"
-                style={{ width: "auto", height: "auto" }}
+              <HiOutlineSparkles
+                aria-hidden="true"
+                className="size-[10px] shrink-0 text-[#5d4dbd]"
               />
               <span className="text-[10px] font-bold leading-[15px] text-[#0f172a]">
                 Over 40 hours per piece
@@ -88,13 +82,9 @@ export default function CollectionShowcase() {
               {details.map((detail) => (
                 <li className="flex min-w-0 items-start gap-[10px]" key={detail.title}>
                   <span className="mt-0.5 flex size-4 shrink-0 items-center justify-center rounded-full bg-[#d3e4ff]">
-                    <Image
-                      src="/images/sections/collection-check.svg"
-                      alt=""
-                      width={9}
-                      height={7}
-                      className="shrink-0"
-                      style={{ width: "auto", height: "auto" }}
+                    <FiCheck
+                      aria-hidden="true"
+                      className="size-2.5 shrink-0 text-[#001c38]"
                     />
                   </span>
                   <div className="min-w-0 flex-1">
@@ -139,13 +129,9 @@ export default function CollectionShowcase() {
           />
 
           <div className="absolute top-3 left-3 flex items-center gap-1 rounded-xl bg-[rgba(255,255,255,0.9)] p-2 shadow-[0_10px_15px_-3px_rgba(0,0,0,0.1)] backdrop-blur-2xl sm:top-6 sm:left-6">
-            <Image
-              src="/images/sections/collection-purity.svg"
-              alt=""
-              width={13}
-              height={18}
-              className="shrink-0"
-              style={{ width: "auto", height: "auto" }}
+            <FiAward
+              aria-hidden="true"
+              className="size-[18px] shrink-0 text-[#005fa8]"
             />
             <div>
               <p className="text-[12px] font-bold leading-4 text-[#091b36]">
@@ -158,13 +144,9 @@ export default function CollectionShowcase() {
           </div>
 
           <div className="absolute right-3 bottom-3 flex items-center gap-1 rounded-xl bg-[rgba(255,255,255,0.9)] p-2 shadow-[0_10px_15px_-3px_rgba(0,0,0,0.1)] backdrop-blur-2xl sm:right-6 sm:bottom-6">
-            <Image
-              src="/images/sections/collection-artisan.svg"
-              alt=""
-              width={17}
-              height={17}
-              className="shrink-0"
-              style={{ width: "auto", height: "auto" }}
+            <HiOutlineSparkles
+              aria-hidden="true"
+              className="size-[17px] shrink-0 text-[#5d4dbd]"
             />
             <div>
               <p className="text-[12px] font-bold leading-4 text-[#091b36]">
@@ -196,12 +178,9 @@ export default function CollectionShowcase() {
             {details.map((detail) => (
               <li className="flex min-w-0 items-start gap-2" key={detail.title}>
                 <span className="mt-0.5 flex size-8 shrink-0 items-center justify-center rounded-full bg-[#d3e4ff]">
-                  <Image
-                    src="/images/sections/collection-check.svg"
-                    alt=""
-                    width={11}
-                    height={8}
-                    style={{ width: "auto", height: "auto" }}
+                  <FiCheck
+                    aria-hidden="true"
+                    className="size-3 shrink-0 text-[#001c38]"
                   />
                 </span>
                 <div className="min-w-0">

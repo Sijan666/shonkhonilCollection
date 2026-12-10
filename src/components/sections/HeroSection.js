@@ -1,6 +1,7 @@
 "use client";
 
 import Image from "next/image";
+import { FaStar } from "react-icons/fa";
 import { FaLongArrowAltLeft, FaLongArrowAltRight } from "react-icons/fa";
 import { useEffect, useRef, useState } from "react";
 import Button from "../ui/Button";
@@ -71,13 +72,9 @@ function SocialProof() {
 
       <div className="flex min-w-0 flex-col">
         <div className="flex items-center gap-1">
-          <Image
-            src="/images/star.svg"
-            alt=""
-            width={13}
-            height={12}
-            className="h-[11.9px] w-[12.53px]"
-            style={{ width: "auto", height: "auto" }}
+          <FaStar
+            aria-hidden="true"
+            className="h-[11.9px] w-[12.53px] shrink-0 text-[#f59e0b]"
           />
           <span className="pl-1 text-[17.18px] font-bold leading-[25.77px] text-[#f9f9ff]">
             4.9 / 5
@@ -239,13 +236,9 @@ export default function HeroSection() {
 
           <div className="flex flex-col items-start gap-[0.5px] text-left">
             <div className="flex items-center gap-1">
-              <Image
-                src="/images/star.svg"
-                alt=""
-                width={9}
-                height={9}
-                className="h-2.25 w-2.25 shrink-0 object-contain"
-                style={{ width: "auto", height: "auto" }}
+              <FaStar
+                aria-hidden="true"
+                className="size-2.25 shrink-0 text-[#f59e0b]"
               />
               <span className="text-[10px] font-bold leading-[12.5px] text-white">
                 4.9/5

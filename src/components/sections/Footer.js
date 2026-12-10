@@ -16,21 +16,61 @@ import inter from "../ui/inter";
 function FooterIcon({ name, className = "size-4" }) {
   switch (name) {
     case "facebook":
-      return <FaFacebookF aria-hidden="true" className={className} />;
+      return (
+        <FaFacebookF
+          aria-hidden="true"
+          className={className}
+        />
+      );
     case "instagram":
-      return <FaInstagram aria-hidden="true" className={className} />;
+      return (
+        <FaInstagram
+          aria-hidden="true"
+          className={className}
+        />
+      );
     case "youtube":
-      return <FaYoutube aria-hidden="true" className={className} />;
+      return (
+        <FaYoutube
+          aria-hidden="true"
+          className={className}
+        />
+      );
     case "tiktok":
-      return <FaTiktok aria-hidden="true" className={className} />;
+      return (
+        <FaTiktok
+          aria-hidden="true"
+          className={className}
+        />
+      );
     case "pin":
-      return <FaMapMarkerAlt aria-hidden="true" className={className} />;
+      return (
+        <FaMapMarkerAlt
+          aria-hidden="true"
+          className={className}
+        />
+      );
     case "phone":
-      return <FaPhoneAlt aria-hidden="true" className={className} />;
+      return (
+        <FaPhoneAlt
+          aria-hidden="true"
+          className={className}
+        />
+      );
     case "mail":
-      return <FaEnvelope aria-hidden="true" className={className} />;
+      return (
+        <FaEnvelope
+          aria-hidden="true"
+          className={className}
+        />
+      );
     case "clock":
-      return <FaClock aria-hidden="true" className={className} />;
+      return (
+        <FaClock
+          aria-hidden="true"
+          className={className}
+        />
+      );
     default:
       return null;
   }
@@ -176,22 +216,34 @@ export default function Footer() {
             </h2>
             <address className="flex w-full flex-col items-start gap-[6px] text-[11px] font-normal not-italic leading-[16px] text-[#94a3b8]">
               <p className="flex items-center gap-[8px]">
-                <FooterIcon className="size-[12px] shrink-0 text-[#62d4ff]" name="pin" />
+                <FooterIcon
+                  className="size-[12px] shrink-0 text-[#62d4ff]"
+                  name="pin"
+                />
                 <span className="break-words">Road 11, Banani, Dhaka-1213, Bangladesh</span>
               </p>
               <a className="flex items-center gap-[8px]" href="tel:+8801700000000">
-                <FooterIcon className="size-[12px] shrink-0 text-[#62d4ff]" name="phone" />
+                <FooterIcon
+                  className="size-[12px] shrink-0 text-[#62d4ff]"
+                  name="phone"
+                />
                 <span>+880 1700-000000</span>
               </a>
               <a
                 className="flex items-center gap-[8px] break-all"
                 href="mailto:concierge@shonkhonil.com"
               >
-                <FooterIcon className="size-[12px] shrink-0 text-[#62d4ff]" name="mail" />
+                <FooterIcon
+                  className="size-[12px] shrink-0 text-[#62d4ff]"
+                  name="mail"
+                />
                 <span>concierge@shonkhonil.com</span>
               </a>
               <p className="flex items-center gap-[8px]">
-                <FooterIcon className="size-[12px] shrink-0 text-[#62d4ff]" name="clock" />
+                <FooterIcon
+                  className="size-[12px] shrink-0 text-[#62d4ff]"
+                  name="clock"
+                />
                 <span>Sat - Thu: 10:00 AM - 9:00 PM</span>
               </p>
             </address>
@@ -276,22 +328,34 @@ export default function Footer() {
             </h2>
             <address className="flex flex-col gap-2 text-[14px] leading-5 text-[#c0c7d4] not-italic">
               <p className="flex items-start gap-1">
-                <FooterIcon className="mt-0.5 size-3 shrink-0 text-[#62d4ff]" name="pin" />
+                <FooterIcon
+                  className="mt-0.5 size-3 shrink-0 text-[#62d4ff]"
+                  name="pin"
+                />
                 <span>Road 11, Banani, Dhaka-1213, Bangladesh</span>
               </p>
               <a className="flex items-center gap-1" href="tel:+8801700000000">
-                <FooterIcon className="size-[13.5px] shrink-0 text-[#62d4ff]" name="phone" />
+                <FooterIcon
+                  className="size-[13.5px] shrink-0 text-[#62d4ff]"
+                  name="phone"
+                />
                 +880 1700-000000
               </a>
               <a
                 className="flex items-center gap-1 break-all"
                 href="mailto:concierge@shonkhonil.com"
               >
-                <FooterIcon className="size-[15px] shrink-0 text-[#62d4ff]" name="mail" />
+                <FooterIcon
+                  className="size-[15px] shrink-0 text-[#62d4ff]"
+                  name="mail"
+                />
                 concierge@shonkhonil.com
               </a>
               <p className="flex items-start gap-1">
-                <FooterIcon className="mt-0.5 size-[15px] shrink-0 text-[#62d4ff]" name="clock" />
+                <FooterIcon
+                  className="mt-0.5 size-[15px] shrink-0 text-[#62d4ff]"
+                  name="clock"
+                />
                 <span>Sat – Thu: 10:00 AM – 9:00 PM</span>
               </p>
             </address>

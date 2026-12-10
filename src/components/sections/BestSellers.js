@@ -1,7 +1,8 @@
 "use client";
 
-import Image from "next/image";
 import Link from "next/link";
+import { FaLongArrowAltRight, FaStar } from "react-icons/fa";
+import { FiShoppingBag } from "react-icons/fi";
 import { useState } from "react";
 import Container from "../ui/Container";
 import inter from "../ui/inter";
@@ -62,9 +63,8 @@ const products = [
 ];
 
 const icons = {
-  wishlist: "/images/sections/bestseller-wishlist.svg",
-  star: "/images/sections/bestseller-star.svg",
-  cart: "/images/sections/bestseller-cart.svg",
+  star: FaStar,
+  cart: FiShoppingBag,
 };
 
 export default function BestSellers() {
@@ -147,12 +147,9 @@ export default function BestSellers() {
             href="#bestsellers"
           >
             View All Bestsellers
-            <Image
-              src="/images/sections/bestseller-arrow.svg"
-              alt=""
-              width={11}
-              height={11}
-              style={{ width: "auto", height: "auto" }}
+            <FaLongArrowAltRight
+              aria-hidden="true"
+              className="size-3 shrink-0 text-[#2796b4]"
             />
           </Link>
         </div>

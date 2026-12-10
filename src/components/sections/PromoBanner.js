@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { FaLongArrowAltRight } from "react-icons/fa";
+import { HiSparkles } from "react-icons/hi2";
 import Button from "../ui/Button";
 import Container from "../ui/Container";
 import inter from "../ui/inter";
@@ -58,13 +59,9 @@ export default function PromoBanner() {
                     Handpicked Banarasi Threads &amp; Resham
                   </p>
                   <p className="flex items-center gap-1 pt-[1.5px] text-[10px] font-medium leading-[15px] text-[#fcd34d]">
-                    <Image
-                      src="/images/sections/promo-sparkle.svg"
-                      alt=""
-                      width={9}
-                      height={9}
-                      className="h-[9px] w-[9px] shrink-0 object-contain"
-                      style={{ width: "auto", height: "auto" }}
+                    <HiSparkles
+                      aria-hidden="true"
+                      className="size-[9px] shrink-0 text-[#fcd34d]"
                     />
                     <span>Certified Authentic Zari</span>
                   </p>
@@ -152,13 +149,9 @@ export default function PromoBanner() {
                   Handpicked Banarasi Threads
                 </p>
               </div>
-              <Image
-                src="/images/sections/promo-sparkle.svg"
-                alt=""
-                width={22}
-                height={21}
-                className="shrink-0"
-                style={{ width: "auto", height: "auto" }}
+              <HiSparkles
+                aria-hidden="true"
+                className="size-[22px] shrink-0 text-[#fcd34d]"
               />
             </div>
           </div>
