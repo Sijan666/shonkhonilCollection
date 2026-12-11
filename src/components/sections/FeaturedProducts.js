@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { FaChevronDown, FaStar } from "react-icons/fa";
 import { FiShoppingBag } from "react-icons/fi";
 import { useMemo, useState } from "react";
@@ -305,12 +306,12 @@ export default function FeaturedProducts() {
           ))}
         </div>
 
-        <button
-          className="flex w-full items-center justify-center rounded-[12px] border border-[#cbd5e1] bg-white px-px py-[11px] text-[14px] font-semibold leading-5 text-[#05080f] drop-shadow-[0_1px_1px_rgba(0,0,0,0.05)] transition-colors hover:bg-[#f8fafc]"
-          type="button"
+        <Link
+          className="flex w-full cursor-pointer items-center justify-center rounded-[12px] border border-[#cbd5e1] bg-white px-px py-[11px] text-[14px] font-semibold leading-5 text-[#05080f] drop-shadow-[0_1px_1px_rgba(0,0,0,0.05)] transition-colors hover:bg-[#f8fafc]"
+          href="/shop"
         >
           Load More Designs (64+)
-        </button>
+        </Link>
       </section>
 
       {/* Tablet & Desktop Layout (>= 768px) */}
