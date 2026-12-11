@@ -9,7 +9,9 @@ import {
   normalizeEmail,
   normalizePhone,
 } from "@/components/auth/authStorage";
+import { FiDownload } from "react-icons/fi";
 import { HiOutlineShoppingBag } from "react-icons/hi2";
+import { downloadInvoicePdf } from "@/utils/downloadInvoicePdf";
 
 import { TabHeading } from "./ProfileDetailsTab";
 import { useCart } from "@/context/CartContext";
@@ -251,13 +253,23 @@ function OrderCard({ order, onReorder }) {
             )}
             <ReceiptLine label="Total" value={formatPrice(order.total)} strong />
           </div>
-          <button
-            className="mt-3 min-h-9 w-full rounded-full bg-[#091b36] px-3 text-[10px] font-semibold text-white transition-colors hover:bg-[#2796b4]"
-            onClick={onReorder}
-            type="button"
-          >
-            Reorder
-          </button>
+          <div className="mt-3 flex flex-col gap-2">
+            <button
+              className="min-h-9 w-full cursor-pointer rounded-full bg-[#091b36] px-3 text-[11px] font-semibold text-white transition-colors hover:bg-[#2796b4]"
+              onClick={onReorder}
+              type="button"
+            >
+              Reorder
+            </button>
+            <button
+              className="inline-flex min-h-9 w-full cursor-pointer items-center justify-center gap-1.5 rounded-full border border-[#cbd5e1] bg-white px-3 text-[11px] font-semibold text-[#091b36] transition-colors hover:border-[#2796b4] hover:text-[#2796b4]"
+              onClick={() => downloadInvoicePdf(order)}
+              type="button"
+            >
+              <FiDownload aria-hidden="true" className="size-3.5 shrink-0" />
+              <span>Download Invoice</span>
+            </button>
+          </div>
         </aside>
       </div>
     </article>
