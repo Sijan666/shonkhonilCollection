@@ -4,6 +4,7 @@ import inter from "@/components/ui/inter";
 import Container from "@/components/ui/Container";
 import Navbar from "@/components/sections/Navbar";
 import Footer from "@/components/sections/Footer";
+import FloatingContactWidget from "@/components/ui/FloatingContactWidget";
 import { CartProvider } from "@/context/CartContext";
 import { WishlistProvider } from "@/context/WishlistContext";
 
@@ -41,6 +42,7 @@ export default function RootLayout({ children }) {
             </header>
             {children}
             <Footer />
+            <FloatingContactWidget />
           </WishlistProvider>
         </CartProvider>
       </body>
