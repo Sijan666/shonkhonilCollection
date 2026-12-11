@@ -67,7 +67,7 @@ export default function CheckoutFields({
               value={form.fullName}
             />
           </FormField>
-          <FormField error={errors.email?.[0]} id="checkout-email" label="Email Address">
+          <FormField error={errors.email?.[0]} id="checkout-email" label="Email Address (Optional)">
             <input
               autoComplete="email"
               className={inputClassName}

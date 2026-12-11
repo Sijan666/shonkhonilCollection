@@ -31,8 +31,10 @@ export const checkoutSchema = z
     email: z
       .string()
       .trim()
-      .min(1, "Enter your email address.")
-      .email("Enter a valid email address."),
+      .refine(
+        (value) => value === "" || z.string().email().safeParse(value).success,
+        "Enter a valid email address.",
+      ),
     phone: z
       .string()
       .trim()

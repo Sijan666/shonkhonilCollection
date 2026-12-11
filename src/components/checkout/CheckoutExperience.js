@@ -10,6 +10,7 @@ import CheckoutFields from "./CheckoutFields";
 import CheckoutOrderSummary from "./CheckoutOrderSummary";
 import { checkoutSchema } from "./checkoutSchema";
 import OrderConfirmation from "./OrderConfirmation";
+import { FiUser } from "react-icons/fi";
 import { HiOutlineShoppingBag } from "react-icons/hi2";
 
 const ORDER_STORAGE_KEY = "shonkhonil-orders";
@@ -42,8 +43,9 @@ function readOrders() {
 }
 
 function makeOrderId() {
-  const randomCode = Math.floor(100000 + Math.random() * 900000);
-  return `SHN-${Date.now()}-${randomCode}`;
+  const randomCode = Math.floor(1000 + Math.random() * 9000);
+  const timeSuffix = String(Date.now()).slice(-6);
+  return `SHK-${timeSuffix}-${randomCode}`;
 }
 
 export default function CheckoutExperience() {
@@ -68,44 +70,45 @@ export default function CheckoutExperience() {
   const [formNotice, setFormNotice] = useState("");
   const [promoInput, setPromoInput] = useState("");
   const [promoFeedback, setPromoFeedback] = useState("");
-  const [authState, setAuthState] = useState("checking");
+  const [isGuest, setIsGuest] = useState(true);
   const dirtyFields = useRef(new Set());
   const submitLock = useRef(false);
 
   useEffect(() => {
-    const session = getCurrentSession();
+    const syncCheckoutSession = () => {
+      const session = getCurrentSession();
 
-    if (!session || typeof session !== "object") {
-      // The client-only access gate must update after checking browser storage.
-      // eslint-disable-next-line react-hooks/set-state-in-effect
-      setAuthState("redirecting");
-      router.replace("/login?redirect=/checkout", { scroll: false });
-      return;
-    }
+      if (session && typeof session === "object") {
+        setIsGuest(false);
+        const savedAddresses = readAddresses().filter(
+          (address) => address && address.id,
+        );
+        setAddresses(savedAddresses);
 
-    setAuthState("ready");
-    const savedAddresses = readAddresses().filter(
-      (address) => address && address.id,
-    );
-    setAddresses(savedAddresses);
+        setForm((current) => ({
+          ...current,
+          fullName: dirtyFields.current.has("fullName")
+            ? current.fullName
+            : session.fullName || "",
+          email: dirtyFields.current.has("email")
+            ? current.email
+            : session.email || "",
+          phone: dirtyFields.current.has("phone")
+            ? current.phone
+            : session.phone || "",
+        }));
 
-    setForm((current) => ({
-      ...current,
-      fullName: dirtyFields.current.has("fullName")
-        ? current.fullName
-        : session.fullName || "",
-      email: dirtyFields.current.has("email")
-        ? current.email
-        : session.email || "",
-      phone: dirtyFields.current.has("phone")
-        ? current.phone
-        : session.phone || "",
-    }));
+        const defaultAddress = savedAddresses.find((address) => address.isDefault);
+        if (defaultAddress) {
+          applyAddress(defaultAddress, { onlyUntouched: true });
+        }
+      } else {
+        setIsGuest(true);
+        setAddresses([]);
+      }
+    };
 
-    const defaultAddress = savedAddresses.find((address) => address.isDefault);
-    if (defaultAddress) {
-      applyAddress(defaultAddress, { onlyUntouched: true });
-    }
+    syncCheckoutSession();
 
     const requestedOrderId = new URLSearchParams(
       window.location.search,
@@ -120,22 +123,14 @@ export default function CheckoutExperience() {
       }
     }
 
-    const redirectIfSignedOut = () => {
-      const currentSession = getCurrentSession();
-      if (currentSession && typeof currentSession === "object") return;
-
-      setAuthState("redirecting");
-      router.replace("/login?redirect=/checkout", { scroll: false });
-    };
-
-    window.addEventListener("storage", redirectIfSignedOut);
-    window.addEventListener("shonkhonil-auth-change", redirectIfSignedOut);
+    window.addEventListener("storage", syncCheckoutSession);
+    window.addEventListener("shonkhonil-auth-change", syncCheckoutSession);
 
     return () => {
-      window.removeEventListener("storage", redirectIfSignedOut);
-      window.removeEventListener("shonkhonil-auth-change", redirectIfSignedOut);
+      window.removeEventListener("storage", syncCheckoutSession);
+      window.removeEventListener("shonkhonil-auth-change", syncCheckoutSession);
     };
-  }, [router]);
+  }, []);
 
   function applyAddress(address, options = {}) {
     setForm((current) => {
@@ -202,11 +197,7 @@ export default function CheckoutExperience() {
     setFormNotice("");
 
     const activeSession = getCurrentSession();
-    if (!activeSession || typeof activeSession !== "object") {
-      setAuthState("redirecting");
-      router.replace("/login?redirect=/checkout", { scroll: false });
-      return;
-    }
+    const guestCheckout = !activeSession || typeof activeSession !== "object";
 
     const result = checkoutSchema.safeParse(form);
     if (!result.success) {
@@ -233,7 +224,7 @@ export default function CheckoutExperience() {
     setIsBusy(true);
     const customer = {
       fullName: result.data.fullName,
-      email: result.data.email,
+      email: result.data.email || "",
       phone: result.data.phone,
     };
     const orderDiscount = discountAmount;
@@ -241,6 +232,10 @@ export default function CheckoutExperience() {
       id: makeOrderId(),
       createdAt: new Date().toISOString(),
       status: "Confirmed",
+      isGuest: guestCheckout,
+      customerName: result.data.fullName,
+      customerPhone: result.data.phone,
+      customerEmail: result.data.email || "",
       customer,
       shippingAddress: {
         district: result.data.district,
@@ -255,7 +250,7 @@ export default function CheckoutExperience() {
       discount: orderDiscount,
       promoCode: appliedPromo || "",
       total: grandTotal,
-      userEmail: activeSession.email || result.data.email,
+      userEmail: activeSession?.email || result.data.email || "",
     };
 
     try {
@@ -274,21 +269,6 @@ export default function CheckoutExperience() {
       submitLock.current = false;
       setIsBusy(false);
     }
-  }
-
-  if (authState !== "ready") {
-    return (
-      <div
-        aria-live="polite"
-        className="flex min-h-80 items-center justify-center rounded-2xl border border-[#e2e8f0] bg-white px-5 text-center"
-      >
-        <p className="text-[13px] font-medium text-[#64748b]">
-          {authState === "checking"
-            ? "Checking your member access…"
-            : "Redirecting you to member sign in…"}
-        </p>
-      </div>
-    );
   }
 
   if (!mounted) {
@@ -310,6 +290,25 @@ export default function CheckoutExperience() {
 
   return (
     <form onSubmit={handleSubmit} noValidate>
+      {isGuest && (
+        <div className="mb-5 flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-[#2796b4]/30 bg-white px-4 py-3.5 shadow-[0_6px_20px_-12px_rgba(9,27,54,0.16)] sm:px-5">
+          <div className="flex min-w-0 items-center gap-3">
+            <span className="flex size-9 shrink-0 items-center justify-center rounded-full bg-[#091b36] text-[#62d4ff]">
+              <FiUser aria-hidden="true" className="size-4 shrink-0" />
+            </span>
+            <p className="min-w-0 text-[14px] leading-5 text-[#05080f] md:text-[13px] md:text-[#091b36]">
+              <span className="font-semibold">Checking out as a Guest</span> — Have
+              an account?{" "}
+              <Link
+                className="font-semibold text-[#2796b4] underline underline-offset-4 transition-colors hover:text-[#091b36]"
+                href="/login?redirect=/checkout"
+              >
+                Log in for saved addresses
+              </Link>
+            </p>
+          </div>
+        </div>
+      )}
       {formNotice && (
         <p
           aria-live="polite"

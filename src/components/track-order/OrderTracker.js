@@ -64,8 +64,10 @@ export default function OrderTracker() {
       if (!form.orderId || !form.phone) return;
       const matching = readOrders().find(
         (item) =>
-          item.id === form.orderId.trim() &&
-          normalizePhone(item.customer?.phone) === normalizePhone(form.phone),
+          String(item.id || "").trim().toLowerCase() ===
+            form.orderId.trim().toLowerCase() &&
+          normalizePhone(item.customer?.phone || item.customerPhone) ===
+            normalizePhone(form.phone),
       );
       if (matching) setOrder(matching);
     };
@@ -95,8 +97,10 @@ export default function OrderTracker() {
 
     const matchingOrder = readOrders().find(
       (item) =>
-        item.id === result.data.orderId &&
-        normalizePhone(item.customer?.phone) === normalizePhone(result.data.phone),
+        String(item.id || "").trim().toLowerCase() ===
+          result.data.orderId.trim().toLowerCase() &&
+        normalizePhone(item.customer?.phone || item.customerPhone) ===
+          normalizePhone(result.data.phone),
     );
     setErrors({});
     setOrder(matchingOrder || null);
