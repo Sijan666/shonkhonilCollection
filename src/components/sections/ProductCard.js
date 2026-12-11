@@ -2,7 +2,9 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import Button from "../ui/Button";
+import { useRouter } from "next/navigation";
+import { useEffect, useRef, useState } from "react";
+import { FiCheck, FiShoppingBag, FiZap } from "react-icons/fi";
 import WishlistHeartButton from "../ui/WishlistHeartButton";
 import { useCart } from "@/context/CartContext";
 
@@ -14,12 +16,51 @@ export default function ProductCard({
   onAddToCart,
   onQuickView,
 }) {
+  const router = useRouter();
   const { addToCart } = useCart();
+  const [justAdded, setJustAdded] = useState(false);
+  const timerRef = useRef(null);
   const StarIcon = icons.star;
-  const CartIcon = icons.cart;
   const cardPadding =
     variant === "featured" ? "p-2" : "px-2 pt-2 pb-[14px]";
   const productHref = product.slug ? `/shop/${product.slug}` : "/shop";
+  const showAdded = isAdded || justAdded;
+
+  useEffect(() => {
+    return () => {
+      if (timerRef.current) {
+        clearTimeout(timerRef.current);
+      }
+    };
+  }, []);
+
+  const handleAddToCart = (event) => {
+    event.stopPropagation();
+    if (product.inStock === false) {
+      return;
+    }
+
+    addToCart(product);
+    onAddToCart?.(event);
+    setJustAdded(true);
+
+    if (timerRef.current) {
+      clearTimeout(timerRef.current);
+    }
+    timerRef.current = setTimeout(() => {
+      setJustAdded(false);
+    }, 1500);
+  };
+
+  const handleOrderNow = (event) => {
+    event.stopPropagation();
+    if (product.inStock === false) {
+      return;
+    }
+
+    addToCart(product);
+    router.push("/checkout");
+  };
 
   return (
     <article
@@ -54,17 +95,17 @@ export default function ProductCard({
       <div className="flex w-full flex-col gap-1.5 px-0.5 sm:gap-2 sm:px-1">
         <div className="flex w-full items-center justify-between gap-1.5">
           <span
-            className={`min-w-0 truncate text-[11px] font-bold leading-4 tracking-[0.3px] uppercase sm:text-xs ${variant === "featured" ? "text-[#2796b4]" : "text-[#005fa8]"}`}
+            className={`min-w-0 truncate text-[13px] font-bold leading-4 tracking-[0.3px] uppercase md:text-xs ${variant === "featured" ? "text-[#2796b4]" : "text-[#005fa8]"}`}
           >
             {product.category}
           </span>
-          <span className="flex shrink-0 items-center gap-1 text-[11px] leading-4 sm:text-xs">
+          <span className="flex shrink-0 items-center gap-1 text-[13px] leading-4 md:text-xs">
             <StarIcon
               aria-hidden="true"
               className="size-3 shrink-0 text-[#f59e0b]"
             />
-            <span className="font-bold text-[#091b36]">{product.rating}</span>
-            <span className="text-[#717783]">{product.reviews}</span>
+            <span className="font-bold text-[#05080f] md:text-[#091b36]">{product.rating}</span>
+            <span className="text-[#05080f] md:text-[#717783]">{product.reviews}</span>
           </span>
         </div>
 
@@ -72,49 +113,74 @@ export default function ProductCard({
           className="block w-full transition-colors hover:text-[#2796b4]"
           href={productHref}
         >
-          <h3 className="w-full truncate text-sm font-semibold leading-5 text-[#091b36] transition-colors group-hover:text-[#2796b4] sm:text-base sm:leading-6">
+          <h3 className="w-full truncate text-[15px] font-semibold leading-5 text-[#05080f] transition-colors group-hover:text-[#2796b4] md:text-base md:leading-6 md:text-[#091b36]">
             {product.title}
           </h3>
         </Link>
 
         <div className="flex min-h-6 w-full flex-wrap items-baseline gap-x-1.5 whitespace-nowrap">
-          <span className="text-base font-bold leading-6 text-[#091b36] sm:text-lg">
+          <span className="text-base font-bold leading-6 text-[#05080f] md:text-[#091b36] sm:text-lg">
             {product.price}
           </span>
           {product.oldPrice && (
-            <span className="text-xs leading-5 text-[#717783] line-through sm:text-sm">
+            <span className="text-[13px] leading-5 text-[#05080f] line-through md:text-sm md:text-[#717783]">
               {product.oldPrice}
             </span>
           )}
           {product.discount && (
-            <span className="text-[11px] font-bold leading-4 text-[#ba1a1a] sm:text-xs">
+            <span className="text-[12px] font-bold leading-4 text-[#ba1a1a] md:text-xs">
               {product.discount}
             </span>
           )}
         </div>
 
-        <Button
-          variant="primary"
-          size="sm"
-          onClick={(e) => {
-            e.stopPropagation();
-            addToCart(product);
-            onAddToCart?.(e);
-          }}
-          className={`!h-9 !w-full !rounded-full !px-2 !py-1 !text-xs !font-semibold !text-white whitespace-nowrap !shadow-[0_1px_1px_rgba(0,0,0,0.05)] sm:!h-10 sm:!text-sm ${
-            isAdded ? "!bg-[#0f718c]" : "!bg-[#2796b4]"
-          }`}
-        >
-          <CartIcon
-            aria-hidden="true"
-            className="size-3.5 shrink-0 text-white"
-          />
-          {isAdded ? "Added to Cart ✓" : "Add to Cart"}
-        </Button>
+        <div className="flex w-full flex-col gap-1.5 sm:flex-row sm:gap-2">
+          <button
+            className={`inline-flex h-9 w-full min-w-0 cursor-pointer items-center justify-center gap-1.5 rounded-full border px-2.5 text-[13px] font-semibold whitespace-nowrap transition-all duration-300 sm:h-10 sm:flex-1 sm:text-[13px] ${
+              product.inStock === false
+                ? "cursor-not-allowed border-[#cbd5e1] bg-[#f1f5f9] text-[#94a3b8]"
+                : showAdded
+                  ? "border-[#0f718c] bg-[#0f718c] text-white shadow-[0_4px_12px_rgba(15,113,140,0.28)]"
+                  : "border-[#091b36] bg-white text-[#091b36] hover:bg-[#091b36]/5"
+            }`}
+            disabled={product.inStock === false}
+            onClick={handleAddToCart}
+            type="button"
+          >
+            {showAdded ? (
+              <FiCheck
+                aria-hidden="true"
+                className="size-3.5 shrink-0 transition-opacity duration-300"
+              />
+            ) : (
+              <FiShoppingBag
+                aria-hidden="true"
+                className="size-3.5 shrink-0 transition-opacity duration-300"
+              />
+            )}
+            <span>{showAdded ? "Added" : "Add to Cart"}</span>
+          </button>
+
+          <button
+            className={`inline-flex h-9 w-full min-w-0 cursor-pointer items-center justify-center gap-1.5 rounded-full px-2.5 text-[13px] font-semibold whitespace-nowrap text-white shadow-[0_1px_2px_rgba(9,27,54,0.16)] transition-all duration-300 sm:h-10 sm:flex-1 sm:text-[13px] ${
+              product.inStock === false
+                ? "cursor-not-allowed bg-[#94a3b8]"
+                : "bg-[#091b36] hover:bg-[#2796b4]"
+            }`}
+            disabled={product.inStock === false}
+            onClick={handleOrderNow}
+            type="button"
+          >
+            <FiZap aria-hidden="true" className="size-3.5 shrink-0" />
+            <span>
+              {product.inStock === false ? "Sold Out" : "Order Now"}
+            </span>
+          </button>
+        </div>
 
         {onQuickView && (
           <button
-            className="h-8 w-full rounded-full border border-[#c3c3c3] bg-white px-2 text-xs font-semibold text-[#091b36] transition-colors hover:border-[#2796b4] hover:text-[#2796b4] sm:h-9"
+            className="h-8 w-full cursor-pointer rounded-full border border-[#c3c3c3] bg-white px-2 text-[13px] font-semibold text-[#05080f] transition-colors duration-200 hover:border-[#2796b4] hover:text-[#2796b4] sm:h-9 md:text-xs md:text-[#091b36]"
             onClick={(e) => {
               e.stopPropagation();
               onQuickView(e);
