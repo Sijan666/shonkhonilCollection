@@ -1,7 +1,6 @@
 import {
   FiCreditCard,
   FiHeadphones,
-  FiRefreshCw,
   FiTruck,
 } from "react-icons/fi";
 import Container from "../ui/Container";
@@ -27,15 +26,6 @@ const benefits = [
     mobileIconBackground: "bg-[#ecfdf5]",
   },
   {
-    title: "7-Day Easy Returns",
-    description:
-      "Simple hassle-free size exchanges and returns policy designed to ensure complete peace of mind for every ensemble.",
-    icon: FiRefreshCw,
-    iconColor: "text-[#006581]",
-    iconBackground: "bg-[rgba(0,101,129,0.1)]",
-    mobileIconBackground: "bg-[#eff6ff]",
-  },
-  {
     title: "24/7 Dedicated Support",
     description:
       "Direct WhatsApp concierge and telephone assistance for fabric guidance, sizing advice, and tracking queries.",
@@ -55,19 +45,19 @@ export default function WhyChooseSection() {
         id="why-choose-shonkhonil-mobile"
       >
         <header className="flex w-full max-w-[320px] flex-col items-center gap-1 text-center">
-          <p className="text-[10px] font-bold leading-[15px] tracking-[1px] text-[#0d6970] uppercase">
+          <p className="text-[12px] font-bold leading-4 tracking-[1px] text-[#0d6970] uppercase">
             The Heritage Standard
           </p>
-          <h2 className="text-[20px] font-bold leading-[28px] text-[#0f172a]">
+          <h2 className="text-[22px] font-bold leading-[30px] text-[#05080f]">
             Why Choose Shonkhonil?
           </h2>
-          <p className="text-[12px] leading-4 text-[#64748b]">
+          <p className="text-[14px] leading-[20px] text-[#05080f]">
             Everything you need for an uncompromisingly smooth and trusted
             luxury wardrobe experience.
           </p>
         </header>
 
-        <div className="grid w-full grid-cols-2 gap-3">
+        <div className="grid w-full grid-cols-1 gap-3">
           {benefits.map((benefit) => (
             <article
               className="flex min-w-0 flex-col items-start rounded-[12px] border border-[#c3c3c3] bg-white p-[15px]"
@@ -81,10 +71,10 @@ export default function WhyChooseSection() {
                   className={`size-4 shrink-0 ${benefit.iconColor}`}
                 />
               </div>
-              <h3 className="mb-1 text-[12px] font-semibold leading-4 text-[#0f172a]">
+              <h3 className="mb-1 text-[15px] font-semibold leading-[22px] text-[#05080f]">
                 {benefit.title}
               </h3>
-              <p className="text-[10px] leading-[15px] text-[#64748b]">
+              <p className="text-[14px] leading-[20px] text-[#05080f]">
                 {benefit.description}
               </p>
             </article>
@@ -112,7 +102,7 @@ export default function WhyChooseSection() {
           </p>
         </header>
 
-        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
+        <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
           {benefits.map((benefit) => (
             <article
               className="flex min-w-0 flex-col items-start gap-2 rounded-2xl border border-[#c3c3c3] bg-[rgba(255,255,255,0.8)] p-6 shadow-[0_8px_24px_rgba(9,27,54,0.05)] backdrop-blur-2xl"

@@ -1,7 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
 import { FaLongArrowAltRight } from "react-icons/fa";
-import { HiSparkles } from "react-icons/hi2";
 import Button from "../ui/Button";
 import Container from "../ui/Container";
 import inter from "../ui/inter";
@@ -15,7 +14,7 @@ export default function PromoBanner() {
           <div className="pointer-events-none absolute -bottom-8 -right-8 size-[176px] rounded-full bg-[#22d3ee]/10 blur-[40px]" />
 
           <div className="relative flex w-full flex-col items-start gap-3">
-            <span className="rounded-[4px] bg-white/10 px-[10px] py-[2px] text-[10px] font-bold leading-[15px] tracking-[1px] text-[#2dd4bf] uppercase backdrop-blur-[12px]">
+            <span className="rounded-[4px] bg-white/10 px-[10px] py-[2px] text-[12px] font-bold leading-4 tracking-[1px] text-[#2dd4bf] uppercase backdrop-blur-[12px]">
               Limited Time Offer
             </span>
 
@@ -31,7 +30,7 @@ export default function PromoBanner() {
               </span>
             </h2>
 
-            <p className="text-[12px] font-light leading-[19.5px] text-[#e2e8f0]/90">
+            <p className="text-[14px] font-light leading-[22px] text-[#f1f5f9]">
               Apply code{" "}
               <span className="inline-block rounded-[4px] border border-white/20 bg-black/30 px-[7px] py-px font-bold text-white">
                 SHONKHONIL30
@@ -52,17 +51,13 @@ export default function PromoBanner() {
                   />
                 </div>
                 <div className="min-w-0 flex-1">
-                  <p className="text-[9px] font-semibold leading-[13.5px] tracking-[0.45px] text-[#5eead4] uppercase">
+                  <p className="text-[12px] font-semibold leading-4 tracking-[0.45px] text-[#5eead4] uppercase">
                     Pure Georgette &amp; Lawn
                   </p>
-                  <p className="truncate text-[12px] font-medium leading-4 text-white">
+                  <p className="truncate text-[14px] font-medium leading-5 text-white">
                     Handpicked Banarasi Threads &amp; Resham
                   </p>
-                  <p className="flex items-center gap-1 pt-[1.5px] text-[10px] font-medium leading-[15px] text-[#fcd34d]">
-                    <HiSparkles
-                      aria-hidden="true"
-                      className="size-[9px] shrink-0 text-[#fcd34d]"
-                    />
+                  <p className="pt-[1.5px] text-[12px] font-medium leading-4 text-[#fcd34d]">
                     <span>Certified Authentic Zari</span>
                   </p>
                 </div>
@@ -71,7 +66,7 @@ export default function PromoBanner() {
 
             <div className="w-full pt-2">
               <Link
-                className="flex w-full items-center justify-center rounded-[26px] bg-[#2796b4] py-[10px] text-[12px] font-bold leading-4 tracking-[0.6px] text-white uppercase transition-colors hover:bg-[#22829d]"
+                className="flex w-full items-center justify-center gap-2 rounded-[26px] bg-[#2796b4] py-[12px] text-[14px] font-bold leading-5 tracking-[0.6px] text-white uppercase transition-colors hover:bg-[#22829d]"
                 href="#featured-products"
               >
                 SHOP THE DEAL <FaLongArrowAltRight aria-hidden="true" />
@@ -140,7 +135,7 @@ export default function PromoBanner() {
               />
             </div>
             <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[rgba(9,27,54,0.8)] via-[rgba(9,27,54,0)] to-transparent" />
-            <div className="absolute right-4 bottom-4 left-4 flex items-center justify-between gap-2 rounded-xl bg-[rgba(255,255,255,0.2)] p-2 text-white backdrop-blur-[12px]">
+            <div className="absolute right-4 bottom-4 left-4 flex items-center justify-between gap-2 rounded-xl bg-[rgba(255,255,255,0.2)] p-3 text-white backdrop-blur-[12px]">
               <div className="min-w-0">
                 <p className="text-[12px] font-bold leading-4 tracking-[0.6px] text-[#bce9ff] uppercase">
                   Pure Georgette &amp; Lawn
@@ -149,10 +144,6 @@ export default function PromoBanner() {
                   Handpicked Banarasi Threads
                 </p>
               </div>
-              <HiSparkles
-                aria-hidden="true"
-                className="size-[22px] shrink-0 text-[#fcd34d]"
-              />
             </div>
           </div>
         </div>
