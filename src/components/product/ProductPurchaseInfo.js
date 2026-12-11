@@ -75,11 +75,7 @@ export default function ProductPurchaseInfo({ product }) {
       color: selectedColor,
       quantity,
     });
-    const destination = getCurrentSession()
-      ? "/checkout"
-      : "/login?redirect=/checkout";
-
-    router.push(destination);
+    router.push("/checkout");
   };
 
   const handleRestockAlert = () => {
@@ -123,16 +119,16 @@ export default function ProductPurchaseInfo({ product }) {
     <div className="flex min-w-0 flex-col gap-5">
       {/* Category & Fabric Eyebrow */}
       <div className="flex flex-wrap items-center gap-2">
-        <span className="rounded-full bg-[#2796b4]/12 px-3 py-1 text-[11px] font-bold tracking-[0.6px] text-[#2796b4] uppercase">
+        <span className="rounded-full bg-[#2796b4]/12 px-3 py-1 text-[13px] font-bold tracking-[0.6px] text-[#2796b4] uppercase md:text-[11px]">
           {product.category}
         </span>
         {product.fabric && (
-          <span className="rounded-full border border-[#e2e8f0] bg-[#f8fafc] px-3 py-1 text-[11px] font-semibold text-[#404752]">
+          <span className="rounded-full border border-[#e2e8f0] bg-[#f8fafc] px-3 py-1 text-[13px] font-semibold text-[#05080f] md:text-[11px] md:text-[#404752]">
             {product.fabric}
           </span>
         )}
         <span
-          className={`rounded-full px-2.5 py-1 text-[11px] font-semibold ${
+          className={`rounded-full px-2.5 py-1 text-[13px] font-semibold md:text-[11px] ${
             product.inStock
               ? "bg-[#ecfdf5] text-[#0d6970]"
               : "bg-[#fef2f2] text-[#ba1a1a]"
@@ -148,7 +144,7 @@ export default function ProductPurchaseInfo({ product }) {
           {product.title}
         </h1>
 
-        <div className="flex flex-wrap items-center gap-2 text-[13px]">
+        <div className="flex flex-wrap items-center gap-2 text-[14px] md:text-[13px]">
           <div
             aria-label={`${reviewSummary.rating.toFixed(1)} out of 5 stars`}
             className="flex items-center gap-1"
@@ -167,10 +163,10 @@ export default function ProductPurchaseInfo({ product }) {
               </span>
             ))}
           </div>
-          <span className="font-bold text-[#091b36]">
+          <span className="font-bold text-[#05080f] md:text-[#091b36]">
             {reviewSummary.rating.toFixed(1)}
           </span>
-          <span className="text-[#64748b]">
+          <span className="text-[#05080f] md:text-[#64748b]">
             ({reviewSummary.count}) Customer Reviews
           </span>
         </div>
@@ -178,7 +174,7 @@ export default function ProductPurchaseInfo({ product }) {
 
       {colorOptions.length > 0 && (
         <div className="flex flex-col gap-2.5 border-t border-[#e2e8f0] pt-4">
-          <p className="text-[13px] font-semibold text-[#091b36]">
+          <p className="text-[14px] font-semibold text-[#05080f] md:text-[13px] md:text-[#091b36]">
             Select Color: <span className="text-[#2796b4]">{selectedColor}</span>
           </p>
           <div className="flex flex-wrap gap-2">
@@ -206,11 +202,11 @@ export default function ProductPurchaseInfo({ product }) {
 
       {/* Price Block */}
       <div className="flex flex-wrap items-baseline gap-2.5 rounded-2xl border border-[#e2e8f0] bg-[#f8fafc]/80 px-4 py-3.5">
-        <span className="text-[26px] font-bold leading-none text-[#091b36] sm:text-[30px]">
+        <span className="text-[26px] font-bold leading-none text-[#05080f] md:text-[#091b36] sm:text-[30px]">
           {product.price}
         </span>
         {product.oldPrice && (
-          <span className="text-[15px] text-[#717783] line-through sm:text-[16px]">
+          <span className="text-[15px] text-[#05080f] line-through md:text-[#717783] sm:text-[16px]">
             {product.oldPrice}
           </span>
         )}
@@ -223,19 +219,19 @@ export default function ProductPurchaseInfo({ product }) {
       </div>
 
       {/* Editorial Description */}
-      <p className="text-[14px] leading-6 text-[#404752] sm:text-[15px]">
+      <p className="text-[15px] leading-[24px] text-[#05080f] md:text-[14px] md:leading-6 md:text-[#404752] sm:text-[15px]">
         {product.description}
       </p>
 
       {/* Size Selector */}
       <div className="flex flex-col gap-2.5 border-t border-[#e2e8f0] pt-4">
         <div className="flex items-center justify-between gap-2">
-          <span className="text-[13px] font-semibold text-[#091b36]">
+          <span className="text-[14px] font-semibold text-[#05080f] md:text-[13px] md:text-[#091b36]">
             Select Size:{" "}
             <span className="font-bold text-[#2796b4]">{selectedSize}</span>
           </span>
           <button
-            className="text-[12px] font-semibold text-[#2796b4] underline underline-offset-4 transition-colors hover:text-[#091b36]"
+            className="text-[14px] font-semibold text-[#2796b4] underline underline-offset-4 transition-colors hover:text-[#091b36] md:text-[12px]"
             onClick={() => setSizeGuideOpen(true)}
             type="button"
           >
@@ -351,7 +347,7 @@ export default function ProductPurchaseInfo({ product }) {
               aria-hidden="true"
               className="size-[18px] shrink-0 text-[#005fa8]"
             />
-          <span className="text-[11px] font-semibold leading-4 text-[#091b36]">
+          <span className="text-[13px] font-semibold leading-5 text-[#05080f] md:text-[11px] md:leading-4 md:text-[#091b36]">
             Authentic Bangladeshi Handloom
           </span>
         </div>
@@ -361,7 +357,7 @@ export default function ProductPurchaseInfo({ product }) {
               aria-hidden="true"
               className="size-[18px] shrink-0 text-[#5d4dbd]"
             />
-          <span className="text-[11px] font-semibold leading-4 text-[#091b36]">
+          <span className="text-[13px] font-semibold leading-5 text-[#05080f] md:text-[11px] md:leading-4 md:text-[#091b36]">
             Cash on Delivery Available
           </span>
         </div>
@@ -371,7 +367,7 @@ export default function ProductPurchaseInfo({ product }) {
               aria-hidden="true"
               className="size-[18px] shrink-0 text-[#006581]"
             />
-          <span className="text-[11px] font-semibold leading-4 text-[#091b36]">
+          <span className="text-[13px] font-semibold leading-5 text-[#05080f] md:text-[11px] md:leading-4 md:text-[#091b36]">
             Easy 7-Day Exchange
           </span>
         </div>

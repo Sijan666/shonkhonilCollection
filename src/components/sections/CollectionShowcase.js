@@ -66,13 +66,13 @@ export default function CollectionShowcase() {
           </div>
 
           <div className="flex flex-col items-start gap-1 p-5">
-            <p className="text-[10px] font-bold leading-[15px] tracking-[1px] text-[#0d6970] uppercase">
+            <p className="text-[12px] font-bold leading-4 tracking-[1px] text-[#0d6970] uppercase">
               Atelier Editorial
             </p>
-            <h2 className="text-[20px] font-bold leading-[27.5px] text-[#0f172a]">
+            <h2 className="text-[22px] font-bold leading-[30px] text-[#05080f]">
               The Heritage &amp; Festive Edit
             </h2>
-            <p className="pt-1 text-[12px] leading-[19.5px] text-[#475569]">
+            <p className="pt-1 text-[14px] leading-[22px] text-[#05080f]">
               From everyday poise to grand wedding celebrations, each piece
               embodies traditional Bangladeshi craftsmanship blended seamlessly
               with modern silhouette cuts engineered for absolute comfort.
@@ -88,10 +88,10 @@ export default function CollectionShowcase() {
                     />
                   </span>
                   <div className="min-w-0 flex-1">
-                    <h3 className="text-[12px] font-semibold leading-4 text-[#0f172a]">
+                    <h3 className="text-[14px] font-semibold leading-5 text-[#05080f]">
                       {detail.title}:
                     </h3>
-                    <p className="text-[11px] leading-4 text-[#64748b]">
+                    <p className="text-[13px] leading-[19px] text-[#05080f]">
                       {detail.description}
                     </p>
                   </div>
@@ -100,7 +100,7 @@ export default function CollectionShowcase() {
             </ul>
 
             <Link
-              className="flex w-full items-center justify-center gap-2 rounded-[24px] bg-[#2896b4] py-[10px] text-[12px] font-semibold leading-4 text-white shadow-[0_1px_3px_rgba(0,0,0,0.1)] transition-colors hover:bg-[#22829d]"
+              className="flex w-full items-center justify-center gap-2 rounded-[24px] bg-[#2896b4] py-[11px] text-[14px] font-semibold leading-5 text-white shadow-[0_1px_3px_rgba(0,0,0,0.1)] transition-colors hover:bg-[#22829d]"
               href="#featured-products"
             >
               Explore Full Collection

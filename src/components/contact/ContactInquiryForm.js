@@ -112,29 +112,29 @@ export default function ContactInquiryForm() {
             Thank You, {submittedData.fullName}
           </h2>
 
-          <p className="break-words text-[13px] leading-6 text-[#475569] sm:text-[14px]">
+          <p className="break-words text-[14px] leading-6 text-[#05080f] md:text-[13px] md:text-[#475569] sm:text-[14px]">
             Your message has been routed to our Dhaka Client Concierge desk. A
             dedicated stylist or care specialist will respond within 4 business
             hours (Sat – Thu, 10:00 AM – 9:00 PM).
           </p>
 
           <div className="mt-2 w-full rounded-2xl border border-[#e2e8f0] bg-[#f8fafc] p-4">
-            <dl className="flex flex-col gap-2.5 text-[12px] sm:text-[13px]">
+            <dl className="flex flex-col gap-2.5 text-[14px] md:text-[12px] sm:text-[13px]">
               <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#e2e8f0] pb-2">
-                <dt className="font-medium text-[#64748b]">Reference</dt>
-                <dd className="font-semibold text-[#091b36]">
+                <dt className="font-medium text-[#05080f] md:text-[#64748b]">Reference</dt>
+                <dd className="font-semibold text-[#05080f] md:text-[#091b36]">
                   {submittedData.referenceId}
                 </dd>
               </div>
               <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#e2e8f0] pb-2">
-                <dt className="font-medium text-[#64748b]">Subject</dt>
+                <dt className="font-medium text-[#05080f] md:text-[#64748b]">Subject</dt>
                 <dd className="font-semibold text-[#0f5b78]">
                   {submittedData.subject}
                 </dd>
               </div>
               <div className="flex flex-wrap items-center justify-between gap-2">
-                <dt className="font-medium text-[#64748b]">Reply To</dt>
-                <dd className="break-all font-medium text-[#091b36]">
+                <dt className="font-medium text-[#05080f] md:text-[#64748b]">Reply To</dt>
+                <dd className="break-all font-medium text-[#05080f] md:text-[#091b36]">
                   {submittedData.email}
                 </dd>
               </div>
@@ -169,13 +169,13 @@ export default function ContactInquiryForm() {
       onSubmit={handleSubmit}
     >
       <div className="flex flex-col gap-1.5 border-b border-[#f1f5f9] pb-4">
-        <span className="text-[11px] font-semibold tracking-[1px] text-[#2796b4] uppercase">
+        <span className="text-[12px] font-semibold tracking-[1px] text-[#2796b4] uppercase md:text-[11px]">
           Private Concierge Desk
         </span>
-        <h2 className="text-[20px] font-bold leading-snug text-[#091b36] sm:text-[24px]">
+        <h2 className="text-[20px] font-bold leading-snug text-[#05080f] md:text-[#091b36] sm:text-[24px]">
           Send Us a Message
         </h2>
-        <p className="text-[13px] leading-5 text-[#64748b]">
+        <p className="text-[14px] leading-6 text-[#05080f] md:text-[13px] md:leading-5 md:text-[#64748b]">
           Share your tailoring preferences, sizing questions, or order ID and
           our Banani atelier team will assist you personally.
         </p>

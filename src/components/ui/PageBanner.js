@@ -16,7 +16,7 @@ export default function PageBanner({
       <Container className="!px-3.5 md:!px-4 lg:!px-0">
         <nav
           aria-label="Breadcrumb"
-          className="mb-4 flex items-center gap-2 text-[12px] font-medium text-[#cbd5e1]"
+          className="mb-4 flex items-center gap-2 text-[14px] font-medium text-[#e2e8f0] md:text-[12px] md:text-[#cbd5e1]"
         >
           <Link className="transition-colors hover:text-[#62d4ff]" href="/">
             Home
@@ -26,13 +26,13 @@ export default function PageBanner({
         </nav>
 
         <div className="flex max-w-2xl flex-col gap-3.5">
-          <span className="w-fit rounded-full border border-white/15 bg-white/10 px-3.5 py-1 text-[11px] font-semibold tracking-[1px] text-[#62d4ff] uppercase backdrop-blur-md">
+          <span className="w-fit rounded-full border border-white/15 bg-white/10 px-3.5 py-1 text-[13px] font-semibold tracking-[1px] text-[#62d4ff] uppercase backdrop-blur-md md:text-[11px]">
             {eyebrow}
           </span>
           <h1 className="break-words text-[28px] font-bold leading-[1.18] tracking-[-0.6px] text-white sm:text-[38px] lg:text-[44px]">
             {title}
           </h1>
-          <p className="line-clamp-2 break-words text-[13px] leading-6 text-[#cbd5e1] sm:text-[15px]">
+          <p className="line-clamp-3 break-words text-[15px] leading-[24px] text-[#e2e8f0] md:line-clamp-2 md:text-[15px] md:leading-6 md:text-[#cbd5e1]">
             {subtitle}
           </p>
         </div>

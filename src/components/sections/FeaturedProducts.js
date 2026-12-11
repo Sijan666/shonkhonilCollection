@@ -211,19 +211,19 @@ export default function FeaturedProducts() {
       >
         <div className="flex w-full flex-col gap-2">
           <div className="flex w-full items-center justify-between gap-2">
-            <h2 className="text-[18px] font-bold leading-[28px] text-[#0f172a]">
+            <h2 className="text-[20px] font-bold leading-[28px] text-[#05080f]">
               Curated Couture
             </h2>
 
             <div className="relative flex shrink-0 items-center gap-1">
-              <span className="text-[10px] font-medium leading-[15px] text-[#64748b]">
+              <span className="text-[13px] font-medium leading-[18px] text-[#05080f]">
                 Sort:
               </span>
               <button
                 aria-expanded={sortOpen}
                 aria-haspopup="listbox"
                 aria-label={`Sort products by ${sortBy}`}
-                className="flex items-center gap-2 rounded-[4px] border border-[#cbd5e1] bg-white px-[9px] py-[3px] text-[10px] font-medium leading-[18px] text-[#64748b]"
+                className="flex items-center gap-2 rounded-[4px] border border-[#cbd5e1] bg-white px-[9px] py-[4px] text-[13px] font-medium leading-[18px] text-[#05080f]"
                 onClick={() => setSortOpen((open) => !open)}
                 type="button"
               >
@@ -244,10 +244,10 @@ export default function FeaturedProducts() {
                     <li key={option}>
                       <button
                         aria-selected={sortBy === option}
-                        className={`w-full px-3 py-1.5 text-left text-[11px] transition-colors ${
+                        className={`w-full px-3 py-1.5 text-left text-[13px] transition-colors ${
                           sortBy === option
                             ? "bg-[#f0f3ff] font-semibold text-[#2796b4]"
-                            : "text-[#0f172a] hover:bg-[#f8fafc]"
+                            : "text-[#05080f] hover:bg-[#f8fafc]"
                         }`}
                         onClick={() => {
                           setSortBy(option);
@@ -275,10 +275,10 @@ export default function FeaturedProducts() {
               return (
                 <button
                   aria-pressed={isActive}
-                  className={`shrink-0 whitespace-nowrap rounded-full text-[11px] leading-4 transition-colors ${
+                  className={`shrink-0 whitespace-nowrap rounded-full text-[13px] leading-[18px] transition-colors ${
                     isActive
-                      ? "bg-[#2796b4] px-3 py-1 font-medium text-white shadow-[0_1px_1px_rgba(0,0,0,0.05)]"
-                      : "border border-[#e2e8f0] bg-white px-[13px] py-[5px] font-normal text-[#475569]"
+                      ? "bg-[#2796b4] px-3.5 py-1.5 font-medium text-white shadow-[0_1px_1px_rgba(0,0,0,0.05)]"
+                      : "border border-[#e2e8f0] bg-white px-[14px] py-[5px] font-normal text-[#05080f]"
                   }`}
                   key={filter}
                   onClick={() => setActiveFilter(filter)}
@@ -306,7 +306,7 @@ export default function FeaturedProducts() {
         </div>
 
         <button
-          className="flex w-full items-center justify-center rounded-[12px] border border-[#cbd5e1] bg-white px-px py-[11px] text-[12px] font-semibold leading-4 text-[#334155] drop-shadow-[0_1px_1px_rgba(0,0,0,0.05)] transition-colors hover:bg-[#f8fafc]"
+          className="flex w-full items-center justify-center rounded-[12px] border border-[#cbd5e1] bg-white px-px py-[11px] text-[14px] font-semibold leading-5 text-[#05080f] drop-shadow-[0_1px_1px_rgba(0,0,0,0.05)] transition-colors hover:bg-[#f8fafc]"
           type="button"
         >
           Load More Designs (64+)

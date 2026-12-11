@@ -38,11 +38,11 @@ export default function InstaGallery() {
         className="flex w-full flex-col items-start gap-[12px] bg-[#f8fafc] px-[14px] py-[24px] md:hidden"
         id="instagram-gallery-mobile"
       >
-        <header className="flex w-full flex-col items-start">
-          <h2 className="w-full break-words text-center text-[14px] font-bold leading-[20px] text-[#0f172a]">
+        <header className="flex w-full flex-col items-start gap-1">
+          <h2 className="w-full break-words text-center text-[18px] font-bold leading-[24px] text-[#05080f]">
             Follow Our Style @shonkhonil_collection
           </h2>
-          <p className="w-full break-words text-center text-[10px] font-normal leading-[15px] text-[#64748b]">
+          <p className="w-full break-words text-center text-[14px] font-normal leading-[20px] text-[#05080f]">
             Tag us in your festive moments to be featured on our official runway
             feed.
           </p>

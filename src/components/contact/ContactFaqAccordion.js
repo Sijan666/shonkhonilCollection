@@ -64,7 +64,7 @@ export default function ContactFaqAccordion() {
               onClick={() => toggleItem(item.id)}
               type="button"
             >
-              <span className="min-w-0 break-words text-[14px] font-semibold leading-5 text-[#091b36] sm:text-[15px]">
+              <span className="min-w-0 break-words text-[15px] font-semibold leading-5 text-[#05080f] md:text-[14px] md:text-[#091b36] sm:text-[15px]">
                 {item.question}
               </span>
               <span
@@ -83,7 +83,7 @@ export default function ContactFaqAccordion() {
             {isOpen && (
               <div
                 aria-labelledby={`faq-trigger-${item.id}`}
-                className="border-t border-[#f1f5f9] px-4 pt-3 pb-4 text-[13px] leading-6 text-[#475569] sm:px-6 sm:text-[14px]"
+                className="border-t border-[#f1f5f9] px-4 pt-3 pb-4 text-[14px] leading-6 text-[#05080f] md:text-[13px] md:text-[#475569] sm:px-6 sm:text-[14px]"
                 id={`faq-panel-${item.id}`}
                 role="region"
               >

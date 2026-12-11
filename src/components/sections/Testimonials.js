@@ -91,13 +91,13 @@ export default function Testimonials() {
         id="testimonials-mobile"
       >
         <header className="flex w-full max-w-[320px] flex-col items-center gap-1 text-center">
-          <p className="text-[10px] font-bold leading-[15px] tracking-[1px] text-[#0d6970] uppercase">
+          <p className="text-[12px] font-bold leading-4 tracking-[1px] text-[#0d6970] uppercase">
             Client Reflections
           </p>
-          <h2 className="text-[20px] font-bold leading-[28px] text-[#0f172a]">
+          <h2 className="text-[22px] font-bold leading-[30px] text-[#05080f]">
             What Our Customers Say
           </h2>
-          <p className="text-[12px] leading-4 text-[#64748b]">
+          <p className="text-[14px] leading-[20px] text-[#05080f]">
             Real experiences from verified fashion connoisseurs and bridal
             patrons across Bangladesh.
           </p>
@@ -130,7 +130,7 @@ export default function Testimonials() {
                         />
                       ))}
                     </div>
-                    <p className="text-[12px] leading-[18px] text-[#0f172a] italic">
+                    <p className="text-[14px] leading-[22px] text-[#05080f] italic">
                       {testimonial.quote}
                     </p>
                   </div>
@@ -147,7 +147,7 @@ export default function Testimonials() {
                     </div>
                     <div className="min-w-0 flex-1">
                       <div className="flex items-center gap-1">
-                        <h3 className="truncate text-[12px] font-bold leading-4 text-[#0f172a]">
+                        <h3 className="truncate text-[14px] font-bold leading-5 text-[#05080f]">
                           {testimonial.name}
                         </h3>
                         <FaCheckCircle
@@ -155,7 +155,7 @@ export default function Testimonials() {
                           className="size-[11px] shrink-0 text-[#005fa8]"
                         />
                       </div>
-                      <p className="truncate text-[10px] leading-[14px] text-[#64748b]">
+                      <p className="truncate text-[13px] leading-[18px] text-[#05080f]">
                         {testimonial.location}
                       </p>
                     </div>

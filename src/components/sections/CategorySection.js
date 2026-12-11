@@ -118,15 +118,15 @@ export default function CategorySection() {
       >
         <div className="flex w-full items-end justify-between gap-2">
           <div className="min-w-0">
-            <h2 className="text-[20px] font-bold leading-[28px] tracking-[-0.5px] text-[#0f172a]">
+            <h2 className="text-[22px] font-bold leading-[30px] tracking-[-0.5px] text-[#05080f]">
               Shop by Category
             </h2>
-            <p className="text-[11px] leading-[16.5px] text-[#64748b]">
+            <p className="text-[14px] leading-[20px] text-[#05080f]">
               Wedding soirees, Eid festivities &amp; luxury staples.
             </p>
           </div>
           <Link
-            className="flex shrink-0 items-center gap-1 whitespace-nowrap text-[12px] font-semibold leading-4 text-[#0d6970]"
+            className="flex shrink-0 items-center gap-1 whitespace-nowrap text-[14px] font-semibold leading-5 text-[#0d6970]"
             href="/shop"
           >
             View All
@@ -150,10 +150,10 @@ export default function CategorySection() {
                   className="object-cover"
                 />
               </div>
-              <h3 className="w-full truncate text-center text-[11px] font-semibold leading-[13.75px] text-[#1e293b]">
+              <h3 className="w-full truncate text-center text-[13px] font-semibold leading-[17px] text-[#05080f]">
                 {category.mobileName}
               </h3>
-              <span className="w-full truncate text-center text-[9px] font-medium leading-[13.5px] text-[#0d6970]">
+              <span className="w-full truncate text-center text-[11px] font-medium leading-[15px] text-[#0d6970]">
                 {category.count}
               </span>
             </Link>

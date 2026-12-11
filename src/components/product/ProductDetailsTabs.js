@@ -201,10 +201,10 @@ export default function ProductDetailsTabs({ product, details }) {
             <ul className="grid grid-cols-1 gap-2.5 pt-1 md:grid-cols-3 md:gap-4">
               {details.craftsmanship.map((point, index) => (
                 <li
-                  className="rounded-xl border border-[#e2e8f0] bg-[#f8fafc] p-3.5 text-[13px] leading-5 text-[#404752]"
+                  className="rounded-xl border border-[#e2e8f0] bg-[#f8fafc] p-3.5 text-[14px] leading-6 text-[#05080f] md:text-[13px] md:leading-5 md:text-[#404752]"
                   key={index}
                 >
-                  <span className="mb-1 block text-[11px] font-bold tracking-[0.6px] text-[#2796b4] uppercase">
+                  <span className="mb-1 block text-[12px] font-bold tracking-[0.6px] text-[#2796b4] uppercase md:text-[11px]">
                     Atelier Note 0{index + 1}
                   </span>
                   {point}
@@ -221,10 +221,10 @@ export default function ProductDetailsTabs({ product, details }) {
                 className="flex flex-col gap-1 rounded-xl border border-[#e2e8f0] bg-[#f8fafc] p-3.5"
                 key={item.label}
               >
-                <dt className="text-[11px] font-bold tracking-[0.5px] text-[#2796b4] uppercase">
+                <dt className="text-[12px] font-bold tracking-[0.5px] text-[#2796b4] uppercase md:text-[11px]">
                   {item.label}
                 </dt>
-                <dd className="text-[13px] font-medium leading-5 text-[#091b36]">
+                <dd className="text-[14px] font-medium leading-6 text-[#05080f] md:text-[13px] md:leading-5 md:text-[#091b36]">
                   {item.value}
                 </dd>
               </div>
@@ -239,10 +239,10 @@ export default function ProductDetailsTabs({ product, details }) {
                 className="rounded-xl border border-[#e2e8f0] bg-[#f8fafc] p-4"
                 key={item.title}
               >
-                <h3 className="text-[14px] font-bold text-[#091b36]">
+                <h3 className="text-[15px] font-bold text-[#05080f] md:text-[14px] md:text-[#091b36]">
                   {item.title}
                 </h3>
-                <p className="mt-1.5 text-[13px] leading-5 text-[#404752]">
+                <p className="mt-1.5 text-[14px] leading-6 text-[#05080f] md:text-[13px] md:leading-5 md:text-[#404752]">
                   {item.detail}
                 </p>
               </div>
@@ -259,7 +259,7 @@ export default function ProductDetailsTabs({ product, details }) {
                 </span>
                 <div>
                   <ReviewStars rating={Math.round(Number(averageRating))} />
-                  <p className="mt-0.5 text-[12px] text-[#64748b]">
+                  <p className="mt-0.5 text-[13px] text-[#05080f] md:text-[12px] md:text-[#64748b]">
                     Based on {displayedReviewCount} customer reviews
                   </p>
                 </div>
@@ -274,7 +274,7 @@ export default function ProductDetailsTabs({ product, details }) {
                 <h3 className="text-[16px] font-semibold text-[#091b36]">
                   Write a Review
                 </h3>
-                <p className="mt-1 text-[12px] leading-5 text-[#64748b]">
+                <p className="mt-1 text-[13px] leading-5 text-[#05080f] md:text-[12px] md:text-[#64748b]">
                   Share your thoughts about this piece with our atelier community.
                 </p>
               </div>
@@ -356,20 +356,20 @@ export default function ProductDetailsTabs({ product, details }) {
                   >
                     <div className="flex flex-col gap-2">
                       <div className="flex items-center justify-between gap-2">
-                        <span className="text-[13px] font-bold text-[#091b36]">
+                        <span className="text-[14px] font-bold text-[#05080f] md:text-[13px] md:text-[#091b36]">
                           {review.author}
                         </span>
-                        <span className="text-[11px] text-[#64748b]">
+                        <span className="text-[12px] text-[#05080f] md:text-[11px] md:text-[#64748b]">
                           {review.date}
                         </span>
                       </div>
                       <ReviewStars rating={review.rating || 5} />
-                      <p className="text-[12px] leading-5 text-[#404752]">
+                      <p className="text-[14px] leading-6 text-[#05080f] md:text-[12px] md:leading-5 md:text-[#404752]">
                         &ldquo;{review.comment}&rdquo;
                       </p>
                     </div>
-                    <div className="flex items-center justify-between border-t border-[#f1f5f9] pt-2 text-[11px]">
-                      <span className="text-[#64748b]">{review.location}</span>
+                    <div className="flex items-center justify-between border-t border-[#f1f5f9] pt-2 text-[12px] md:text-[11px]">
+                      <span className="text-[#05080f] md:text-[#64748b]">{review.location}</span>
                       {review.verified && (
                         <span className="font-semibold text-[#0d6970]">
                           ✓ Verified Buyer

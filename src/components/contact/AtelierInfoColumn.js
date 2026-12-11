@@ -108,27 +108,27 @@ export default function AtelierInfoColumn() {
             </div>
 
             <div className="flex min-w-0 flex-1 flex-col gap-1">
-              <span className="text-[11px] font-semibold tracking-[0.8px] text-[#2796b4] uppercase">
+              <span className="text-[12px] font-semibold tracking-[0.8px] text-[#2796b4] uppercase md:text-[11px]">
                 {card.label}
               </span>
               {card.href ? (
                 <a
-                  className="break-all text-[14px] font-semibold leading-5 text-[#091b36] transition-colors hover:text-[#2796b4] sm:text-[15px]"
+                  className="break-all text-[15px] font-semibold leading-5 text-[#05080f] transition-colors hover:text-[#2796b4] md:text-[14px] md:text-[#091b36] sm:text-[15px]"
                   href={card.href}
                 >
                   {card.value}
                 </a>
               ) : (
-                <p className="break-words text-[14px] font-semibold leading-5 text-[#091b36] sm:text-[15px]">
+                <p className="break-words text-[15px] font-semibold leading-5 text-[#05080f] md:text-[14px] md:text-[#091b36] sm:text-[15px]">
                   {card.value}
                 </p>
               )}
-              <p className="break-words text-[12px] leading-5 text-[#64748b]">
+              <p className="break-words text-[14px] leading-5 text-[#05080f] md:text-[12px] md:text-[#64748b]">
                 {card.note}
               </p>
               {card.secondaryHref && (
                 <a
-                  className="mt-1 inline-flex w-fit items-center gap-1.5 rounded-full bg-[#e6f7fc] px-3 py-1 text-[11px] font-semibold text-[#0f5b78] transition-colors hover:bg-[#d2f0fa]"
+                  className="mt-1 inline-flex w-fit items-center gap-1.5 rounded-full bg-[#e6f7fc] px-3 py-1 text-[13px] font-semibold text-[#0f5b78] transition-colors hover:bg-[#d2f0fa] md:text-[11px]"
                   href={card.secondaryHref}
                   rel="noopener noreferrer"
                   target="_blank"

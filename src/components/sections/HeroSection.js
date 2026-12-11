@@ -184,14 +184,14 @@ export default function HeroSection() {
           <span className="block">{currentSlide.line2}</span>
         </h1>
 
-        <p className="px-2 text-[12px] leading-[19.5px] text-[#cbd5e1]/90">
+        <p className="px-2 text-[15px] leading-[23px] text-[#e2e8f0]">
           {currentSlide.subtitle}
         </p>
 
         <div className="flex w-full flex-wrap items-center justify-center gap-3 py-[12.7px]">
           <Button
             as="a"
-            className="h-auto! min-w-34! max-w-43! flex-1! rounded-full! bg-[#0d6970]! px-4! py-2.5! text-[12px]! font-semibold! leading-4! tracking-[0.3px]! text-white shadow-[0_4px_6px_-1px_#042f2e,0_2px_4px_-2px_#042f2e]!"
+            className="h-auto! min-w-34! max-w-43! flex-1! rounded-full! bg-[#0d6970]! px-4! py-2.5! text-[14px]! font-semibold! leading-5! tracking-[0.3px]! text-white shadow-[0_4px_6px_-1px_#042f2e,0_2px_4px_-2px_#042f2e]!"
             href={currentSlide.primaryCta.href}
             variant="primary"
           >
@@ -200,7 +200,7 @@ export default function HeroSection() {
           </Button>
           <Button
             as="a"
-            className="h-auto! min-w-34! max-w-43.5! flex-1! rounded-full! border! border-white/20! bg-white/10! px-4.25! py-2.75! text-[12px]! font-medium! leading-4! tracking-[0.3px]! text-white! backdrop-blur-xs! hover:bg-white/20!"
+            className="h-auto! min-w-34! max-w-43.5! flex-1! rounded-full! border! border-white/20! bg-white/10! px-4.25! py-2.75! text-[14px]! font-medium! leading-5! tracking-[0.3px]! text-white! backdrop-blur-xs! hover:bg-white/20!"
             href={currentSlide.secondaryCta.href}
             variant="glass"
           >
@@ -229,7 +229,7 @@ export default function HeroSection() {
                 className="h-full w-full object-cover"
               />
             </span>
-            <span className="relative z-0 flex h-5 min-w-5.25 shrink-0 items-center justify-center rounded-full border border-[#14b8a6] bg-[#115e59] px-1 text-[8px] font-bold leading-3 text-[#99f6e4]">
+            <span className="relative z-0 flex h-5 min-w-5.25 shrink-0 items-center justify-center rounded-full border border-[#14b8a6] bg-[#115e59] px-1 text-[10px] font-bold leading-3 text-[#99f6e4]">
               +10k
             </span>
           </div>
@@ -238,13 +238,13 @@ export default function HeroSection() {
             <div className="flex items-center gap-1">
               <FaStar
                 aria-hidden="true"
-                className="size-2.25 shrink-0 text-[#f59e0b]"
+                className="size-2.5 shrink-0 text-[#f59e0b]"
               />
-              <span className="text-[10px] font-bold leading-[12.5px] text-white">
+              <span className="text-[13px] font-bold leading-4 text-white">
                 4.9/5
               </span>
             </div>
-            <span className="text-[9px] leading-[11.25px] text-[#94a3b8]">
+            <span className="text-[12px] leading-4 text-[#e2e8f0]">
               Trusted by 10,000+ patrons
             </span>
           </div>

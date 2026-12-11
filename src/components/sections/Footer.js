@@ -134,10 +134,10 @@ export default function Footer() {
                 className="h-[36.019px] w-[64px] shrink-0 object-cover"
               />
             </div>
-            <p className="w-full break-words text-[11px] font-medium leading-[16px] text-[#cbd5e1]">
+            <p className="w-full break-words text-[15px] font-medium leading-[22px] text-[#f1f5f9]">
               Fashion that speaks for you
             </p>
-            <p className="w-full break-words pt-[3.375px] text-[11px] font-light leading-[17.88px] text-[#94a3b8]">
+            <p className="w-full break-words pt-[3.375px] text-[14px] font-light leading-[22px] text-[#cbd5e1]">
               Handcrafted Bangladeshi heirloom weaves, bespoke jamdani
               silhouettes, and international haute couture tailoring engineered
               for discerning connoisseurs worldwide.
@@ -174,14 +174,14 @@ export default function Footer() {
 
           <div className="flex w-full items-start justify-center gap-[16px] border-t border-[rgba(30,41,59,0.8)] pt-[17px]">
             <div className="flex min-w-0 flex-1 flex-col items-start gap-[8px]">
-              <h2 className="w-full break-words text-[11px] font-semibold uppercase leading-[16px] tracking-[0.55px] text-white">
+              <h2 className="w-full break-words text-[14px] font-semibold uppercase leading-[20px] tracking-[0.55px] text-white">
                 QUICK LINKS
               </h2>
-              <ul className="flex w-full flex-col items-start gap-[6px]">
+              <ul className="flex w-full flex-col items-start gap-[8px]">
                 {quickLinks.map(([label, href]) => (
                   <li className="w-full" key={label}>
                     <a
-                      className="block w-full break-words text-[11px] font-normal leading-[16px] text-[#94a3b8]"
+                      className="block w-full break-words text-[14px] font-normal leading-[20px] text-[#cbd5e1]"
                       href={href}
                     >
                       {label}
@@ -192,14 +192,14 @@ export default function Footer() {
             </div>
 
             <div className="flex min-w-0 flex-1 flex-col items-start gap-[8px]">
-              <h2 className="w-full break-words text-[11px] font-semibold uppercase leading-[16px] tracking-[0.55px] text-white">
+              <h2 className="w-full break-words text-[14px] font-semibold uppercase leading-[20px] tracking-[0.55px] text-white">
                 CUSTOMER CARE
               </h2>
-              <ul className="flex w-full flex-col items-start gap-[6px]">
+              <ul className="flex w-full flex-col items-start gap-[8px]">
                 {customerCareLinks.map(([label, href]) => (
                   <li className="w-full" key={label}>
                     <Link
-                      className="block w-full break-words text-[11px] font-normal leading-[16px] text-[#94a3b8]"
+                      className="block w-full break-words text-[14px] font-normal leading-[20px] text-[#cbd5e1]"
                       href={href}
                     >
                       {label}
@@ -210,21 +210,21 @@ export default function Footer() {
             </div>
           </div>
 
-          <div className="flex w-full flex-col items-start gap-[6px] border-t border-[rgba(30,41,59,0.8)] pt-[17px]">
-            <h2 className="w-full break-words text-[11px] font-semibold uppercase leading-[16px] tracking-[0.55px] text-white">
+          <div className="flex w-full flex-col items-start gap-[8px] border-t border-[rgba(30,41,59,0.8)] pt-[17px]">
+            <h2 className="w-full break-words text-[14px] font-semibold uppercase leading-[20px] tracking-[0.55px] text-white">
               CONTACT ATELIER
             </h2>
-            <address className="flex w-full flex-col items-start gap-[6px] text-[11px] font-normal not-italic leading-[16px] text-[#94a3b8]">
+            <address className="flex w-full flex-col items-start gap-[8px] text-[14px] font-normal not-italic leading-[20px] text-[#cbd5e1]">
               <p className="flex items-center gap-[8px]">
                 <FooterIcon
-                  className="size-[12px] shrink-0 text-[#62d4ff]"
+                  className="size-[13px] shrink-0 text-[#62d4ff]"
                   name="pin"
                 />
                 <span className="break-words">Road 11, Banani, Dhaka-1213, Bangladesh</span>
               </p>
               <a className="flex items-center gap-[8px]" href="tel:+8801700000000">
                 <FooterIcon
-                  className="size-[12px] shrink-0 text-[#62d4ff]"
+                  className="size-[13px] shrink-0 text-[#62d4ff]"
                   name="phone"
                 />
                 <span>+880 1700-000000</span>
@@ -234,14 +234,14 @@ export default function Footer() {
                 href="mailto:concierge@shonkhonil.com"
               >
                 <FooterIcon
-                  className="size-[12px] shrink-0 text-[#62d4ff]"
+                  className="size-[13px] shrink-0 text-[#62d4ff]"
                   name="mail"
                 />
                 <span>concierge@shonkhonil.com</span>
               </a>
               <p className="flex items-center gap-[8px]">
                 <FooterIcon
-                  className="size-[12px] shrink-0 text-[#62d4ff]"
+                  className="size-[13px] shrink-0 text-[#62d4ff]"
                   name="clock"
                 />
                 <span>Sat - Thu: 10:00 AM - 9:00 PM</span>
@@ -250,12 +250,12 @@ export default function Footer() {
           </div>
 
           <div className="flex w-full flex-col items-start gap-[8px] border-t border-[rgba(30,41,59,0.8)] pt-[17px]">
-            <p className="w-full break-words text-[10px] font-normal leading-[16px] text-[#64748b]">
+            <p className="w-full break-words text-[13px] font-normal leading-[20px] text-[#cbd5e1]">
               © 2026 Shonkhonil Collection. All rights reserved.
             </p>
             <nav
               aria-label="Legal"
-              className="flex flex-wrap items-center gap-x-[12px] gap-y-1 text-[10px] font-normal leading-[16px] text-[#64748b]"
+              className="flex flex-wrap items-center gap-x-[12px] gap-y-1 text-[13px] font-normal leading-[20px] text-[#cbd5e1]"
             >
               <Link href="/privacy-policy">Privacy Policy</Link>
               <span aria-hidden="true">•</span>

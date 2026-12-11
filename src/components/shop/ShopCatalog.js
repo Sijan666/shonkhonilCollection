@@ -282,7 +282,7 @@ export default function ShopCatalog() {
         >
           {/* Mobile Filters Trigger (<lg) */}
           <button
-            className="flex h-10 shrink-0 items-center gap-1.5 rounded-xl bg-[#091b36] px-3 text-xs font-semibold text-white transition-colors hover:bg-[#112a4d] sm:px-3.5 sm:text-sm lg:hidden"
+            className="flex h-10 shrink-0 items-center gap-1.5 rounded-xl bg-[#091b36] px-3 text-sm font-semibold text-white transition-colors hover:bg-[#112a4d] sm:px-3.5 lg:hidden"
             onClick={() => setMobileDrawerOpen(true)}
             type="button"
           >
@@ -317,7 +317,7 @@ export default function ShopCatalog() {
           <div className="flex min-w-0 flex-1 items-center justify-end gap-2">
             <select
               aria-label="Sort products"
-              className="h-10 min-w-0 max-w-[148px] flex-1 rounded-xl border border-[#c3c3c3] bg-white px-2.5 text-xs font-semibold text-[#091b36] focus-visible:border-[#2796b4] focus-visible:outline-none sm:max-w-[190px] sm:flex-none sm:px-3 sm:text-sm"
+              className="h-10 min-w-0 max-w-[148px] flex-1 rounded-xl border border-[#c3c3c3] bg-white px-2.5 text-sm font-semibold text-[#05080f] focus-visible:border-[#2796b4] focus-visible:outline-none sm:max-w-[190px] sm:flex-none sm:px-3 md:text-[#091b36]"
               onChange={(e) => {
                 setSortBy(e.target.value);
                 setCurrentPage(1);
@@ -342,7 +342,7 @@ export default function ShopCatalog() {
                 className={`flex h-full w-9 items-center justify-center rounded-[10px] transition-colors ${
                   viewMode === "grid"
                     ? "bg-[#091b36] text-white shadow-xs"
-                    : "text-[#64748b] hover:text-[#091b36]"
+                    : "text-[#05080f] hover:text-[#091b36] md:text-[#64748b]"
                 }`}
                 onClick={() => setViewMode("grid")}
                 type="button"
@@ -358,7 +358,7 @@ export default function ShopCatalog() {
                 className={`flex h-full w-9 items-center justify-center rounded-[10px] transition-colors ${
                   viewMode === "list"
                     ? "bg-[#091b36] text-white shadow-xs"
-                    : "text-[#64748b] hover:text-[#091b36]"
+                    : "text-[#05080f] hover:text-[#091b36] md:text-[#64748b]"
                 }`}
                 onClick={() => setViewMode("list")}
                 type="button"
@@ -377,7 +377,7 @@ export default function ShopCatalog() {
           <div className="mt-3.5 flex flex-wrap items-center gap-2">
             {activeChips.map((chip) => (
               <button
-                className="flex items-center gap-1.5 rounded-full border border-[#2796b4]/30 bg-[#f0f9ff] px-3 py-1 text-[12px] font-medium text-[#091b36] transition-colors hover:border-[#2796b4]"
+                className="flex items-center gap-1.5 rounded-full border border-[#2796b4]/30 bg-[#f0f9ff] px-3 py-1 text-[13px] font-medium text-[#05080f] transition-colors hover:border-[#2796b4] md:text-[12px] md:text-[#091b36]"
                 key={chip.id}
                 onClick={chip.onRemove}
                 type="button"
@@ -389,7 +389,7 @@ export default function ShopCatalog() {
               </button>
             ))}
             <button
-              className="px-2 py-1 text-[12px] font-semibold text-[#ba1a1a] underline-offset-2 hover:underline"
+              className="px-2 py-1 text-[13px] font-semibold text-[#ba1a1a] underline-offset-2 hover:underline md:text-[12px]"
               onClick={resetAllFilters}
               type="button"
             >
@@ -455,7 +455,7 @@ export default function ShopCatalog() {
                 <h2 className="text-[20px] font-bold text-[#091b36]">
                   No matching designs found
                 </h2>
-                <p className="mt-2 max-w-md text-[13px] leading-5 text-[#64748b]">
+                <p className="mt-2 max-w-md text-[14px] leading-6 text-[#05080f] md:text-[13px] md:leading-5 md:text-[#64748b]">
                   Try adjusting your price range, fabric selection, or search
                   query to explore more pieces from our collection.
                 </p>
@@ -504,7 +504,7 @@ export default function ShopCatalog() {
                 {/* Pagination & Progress Bar */}
                 <div className="mt-8 flex flex-col items-center gap-4 border-t border-[#e2e8f0] pt-6">
                   <div className="flex w-full max-w-xs flex-col items-center gap-1.5">
-                    <span className="text-[12px] font-medium text-[#64748b]">
+                    <span className="text-[14px] font-medium text-[#05080f] md:text-[12px] md:text-[#64748b]">
                       Page {safePage} of {totalPages} • Showing{" "}
                       {paginatedProducts.length} of {filteredProducts.length}{" "}
                       designs

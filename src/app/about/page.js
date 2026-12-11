@@ -98,18 +98,18 @@ export default function AboutPage() {
 
             <div className="flex min-w-0 flex-col gap-5 lg:col-span-7">
               <div className="flex flex-col gap-2">
-                <span className="text-[11px] font-bold tracking-[1px] text-[#2796b4] uppercase">
+                <span className="text-[12px] font-bold tracking-[1px] text-[#2796b4] uppercase md:text-[11px]">
                   Craft &amp; Heritage
                 </span>
                 <h2
-                  className="break-words text-[24px] font-bold leading-tight text-[#091b36] sm:text-[32px]"
+                  className="break-words text-[24px] font-bold leading-tight text-[#05080f] md:text-[#091b36] sm:text-[32px]"
                   id="craft-heritage-heading"
                 >
                   From Pit Looms of Narayanganj to Modern Runways
                 </h2>
               </div>
 
-              <div className="flex flex-col gap-3 text-[13px] leading-6 text-[#404752] sm:text-[15px]">
+              <div className="flex flex-col gap-3 text-[15px] leading-[24px] text-[#05080f] md:text-[13px] md:leading-6 md:text-[#404752] sm:text-[15px]">
                 <p>
                   Every Shonkhonil creation starts at the loom—where master
                   weavers interlace fine cotton, silk, and metallic zari threads
@@ -128,10 +128,10 @@ export default function AboutPage() {
                     className="flex flex-col rounded-2xl border border-[#e2e8f0] bg-white p-3.5 shadow-[0_4px_16px_-8px_rgba(9,27,54,0.08)]"
                     key={metric.label}
                   >
-                    <span className="text-[18px] font-bold leading-6 text-[#091b36] sm:text-[20px]">
+                    <span className="text-[18px] font-bold leading-6 text-[#05080f] md:text-[#091b36] sm:text-[20px]">
                       {metric.value}
                     </span>
-                    <span className="mt-1 text-[11px] leading-4 text-[#64748b]">
+                    <span className="mt-1 text-[13px] leading-5 text-[#05080f] md:text-[11px] md:leading-4 md:text-[#64748b]">
                       {metric.label}
                     </span>
                   </div>
@@ -146,11 +146,11 @@ export default function AboutPage() {
       <section aria-labelledby="pillars-heading">
         <Container className="!px-3.5 md:!px-4 lg:!px-0">
           <div className="mb-6 flex flex-col gap-1.5">
-            <span className="text-[11px] font-bold tracking-[1px] text-[#2796b4] uppercase">
+            <span className="text-[12px] font-bold tracking-[1px] text-[#2796b4] uppercase md:text-[11px]">
               Our Philosophy
             </span>
             <h2
-              className="break-words text-[24px] font-bold leading-tight text-[#091b36] sm:text-[32px]"
+              className="break-words text-[24px] font-bold leading-tight text-[#05080f] md:text-[#091b36] sm:text-[32px]"
               id="pillars-heading"
             >
               Three Pillars of Shonkhonil Craftsmanship
@@ -164,7 +164,7 @@ export default function AboutPage() {
                 key={pillar.title}
               >
                 <div className="flex items-center justify-between gap-2">
-                  <span className="text-[11px] font-bold tracking-[0.6px] text-[#2796b4] uppercase">
+                  <span className="text-[12px] font-bold tracking-[0.6px] text-[#2796b4] uppercase md:text-[11px]">
                     {pillar.eyebrow}
                   </span>
                   <span className="flex size-10 shrink-0 items-center justify-center rounded-xl bg-[#f0f3ff]">
@@ -175,11 +175,11 @@ export default function AboutPage() {
                   </span>
                 </div>
 
-                <h3 className="text-[18px] font-bold leading-6 text-[#091b36]">
+                <h3 className="text-[18px] font-bold leading-6 text-[#05080f] md:text-[#091b36]">
                   {pillar.title}
                 </h3>
 
-                <p className="text-[13px] leading-5 text-[#404752]">
+                <p className="text-[14px] leading-6 text-[#05080f] md:text-[13px] md:leading-5 md:text-[#404752]">
                   {pillar.description}
                 </p>
               </article>

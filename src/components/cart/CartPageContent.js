@@ -51,11 +51,7 @@ export default function CartPage() {
   }, []);
 
   function handleProceedToCheckout() {
-    const destination = getCurrentSession()
-      ? "/checkout"
-      : "/login?redirect=/checkout";
-
-    router.push(destination);
+    router.push("/checkout");
   }
 
   function handleApplyPromo() {

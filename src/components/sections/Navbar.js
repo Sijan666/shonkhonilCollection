@@ -41,11 +41,36 @@ function WishlistAction({ mobile = false, onNavigate }) {
 
 function CartAction({ mobile = false, onNavigate }) {
   const { totalItems, mounted } = useCart();
+  const hasHydratedRef = useRef(false);
+  const prevTotalRef = useRef(0);
+  const [isHighlighted, setIsHighlighted] = useState(false);
+
+  useEffect(() => {
+    if (!mounted) {
+      return undefined;
+    }
+
+    if (!hasHydratedRef.current) {
+      hasHydratedRef.current = true;
+      prevTotalRef.current = totalItems;
+      return undefined;
+    }
+
+    if (totalItems > prevTotalRef.current) {
+      setIsHighlighted(true);
+      const timer = setTimeout(() => setIsHighlighted(false), 1500);
+      prevTotalRef.current = totalItems;
+      return () => clearTimeout(timer);
+    }
+
+    prevTotalRef.current = totalItems;
+    return undefined;
+  }, [mounted, totalItems]);
 
   return (
     <Link
       aria-label={mounted && totalItems > 0 ? `Shopping cart, ${totalItems} items` : "Shopping cart"}
-      className={`relative inline-flex shrink-0 items-center justify-center rounded-full p-0 leading-none text-white transition-colors ${
+      className={`relative inline-flex shrink-0 items-center justify-center rounded-full p-0 leading-none text-white transition-colors duration-300 ${
         mobile
           ? "h-9 w-9 hover:bg-white/10"
           : "h-8 w-8 hover:bg-white/15"
@@ -58,8 +83,20 @@ function CartAction({ mobile = false, onNavigate }) {
         className={mobile ? "size-5" : "h-5 w-4"}
       />
       {mounted && totalItems > 0 && (
-        <span className="absolute -right-0.5 -top-0.5 flex min-h-4 min-w-4 items-center justify-center rounded-full bg-[#2796b4] px-1 text-[9px] font-bold leading-none text-white ring-2 ring-[#091b36]">
-          {totalItems > 99 ? "99+" : totalItems}
+        <span
+          className={`absolute -right-0.5 -top-0.5 flex min-h-4 min-w-4 items-center justify-center rounded-full px-1 text-[9px] font-bold leading-none text-white ring-2 ring-[#091b36] transition-colors duration-300 ${
+            isHighlighted ? "bg-[#10b981]" : "bg-[#2796b4]"
+          }`}
+        >
+          {isHighlighted && (
+            <span
+              aria-hidden="true"
+              className="absolute inset-0 animate-ping rounded-full bg-[#2dd4bf]/75"
+            />
+          )}
+          <span className="relative">
+            {totalItems > 99 ? "99+" : totalItems}
+          </span>
         </span>
       )}
     </Link>
