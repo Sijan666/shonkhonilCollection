@@ -130,7 +130,7 @@ export default function ProductPurchaseInfo({ product }) {
     <div className="flex min-w-0 flex-col gap-5">
       {/* Category & Fabric Eyebrow */}
       <div className="flex flex-wrap items-center gap-2">
-        <span className="rounded-full bg-[#2796b4]/12 px-3 py-1 text-[13px] font-bold tracking-[0.6px] text-[#2796b4] uppercase md:text-[11px]">
+        <span className="rounded-full bg-[#2796b4]/12 px-3 py-1 text-[13px] font-bold tracking-[0.6px] text-[#0f718c] uppercase md:text-[11px]">
           {product.category}
         </span>
         {product.fabric && (
@@ -186,7 +186,7 @@ export default function ProductPurchaseInfo({ product }) {
       {colorOptions.length > 0 && (
         <div className="flex flex-col gap-2.5 border-t border-[#e2e8f0] pt-4">
           <p className="text-[14px] font-semibold text-[#05080f] md:text-[13px] md:text-[#091b36]">
-            Select Color: <span className="text-[#2796b4]">{selectedColor}</span>
+            Select Color: <span className="text-[#0f718c]">{selectedColor}</span>
           </p>
           <div className="flex flex-wrap gap-2">
             {colorOptions.map((color) => {
@@ -217,7 +217,7 @@ export default function ProductPurchaseInfo({ product }) {
           {product.price}
         </span>
         {product.oldPrice && (
-          <span className="text-[15px] text-[#05080f] line-through md:text-[#717783] sm:text-[16px]">
+          <span className="text-[15px] text-[#05080f] line-through md:text-[#475569] sm:text-[16px]">
             {product.oldPrice}
           </span>
         )}
@@ -239,10 +239,10 @@ export default function ProductPurchaseInfo({ product }) {
         <div className="flex items-center justify-between gap-2">
           <span className="text-[14px] font-semibold text-[#05080f] md:text-[13px] md:text-[#091b36]">
             Select Size:{" "}
-            <span className="font-bold text-[#2796b4]">{selectedSize}</span>
+            <span className="font-bold text-[#0f718c]">{selectedSize}</span>
           </span>
           <button
-            className="text-[14px] font-semibold text-[#2796b4] underline underline-offset-4 transition-colors hover:text-[#091b36] md:text-[12px]"
+            className="text-[14px] font-semibold text-[#0f718c] underline underline-offset-4 transition-colors hover:text-[#091b36] md:text-[12px]"
             onClick={() => setSizeGuideOpen(true)}
             type="button"
           >
