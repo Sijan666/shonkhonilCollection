@@ -302,7 +302,7 @@ export default function ShopCatalog() {
           <label className="hidden md:block md:w-64 lg:w-80">
             <span className="sr-only">Search designs, fabrics, or tags</span>
             <input
-              className="h-10 w-full rounded-xl border border-[#c3c3c3] bg-[#fdfdfd] px-3.5 text-sm text-[#091b36] placeholder:text-[#717783] focus-visible:border-[#2796b4] focus-visible:outline-none"
+              className="h-10 w-full rounded-xl border border-[#c3c3c3] bg-[#fdfdfd] px-3.5 text-sm text-[#091b36] placeholder:text-[#475569] focus-visible:border-[#0f718c] focus-visible:outline-none"
               onChange={(e) => {
                 setSearchQuery(e.target.value);
                 setCurrentPage(1);
@@ -342,7 +342,7 @@ export default function ShopCatalog() {
                 className={`flex h-full w-9 items-center justify-center rounded-[10px] transition-colors ${
                   viewMode === "grid"
                     ? "bg-[#091b36] text-white shadow-xs"
-                    : "text-[#05080f] hover:text-[#091b36] md:text-[#64748b]"
+                    : "text-[#05080f] hover:text-[#091b36] md:text-[#475569]"
                 }`}
                 onClick={() => setViewMode("grid")}
                 type="button"
@@ -358,7 +358,7 @@ export default function ShopCatalog() {
                 className={`flex h-full w-9 items-center justify-center rounded-[10px] transition-colors ${
                   viewMode === "list"
                     ? "bg-[#091b36] text-white shadow-xs"
-                    : "text-[#05080f] hover:text-[#091b36] md:text-[#64748b]"
+                    : "text-[#05080f] hover:text-[#091b36] md:text-[#475569]"
                 }`}
                 onClick={() => setViewMode("list")}
                 type="button"
@@ -455,7 +455,7 @@ export default function ShopCatalog() {
                 <h2 className="text-[20px] font-bold text-[#091b36]">
                   No matching designs found
                 </h2>
-                <p className="mt-2 max-w-md text-[14px] leading-6 text-[#05080f] md:text-[13px] md:leading-5 md:text-[#64748b]">
+                <p className="mt-2 max-w-md text-[14px] leading-6 text-[#05080f] md:text-[13px] md:leading-5 md:text-[#475569]">
                   Try adjusting your price range, fabric selection, or search
                   query to explore more pieces from our collection.
                 </p>
@@ -504,7 +504,7 @@ export default function ShopCatalog() {
                 {/* Pagination & Progress Bar */}
                 <div className="mt-8 flex flex-col items-center gap-4 border-t border-[#e2e8f0] pt-6">
                   <div className="flex w-full max-w-xs flex-col items-center gap-1.5">
-                    <span className="text-[14px] font-medium text-[#05080f] md:text-[12px] md:text-[#64748b]">
+                    <span className="text-[14px] font-medium text-[#05080f] md:text-[12px] md:text-[#475569]">
                       Page {safePage} of {totalPages} • Showing{" "}
                       {paginatedProducts.length} of {filteredProducts.length}{" "}
                       designs
