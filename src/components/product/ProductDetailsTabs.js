@@ -204,7 +204,7 @@ export default function ProductDetailsTabs({ product, details }) {
                   className="rounded-xl border border-[#e2e8f0] bg-[#f8fafc] p-3.5 text-[14px] leading-6 text-[#05080f] md:text-[13px] md:leading-5 md:text-[#404752]"
                   key={index}
                 >
-                  <span className="mb-1 block text-[12px] font-bold tracking-[0.6px] text-[#2796b4] uppercase md:text-[11px]">
+                  <span className="mb-1 block text-[12px] font-bold tracking-[0.6px] text-[#0f718c] uppercase md:text-[11px]">
                     Atelier Note 0{index + 1}
                   </span>
                   {point}
@@ -221,7 +221,7 @@ export default function ProductDetailsTabs({ product, details }) {
                 className="flex flex-col gap-1 rounded-xl border border-[#e2e8f0] bg-[#f8fafc] p-3.5"
                 key={item.label}
               >
-                <dt className="text-[12px] font-bold tracking-[0.5px] text-[#2796b4] uppercase md:text-[11px]">
+                <dt className="text-[12px] font-bold tracking-[0.5px] text-[#0f718c] uppercase md:text-[11px]">
                   {item.label}
                 </dt>
                 <dd className="text-[14px] font-medium leading-6 text-[#05080f] md:text-[13px] md:leading-5 md:text-[#091b36]">
