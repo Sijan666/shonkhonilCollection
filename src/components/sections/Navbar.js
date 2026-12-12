@@ -18,7 +18,7 @@ function WishlistAction({ mobile = false, onNavigate }) {
   return (
     <Link
       aria-label={mounted && wishlistCount > 0 ? `Wishlist, ${wishlistCount} saved pieces` : "Wishlist"}
-      className={`relative inline-flex shrink-0 items-center justify-center rounded-full p-0 leading-none text-white transition-colors ${
+      className={`relative inline-flex shrink-0 cursor-pointer items-center justify-center rounded-full p-0 leading-none text-white transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white ${
         mobile
           ? "h-9 w-9 hover:bg-white/10"
           : "h-8 w-8 hover:bg-white/15"
@@ -92,7 +92,7 @@ function CartAction({ mobile = false, onNavigate }) {
   return (
     <Link
       aria-label={mounted && totalItems > 0 ? `Shopping cart, ${totalItems} items` : "Shopping cart"}
-      className={`relative inline-flex shrink-0 cursor-pointer items-center justify-center rounded-full p-0 leading-none text-white transition-all duration-300 ${
+      className={`relative inline-flex shrink-0 cursor-pointer items-center justify-center rounded-full p-0 leading-none text-white transition-all duration-300 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white ${
         mobile
           ? "h-9 w-9 hover:bg-white/10"
           : "h-8 w-8 hover:bg-white/15"
