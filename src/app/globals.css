@@ -1,6 +1,27 @@
 @import "tailwindcss";
 
+@theme inline {
+  --font-sans: var(--font-poppins), "Poppins", sans-serif;
+  --font-serif: var(--font-poppins), "Poppins", sans-serif;
+  --font-mono: var(--font-poppins), "Poppins", sans-serif;
+}
+
 @layer base {
+  html,
+  body,
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6,
+  input,
+  textarea,
+  select,
+  button {
+    font-family: var(--font-poppins), "Poppins", sans-serif;
+  }
+
   button,
   [role="button"] {
     cursor: pointer;
@@ -12,9 +33,10 @@
   }
 }
 
-@media (max-width: 767px) {
-  body,
-  body * {
-    font-family: var(--font-playfair), serif !important;
+@layer utilities {
+  .font-sans,
+  .font-serif,
+  .font-mono {
+    font-family: var(--font-poppins), "Poppins", sans-serif;
   }
 }
