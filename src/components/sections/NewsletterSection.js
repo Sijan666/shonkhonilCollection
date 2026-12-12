@@ -195,7 +195,7 @@ export default function NewsletterSection() {
                 }
                 aria-invalid={hasError}
                 autoComplete="email"
-                className={`w-full rounded-xl border bg-[rgba(255,255,255,0.1)] px-3.5 py-2.5 text-[14px] font-normal leading-normal text-white transition-colors duration-300 placeholder:text-[rgba(255,255,255,0.55)] focus-visible:outline-2 focus-visible:outline-[#2dd4bf] ${
+                className={`w-full rounded-xl border bg-[rgba(255,255,255,0.1)] px-3.5 py-2.5 text-[14px] font-normal leading-normal text-white transition-colors duration-300 placeholder:text-white/75 focus-visible:outline-2 focus-visible:outline-[#2dd4bf] ${
                   hasError
                     ? "border-rose-400/80"
                     : "border-[rgba(255,255,255,0.2)]"
@@ -208,12 +208,12 @@ export default function NewsletterSection() {
             </label>
 
             <button
-              className={`group relative flex w-full cursor-pointer items-center justify-center gap-2 overflow-hidden rounded-xl py-2.5 text-[13px] font-semibold uppercase leading-4 tracking-[0.8px] text-white transition-all duration-500 disabled:cursor-not-allowed ${
+              className={`group relative flex w-full cursor-pointer items-center justify-center gap-2 overflow-hidden rounded-xl py-2.5 text-[13px] font-semibold uppercase leading-4 tracking-[0.8px] text-white transition-all duration-500 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white disabled:cursor-not-allowed ${
                 buttonPhase === "confirmed"
                   ? "border border-[#62d4ff]/45 bg-[#112d42] shadow-[0_0_20px_rgba(98,212,255,0.2)]"
                   : buttonPhase === "submitting"
-                    ? "bg-[#1f7d96]"
-                    : "bg-[#2896b4] hover:bg-[#21829c]"
+                    ? "bg-[#0c5d73]"
+                    : "bg-[#0f718c] hover:bg-[#0c5d73]"
               }`}
               disabled={buttonPhase === "submitting"}
               type="submit"
@@ -304,10 +304,10 @@ export default function NewsletterSection() {
                 </label>
 
                 <Button
-                  className={`group relative! h-auto! w-full! cursor-pointer overflow-hidden rounded-full! px-6! py-4! text-[16px]! font-semibold! leading-6! text-white! transition-all! duration-500! disabled:cursor-not-allowed! sm:w-auto! ${
+                  className={`group relative! h-auto! w-full! cursor-pointer overflow-hidden rounded-full! px-6! py-4! text-[16px]! font-semibold! leading-6! text-white! transition-all! duration-500! focus-visible:outline-2! focus-visible:outline-offset-2! focus-visible:outline-white! disabled:cursor-not-allowed! sm:w-auto! ${
                     buttonPhase === "confirmed"
                       ? "border! border-[#62d4ff]/45! bg-[#112d42]! shadow-[0_0_24px_rgba(98,212,255,0.22)]!"
-                      : "bg-linear-to-r! from-[#0878d1]! to-[#62d4ff]! shadow-[0_4px_6px_-1px_rgba(0,0,0,0.1)]!"
+                      : "bg-linear-to-r! from-[#095d9e]! to-[#0f718c]! shadow-[0_4px_6px_-1px_rgba(0,0,0,0.1)]!"
                   }`}
                   disabled={buttonPhase === "submitting"}
                   size="lg"
