@@ -95,7 +95,7 @@ export default function ProductListCard({
         <div className="flex flex-col gap-2">
           <div className="flex flex-wrap items-center justify-between gap-2">
             <div className="flex flex-wrap items-center gap-2">
-              <span className="text-[13px] font-bold tracking-[0.3px] text-[#2796b4] uppercase md:text-[12px]">
+              <span className="text-[13px] font-bold tracking-[0.3px] text-[#0f718c] uppercase md:text-[12px]">
                 {product.category}
               </span>
               <span className="rounded-full bg-[#f1f5f9] px-2.5 py-0.5 text-[13px] font-medium text-[#05080f] md:text-[11px] md:text-[#404752]">
@@ -109,7 +109,7 @@ export default function ProductListCard({
                 className="size-3 shrink-0 text-[#f59e0b]"
               />
               <span className="font-bold text-[#05080f] md:text-[#091b36]">{product.rating}</span>
-              <span className="text-[#05080f] md:text-[#717783]">{product.reviews}</span>
+              <span className="text-[#05080f] md:text-[#475569]">{product.reviews}</span>
             </span>
           </div>
 
@@ -131,7 +131,7 @@ export default function ProductListCard({
               {product.price}
             </span>
             {product.oldPrice && (
-              <span className="text-[14px] leading-5 text-[#05080f] line-through md:text-[#717783]">
+              <span className="text-[14px] leading-5 text-[#05080f] line-through md:text-[#475569]">
                 {product.oldPrice}
               </span>
             )}
@@ -145,9 +145,9 @@ export default function ProductListCard({
 
         <div className="flex flex-wrap items-center gap-2.5 border-t border-[#e2e8f0] pt-3">
           <button
-            className={`inline-flex h-10 flex-1 min-w-[132px] cursor-pointer items-center justify-center gap-1.5 rounded-full border px-4 text-[14px] font-semibold whitespace-nowrap transition-all duration-300 sm:flex-none sm:px-5 md:text-[13px] ${
+            className={`inline-flex h-10 flex-1 min-w-[132px] cursor-pointer items-center justify-center gap-1.5 rounded-full border px-4 text-[14px] font-semibold whitespace-nowrap transition-all duration-300 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#091b36] sm:flex-none sm:px-5 md:text-[13px] ${
               !product.inStock
-                ? "cursor-not-allowed border-[#cbd5e1] bg-[#f1f5f9] text-[#94a3b8]"
+                ? "cursor-not-allowed border-[#cbd5e1] bg-[#f1f5f9] text-[#475569]"
                 : showAdded
                   ? "border-[#0f718c] bg-[#0f718c] text-white shadow-[0_4px_12px_rgba(15,113,140,0.28)]"
                   : "border-[#091b36] bg-white text-[#091b36] hover:bg-[#091b36]/5"
@@ -173,10 +173,10 @@ export default function ProductListCard({
           </button>
 
           <button
-            className={`inline-flex h-10 flex-1 min-w-[132px] cursor-pointer items-center justify-center gap-1.5 rounded-full px-4 text-[14px] font-semibold whitespace-nowrap text-white shadow-[0_1px_2px_rgba(9,27,54,0.16)] transition-all duration-300 sm:flex-none sm:px-5 md:text-[13px] ${
+            className={`inline-flex h-10 flex-1 min-w-[132px] cursor-pointer items-center justify-center gap-1.5 rounded-full px-4 text-[14px] font-semibold whitespace-nowrap text-white shadow-[0_1px_2px_rgba(9,27,54,0.16)] transition-all duration-300 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#091b36] sm:flex-none sm:px-5 md:text-[13px] ${
               !product.inStock
-                ? "cursor-not-allowed bg-[#94a3b8]"
-                : "bg-[#091b36] hover:bg-[#2796b4]"
+                ? "cursor-not-allowed bg-[#475569]"
+                : "bg-[#091b36] hover:bg-[#0f718c]"
             }`}
             disabled={!product.inStock}
             onClick={handleOrderNow}
