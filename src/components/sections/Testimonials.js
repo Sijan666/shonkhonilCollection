@@ -73,7 +73,7 @@ function TestimonialCard({ testimonial }) {
               className="size-[13px] shrink-0 text-[#005fa8]"
             />
           </div>
-          <p className="text-[12px] leading-[18px] text-[#717783]">
+          <p className="text-[12px] leading-[18px] text-[#475569]">
             {testimonial.location}
           </p>
         </div>
