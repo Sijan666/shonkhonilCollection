@@ -1,10 +1,12 @@
 "use client";
 
 import Image from "next/image";
+import { FaCheck } from "react-icons/fa";
 import { FiAward, FiCreditCard, FiRefreshCw } from "react-icons/fi";
 import { useRouter } from "next/navigation";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import Button from "../ui/Button";
+import { useAddToCartAnimation } from "../ui/AddToCartAnimationProvider";
 import { PRODUCT_SIZES, SHOP_ICONS } from "../shop/shopData";
 import SizeGuideModal from "./SizeGuideModal";
 import { useCart } from "@/context/CartContext";
@@ -23,6 +25,8 @@ function parseNumericPrice(priceStr) {
 export default function ProductPurchaseInfo({ product }) {
   const router = useRouter();
   const { addToCart } = useCart();
+  const addToCartAnimation = useAddToCartAnimation();
+  const addedTimerRef = useRef(null);
   const [selectedSize, setSelectedSize] = useState("M");
   const [selectedColor, setSelectedColor] = useState(() => {
     const firstColor = product.colors?.[0];
@@ -50,6 +54,9 @@ export default function ProductPurchaseInfo({ product }) {
     return () => {
       window.removeEventListener("storage", syncReviewSummary);
       window.removeEventListener("shonkhonil-reviews-change", syncReviewSummary);
+      if (addedTimerRef.current) {
+        clearTimeout(addedTimerRef.current);
+      }
     };
   }, [product]);
 
@@ -57,15 +64,19 @@ export default function ProductPurchaseInfo({ product }) {
   const oldPrice = parseNumericPrice(product.oldPrice);
   const savings = oldPrice > currentPrice ? oldPrice - currentPrice : 0;
 
-  const handleAddToCart = () => {
+  const handleAddToCart = (event) => {
     if (!product.inStock) return;
     addToCart(product, {
       size: selectedSize,
       color: selectedColor,
       quantity,
     });
+    addToCartAnimation?.triggerAddToCartAnimation(event.currentTarget, product);
     setIsAdded(true);
-    setTimeout(() => setIsAdded(false), 1800);
+    if (addedTimerRef.current) {
+      clearTimeout(addedTimerRef.current);
+    }
+    addedTimerRef.current = setTimeout(() => setIsAdded(false), 1600);
   };
 
   const handleBuyNow = () => {
@@ -306,14 +317,21 @@ export default function ProductPurchaseInfo({ product }) {
             size="md"
             variant="primary"
           >
+            {isAdded ? (
+              <FaCheck
+                aria-hidden="true"
+                className="size-4 shrink-0 text-white"
+              />
+            ) : (
               <SHOP_ICONS.cart
                 aria-hidden="true"
                 className="size-4 shrink-0 text-white"
               />
+            )}
             {!product.inStock
               ? "Sold Out"
               : isAdded
-                ? `Added (${quantity}) to Cart ✓`
+                ? `Added (${quantity}) to Cart`
                 : "Add to Cart"}
           </Button>
         </div>
