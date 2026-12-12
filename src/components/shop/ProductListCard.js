@@ -4,8 +4,10 @@ import Image from "next/image";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
-import { FiCheck, FiShoppingBag, FiZap } from "react-icons/fi";
+import { FaCheck } from "react-icons/fa";
+import { FiShoppingBag, FiZap } from "react-icons/fi";
 import WishlistHeartButton from "../ui/WishlistHeartButton";
+import { useAddToCartAnimation } from "../ui/AddToCartAnimationProvider";
 import { SHOP_ICONS } from "./shopData";
 import { useCart } from "@/context/CartContext";
 
@@ -17,6 +19,7 @@ export default function ProductListCard({
 }) {
   const router = useRouter();
   const { addToCart } = useCart();
+  const addToCartAnimation = useAddToCartAnimation();
   const [justAdded, setJustAdded] = useState(false);
   const timerRef = useRef(null);
   const StarIcon = SHOP_ICONS.star;
@@ -38,6 +41,7 @@ export default function ProductListCard({
     }
 
     addToCart(product);
+    addToCartAnimation?.triggerAddToCartAnimation(event.currentTarget, product);
     onAddToBag?.(event);
     setJustAdded(true);
 
@@ -46,7 +50,7 @@ export default function ProductListCard({
     }
     timerRef.current = setTimeout(() => {
       setJustAdded(false);
-    }, 1500);
+    }, 1600);
   };
 
   const handleOrderNow = (event) => {
@@ -153,7 +157,7 @@ export default function ProductListCard({
             type="button"
           >
             {showAdded ? (
-              <FiCheck
+              <FaCheck
                 aria-hidden="true"
                 className="size-3.5 shrink-0 transition-opacity duration-300"
               />
