@@ -197,7 +197,7 @@ export default function NewsletterSection() {
                 autoComplete="email"
                 className={`w-full rounded-xl border bg-[rgba(255,255,255,0.1)] px-3.5 py-2.5 text-[14px] font-normal leading-normal text-white transition-colors duration-300 placeholder:text-[rgba(255,255,255,0.55)] focus-visible:outline-2 focus-visible:outline-[#2dd4bf] ${
                   hasError
-                    ? "border-[#f5d08a]/70"
+                    ? "border-rose-400/80"
                     : "border-[rgba(255,255,255,0.2)]"
                 }`}
                 onChange={(event) => handleEmailChange(event.target.value)}
@@ -294,7 +294,7 @@ export default function NewsletterSection() {
                     aria-invalid={hasError}
                     autoComplete="email"
                     className={`h-13 w-full rounded-full border bg-[rgba(255,255,255,0.1)] py-4 pr-4 pl-11 text-[14px] leading-5 text-white backdrop-blur-md transition-all duration-300 placeholder:text-[#d6e3ff] focus-visible:outline-2 focus-visible:outline-[#62d4ff] ${
-                      hasError ? "border-[#f5d08a]/70" : "border-transparent"
+                      hasError ? "border-rose-400/80" : "border-transparent"
                     }`}
                     onChange={(event) => handleEmailChange(event.target.value)}
                     placeholder="Enter your email address..."
@@ -402,17 +402,17 @@ function SubscriptionFeedback({ feedback, id, onDismiss }) {
   return (
     <div
       aria-live="polite"
-      className="mt-1 flex w-full items-center justify-between gap-3 rounded-r-lg border-l-2 border-[#f5d08a]/80 bg-white/6 px-3.5 py-2 backdrop-blur-md transition-all duration-300"
+      className="mt-1 flex w-full items-center justify-between gap-3 rounded-r-lg border-l-2 border-rose-400 bg-rose-500/12 px-3.5 py-2 text-rose-200 backdrop-blur-md transition-all duration-300"
       id={id}
       role="alert"
     >
-      <p className="text-[12.5px] font-normal leading-4.5 tracking-[0.2px] text-[#fae3b4]">
+      <p className="text-[12.5px] font-normal leading-4.5 tracking-[0.2px] text-rose-200">
         {feedback.message}
       </p>
 
       <button
         aria-label="Dismiss notice"
-        className="shrink-0 cursor-pointer p-0.5 text-[#fae3b4]/70 transition-colors duration-200 hover:text-white"
+        className="shrink-0 cursor-pointer p-0.5 text-rose-200/75 transition-colors duration-200 hover:text-white"
         onClick={onDismiss}
         type="button"
       >
