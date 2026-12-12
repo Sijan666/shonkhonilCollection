@@ -33,7 +33,7 @@ export default function FilterSidebar({
         </h2>
         {hasActiveFilters && (
           <button
-            className="text-[12px] font-semibold text-[#2796b4] transition-colors hover:text-[#091b36]"
+            className="text-[12px] font-semibold text-[#0f718c] transition-colors hover:text-[#091b36]"
             onClick={onClearAll}
             type="button"
           >
@@ -81,7 +81,7 @@ export default function FilterSidebar({
       <div className="flex flex-col gap-3 border-t border-[#e2e8f0] pt-5">
         <div className="flex items-center justify-between">
           <h3 className="text-[13px] font-bold text-[#091b36]">Price Range</h3>
-          <span className="text-[12px] font-semibold text-[#2796b4]">
+          <span className="text-[12px] font-semibold text-[#0f718c]">
             Up to ৳{maxPrice.toLocaleString("en-US")}
           </span>
         </div>
