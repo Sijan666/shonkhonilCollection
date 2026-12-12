@@ -1,23 +1,18 @@
-import { Inter, Playfair_Display } from "next/font/google";
+import { Poppins } from "next/font/google";
 import "./globals.css";
-import inter from "@/components/ui/inter";
 import Container from "@/components/ui/Container";
 import Navbar from "@/components/sections/Navbar";
 import Footer from "@/components/sections/Footer";
 import FloatingContactWidget from "@/components/ui/FloatingContactWidget";
 import { CartProvider } from "@/context/CartContext";
 import { WishlistProvider } from "@/context/WishlistContext";
+import { AddToCartAnimationProvider } from "@/components/ui/AddToCartAnimationProvider";
 
-const interFont = Inter({
+const poppins = Poppins({
+  weight: ["300", "400", "500", "600", "700"],
   subsets: ["latin"],
-  weight: ["400", "500", "600", "700"],
-  variable: "--font-inter",
-});
-
-const playfairFont = Playfair_Display({
-  subsets: ["latin"],
-  weight: ["400", "500", "600", "700"],
-  variable: "--font-playfair",
+  variable: "--font-poppins",
+  display: "swap",
 });
 
 export const metadata = {
@@ -31,19 +26,21 @@ export const metadata = {
 
 export default function RootLayout({ children }) {
   return (
-    <html lang="en" className={`${interFont.variable} ${playfairFont.variable}`}>
-      <body className={inter}>
+    <html lang="en" className={poppins.variable}>
+      <body className={poppins.className}>
         <CartProvider>
-          <WishlistProvider>
-            <header className="pointer-events-none fixed inset-x-0 top-0 z-40">
-              <Container className="pointer-events-auto relative">
-                <Navbar />
-              </Container>
-            </header>
-            {children}
-            <Footer />
-            <FloatingContactWidget />
-          </WishlistProvider>
+          <AddToCartAnimationProvider>
+            <WishlistProvider>
+              <header className="pointer-events-none fixed inset-x-0 top-0 z-40">
+                <Container className="pointer-events-auto relative">
+                  <Navbar />
+                </Container>
+              </header>
+              {children}
+              <Footer />
+              <FloatingContactWidget />
+            </WishlistProvider>
+          </AddToCartAnimationProvider>
         </CartProvider>
       </body>
     </html>
