@@ -2,7 +2,9 @@
 
 import Image from "next/image";
 import { useEffect, useState } from "react";
+import { FaCheck } from "react-icons/fa";
 import Button from "../ui/Button";
+import { useAddToCartAnimation } from "../ui/AddToCartAnimationProvider";
 import { SHOP_ICONS } from "./shopData";
 import { useCart } from "@/context/CartContext";
 
@@ -15,6 +17,7 @@ export default function QuickViewModal({
   onAddToBag,
 }) {
   const { addToCart } = useCart();
+  const addToCartAnimation = useAddToCartAnimation();
   const StarIcon = SHOP_ICONS.star;
   const CartIcon = SHOP_ICONS.cart;
   const [selectedSize, setSelectedSize] = useState("M");
@@ -166,21 +169,32 @@ export default function QuickViewModal({
                   : "!bg-[#2796b4]"
             }`}
             disabled={!product.inStock}
-            onClick={() => {
+            onClick={(event) => {
               addToCart(product, { size: selectedSize, quantity: 1 });
+              addToCartAnimation?.triggerAddToCartAnimation(
+                event.currentTarget,
+                product,
+              );
               onAddToBag?.(product.id, selectedSize);
             }}
             size="md"
             variant="primary"
           >
-            <CartIcon
-              aria-hidden="true"
-              className="size-3.5 shrink-0 text-white"
-            />
+            {isAdded ? (
+              <FaCheck
+                aria-hidden="true"
+                className="size-3.5 shrink-0 text-white"
+              />
+            ) : (
+              <CartIcon
+                aria-hidden="true"
+                className="size-3.5 shrink-0 text-white"
+              />
+            )}
             {!product.inStock
               ? "Currently Sold Out"
               : isAdded
-                ? `Added (${selectedSize}) to Bag ✓`
+                ? `Added (${selectedSize}) to Bag`
                 : "Add to Bag"}
           </Button>
         </div>
