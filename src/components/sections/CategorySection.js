@@ -100,7 +100,7 @@ function CategoryCard({ category }) {
         <h3 className="w-full overflow-hidden text-center text-base font-bold leading-6 whitespace-nowrap text-[#091b36]">
           {category.name}
         </h3>
-        <span className="rounded-full bg-[rgba(223,249,255,0.6)] px-1 py-0.5 text-center text-[11.2px] font-semibold leading-[16.8px] text-[#2796b4]">
+        <span className="rounded-full bg-[rgba(223,249,255,0.6)] px-1 py-0.5 text-center text-[11.2px] font-semibold leading-[16.8px] text-[#0f718c]">
           {category.count}
         </span>
       </div>
@@ -178,7 +178,7 @@ export default function CategorySection() {
           </p>
         </div>
         <Link
-          className="flex shrink-0 items-center gap-1 self-end whitespace-nowrap text-sm font-bold leading-5 text-[#2796b4] sm:self-auto"
+          className="flex shrink-0 items-center gap-1 self-end whitespace-nowrap text-sm font-bold leading-5 text-[#0f718c] sm:self-auto"
           href="/shop"
         >
           View All Categories
