@@ -27,10 +27,46 @@ function formatPdfDateTime(value) {
   }).format(date);
 }
 
-export function downloadInvoicePdf(order) {
+function loadLogoImage() {
+  return new Promise((resolve) => {
+    if (typeof window === "undefined") {
+      resolve(null);
+      return;
+    }
+
+    const img = new window.Image();
+    img.crossOrigin = "anonymous";
+    img.onload = () => {
+      try {
+        const canvas = document.createElement("canvas");
+        canvas.width = img.naturalWidth || 102;
+        canvas.height = img.naturalHeight || 57;
+        const ctx = canvas.getContext("2d");
+        if (!ctx) {
+          resolve(null);
+          return;
+        }
+        ctx.drawImage(img, 0, 0);
+        resolve({
+          dataUrl: canvas.toDataURL("image/png"),
+          width: canvas.width,
+          height: canvas.height,
+        });
+      } catch {
+        resolve(null);
+      }
+    };
+    img.onerror = () => resolve(null);
+    img.src = "/images/logo.png";
+  });
+}
+
+export async function downloadInvoicePdf(order) {
   if (!order) {
     return;
   }
+
+  const logo = await loadLogoImage();
 
   const doc = new jsPDF({
     orientation: "portrait",
@@ -45,23 +81,24 @@ export function downloadInvoicePdf(order) {
 
   // Luxury Dark-Navy Header Band
   doc.setFillColor(9, 27, 54);
-  doc.rect(0, 0, pageWidth, 42, "F");
+  doc.rect(0, 0, pageWidth, 44, "F");
 
-  doc.setTextColor(255, 255, 255);
-  doc.setFont("helvetica", "bold");
-  doc.setFontSize(20);
-  doc.text("SHONKHONIL", margin, 16);
+  if (logo?.dataUrl) {
+    const logoHeight = 12;
+    const logoWidth = logoHeight * (logo.width / logo.height);
+    doc.addImage(logo.dataUrl, "PNG", margin, 7, logoWidth, logoHeight);
+  }
 
   doc.setTextColor(113, 213, 238);
   doc.setFont("helvetica", "bold");
   doc.setFontSize(8.5);
-  doc.text("HERITAGE COUTURE & HANDLOOM ATELIER", margin, 22);
+  doc.text("OFFICIAL ATELIER INVOICE", margin, 24);
 
   doc.setTextColor(226, 232, 240);
   doc.setFont("helvetica", "normal");
   doc.setFontSize(8.5);
-  doc.text("Road 11, Banani, Dhaka-1213, Bangladesh", margin, 29);
-  doc.text("+880 1700-000000  |  concierge@shonkhonil.com", margin, 34);
+  doc.text("Road 11, Banani, Dhaka-1213, Bangladesh", margin, 30.5);
+  doc.text("+880 1700-000000  |  concierge@shonkhonil.com", margin, 35.5);
 
   // Header Right: Invoice Metadata
   doc.setTextColor(113, 213, 238);
@@ -110,7 +147,7 @@ export function downloadInvoicePdf(order) {
   let leftHeight = 14 + (customerPhone ? 5 : 0) + (customerEmail ? 5 : 0);
   leftHeight += addressLines.length * 4.5 + noteLines.length * 4.5 + 8;
   const metaBoxHeight = Math.max(38, leftHeight);
-  const metaBoxTop = 50;
+  const metaBoxTop = 52;
 
   doc.setFillColor(248, 250, 252);
   doc.setDrawColor(220, 228, 236);
