@@ -143,13 +143,13 @@ export default function BestSellers() {
             </p>
           </div>
           <Link
-            className="flex shrink-0 items-center gap-1 self-end whitespace-nowrap text-[14px] font-bold leading-5 text-[#2796b4] sm:self-auto"
+            className="flex shrink-0 items-center gap-1 self-end whitespace-nowrap text-[14px] font-bold leading-5 text-[#0f718c] sm:self-auto"
             href="#bestsellers"
           >
             View All Bestsellers
             <FaLongArrowAltRight
               aria-hidden="true"
-              className="size-3 shrink-0 text-[#2796b4]"
+              className="size-3 shrink-0 text-[#0f718c]"
             />
           </Link>
         </div>
