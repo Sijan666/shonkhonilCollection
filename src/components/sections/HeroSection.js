@@ -200,7 +200,7 @@ export default function HeroSection() {
           </Button>
           <Button
             as="a"
-            className="h-auto! min-w-34! max-w-43.5! flex-1! rounded-full! border! border-white/20! bg-white/10! px-4.25! py-2.75! text-[14px]! font-medium! leading-5! tracking-[0.3px]! text-white! backdrop-blur-xs! hover:bg-white/20!"
+            className="h-auto! min-w-34! max-w-43.5! flex-1! rounded-full! border! border-white/25! bg-[#091b36]/65! px-4.25! py-2.75! text-[14px]! font-medium! leading-5! tracking-[0.3px]! text-white! backdrop-blur-xs! hover:bg-[#091b36]/80!"
             href={currentSlide.secondaryCta.href}
             variant="glass"
           >
@@ -259,10 +259,10 @@ export default function HeroSection() {
             <button
               aria-label={`Go to slide ${slide + 1}`}
               aria-pressed={activeSlide === slide}
-              className={`h-1.5 rounded-full transition-all ${
+              className={`h-1.5 cursor-pointer rounded-full transition-all focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white ${
                 activeSlide === slide
-                  ? "w-5 bg-[#2796b4]"
-                  : "w-1.5 bg-white/30"
+                  ? "w-5 bg-[#2dd4bf]"
+                  : "w-1.5 bg-white/45"
               }`}
               key={slide}
               onClick={() => setActiveSlide(slide)}
@@ -302,7 +302,7 @@ export default function HeroSection() {
             </Button>
             <Button
               as="a"
-              className="h-auto! rounded-full! border-0! bg-white/20! px-[25.77px]! py-3! text-[15px]! font-normal! leading-[25.77px]! text-[#f9f9ff]! backdrop-blur-[25.77px]!hover:!bg-white/30 xl:py-[17.18px]! xl:text-[17.18px]!"
+              className="h-auto! rounded-full! border! border-white/25! bg-[#091b36]/65! px-[25.77px]! py-3! text-[15px]! font-normal! leading-[25.77px]! text-[#f9f9ff]! backdrop-blur-[25.77px]! hover:bg-[#091b36]/80! xl:py-[17.18px]! xl:text-[17.18px]!"
               href={currentSlide.secondaryCta.href}
               variant="glass"
             >
@@ -319,7 +319,7 @@ export default function HeroSection() {
 
       <Button
         aria-label="Previous slide"
-        className="absolute left-4 top-1/2 z-20 h-12! w-12! -translate-y-1/2 rounded-full! border-0! bg-white/25! p-0! text-white! backdrop-blur-xl! shadow-[0_8px_24px_rgba(9,27,54,0.3)]! hover:bg-white/35! max-sm:hidden md:left-11"
+        className="absolute left-4 top-1/2 z-20 h-12! w-12! -translate-y-1/2 rounded-full! border! border-white/20! bg-[#091b36]/75! p-0! text-white! backdrop-blur-xl! shadow-[0_8px_24px_rgba(9,27,54,0.3)]! hover:bg-[#091b36]/90! max-sm:hidden md:left-11"
         onClick={selectPreviousSlide}
         size="sm"
         variant="glass"
@@ -328,7 +328,7 @@ export default function HeroSection() {
       </Button>
       <Button
         aria-label="Next slide"
-        className="absolute right-4 top-1/2 z-20 h-12! w-12! -translate-y-1/2 rounded-full! border-0! bg-white/25! p-0! text-white! backdrop-blur-xl! shadow-[0_8px_24px_rgba(9,27,54,0.3)]! hover:bg-white/35! max-sm:hidden md:right-10.5"
+        className="absolute right-4 top-1/2 z-20 h-12! w-12! -translate-y-1/2 rounded-full! border! border-white/20! bg-[#091b36]/75! p-0! text-white! backdrop-blur-xl! shadow-[0_8px_24px_rgba(9,27,54,0.3)]! hover:bg-[#091b36]/90! max-sm:hidden md:right-10.5"
         onClick={selectNextSlide}
         size="sm"
         variant="glass"
@@ -345,8 +345,8 @@ export default function HeroSection() {
           <button
             aria-label={`Go to slide ${slide + 1}`}
             aria-pressed={activeSlide === slide}
-            className={`h-2 rounded-full transition-all ${
-              activeSlide === slide ? "w-8 bg-[#f9f9ff]" : "w-2 bg-white/40"
+            className={`h-2 cursor-pointer rounded-full transition-all focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white ${
+              activeSlide === slide ? "w-8 bg-[#f9f9ff]" : "w-2 bg-white/50"
             }`}
             key={slide}
             onClick={() => setActiveSlide(slide)}
