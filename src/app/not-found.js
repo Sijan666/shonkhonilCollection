@@ -12,10 +12,10 @@ export default function NotFound() {
           <span className="text-[12px] font-semibold tracking-[0.3em] text-[#62d4ff]">
             SHONKHONIL ATELIER
           </span>
-          <p className="mt-8 font-serif text-7xl leading-none text-[#2796b4] sm:text-8xl">
+          <p className="mt-8 text-7xl font-semibold leading-none text-[#2796b4] sm:text-8xl">
             404
           </p>
-          <h1 className="mt-6 font-serif text-3xl leading-tight sm:text-5xl">
+          <h1 className="mt-6 text-3xl font-semibold leading-tight sm:text-5xl">
             This page is out of collection.
           </h1>
           <p className="mt-4 max-w-lg text-sm leading-6 text-[#d4deea] sm:text-base">
