@@ -247,7 +247,7 @@ export default function FeaturedProducts() {
                         aria-selected={sortBy === option}
                         className={`w-full px-3 py-1.5 text-left text-[13px] transition-colors ${
                           sortBy === option
-                            ? "bg-[#f0f3ff] font-semibold text-[#2796b4]"
+                            ? "bg-[#f0f3ff] font-semibold text-[#0f718c]"
                             : "text-[#05080f] hover:bg-[#f8fafc]"
                         }`}
                         onClick={() => {
@@ -376,7 +376,7 @@ export default function FeaturedProducts() {
                       aria-selected={sortBy === option}
                       className={`w-full px-4 py-2 text-left text-[14px] transition-colors ${
                         sortBy === option
-                          ? "bg-[#f0f3ff] font-semibold text-[#2796b4]"
+                          ? "bg-[#f0f3ff] font-semibold text-[#0f718c]"
                           : "text-[#091b36] hover:bg-[#f8fafc]"
                       }`}
                       onClick={() => {
