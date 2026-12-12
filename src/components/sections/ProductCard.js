@@ -4,8 +4,10 @@ import Image from "next/image";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
-import { FiCheck, FiShoppingBag, FiZap } from "react-icons/fi";
+import { FaCheck } from "react-icons/fa";
+import { FiShoppingBag, FiZap } from "react-icons/fi";
 import WishlistHeartButton from "../ui/WishlistHeartButton";
+import { useAddToCartAnimation } from "../ui/AddToCartAnimationProvider";
 import { useCart } from "@/context/CartContext";
 
 export default function ProductCard({
@@ -18,6 +20,7 @@ export default function ProductCard({
 }) {
   const router = useRouter();
   const { addToCart } = useCart();
+  const addToCartAnimation = useAddToCartAnimation();
   const [justAdded, setJustAdded] = useState(false);
   const timerRef = useRef(null);
   const StarIcon = icons.star;
@@ -41,6 +44,7 @@ export default function ProductCard({
     }
 
     addToCart(product);
+    addToCartAnimation?.triggerAddToCartAnimation(event.currentTarget, product);
     onAddToCart?.(event);
     setJustAdded(true);
 
@@ -49,7 +53,7 @@ export default function ProductCard({
     }
     timerRef.current = setTimeout(() => {
       setJustAdded(false);
-    }, 1500);
+    }, 1600);
   };
 
   const handleOrderNow = (event) => {
@@ -148,7 +152,7 @@ export default function ProductCard({
             type="button"
           >
             {showAdded ? (
-              <FiCheck
+              <FaCheck
                 aria-hidden="true"
                 className="size-3.5 shrink-0 transition-opacity duration-300"
               />
