@@ -137,7 +137,7 @@ export default function CollectionShowcase() {
               <p className="text-[12px] font-bold leading-4 text-[#091b36]">
                 100% Pure Fabrics
               </p>
-              <p className="text-[11.2px] leading-[16.8px] text-[#717783]">
+              <p className="text-[11.2px] leading-[16.8px] text-[#475569]">
                 Lab Verified Purity
               </p>
             </div>
@@ -152,7 +152,7 @@ export default function CollectionShowcase() {
               <p className="text-[12px] font-bold leading-4 text-[#091b36]">
                 Artisan Handcrafted
               </p>
-              <p className="text-[11.2px] leading-[16.8px] text-[#717783]">
+              <p className="text-[11.2px] leading-[16.8px] text-[#475569]">
                 Over 40 Hours per piece
               </p>
             </div>
@@ -160,7 +160,7 @@ export default function CollectionShowcase() {
         </div>
 
         <div className="flex min-w-0 flex-col items-start gap-4 pt-0.5 lg:self-center">
-          <p className="text-[14px] font-bold leading-5 tracking-[1.4px] text-[#2796b4] uppercase">
+          <p className="text-[14px] font-bold leading-5 tracking-[1.4px] text-[#0f718c] uppercase">
             Atelier Editorial
           </p>
 
