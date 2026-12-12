@@ -44,6 +44,28 @@ function CartAction({ mobile = false, onNavigate }) {
   const hasHydratedRef = useRef(false);
   const prevTotalRef = useRef(0);
   const [isHighlighted, setIsHighlighted] = useState(false);
+  const [isPulsing, setIsPulsing] = useState(false);
+  const pulseTimerRef = useRef(null);
+
+  useEffect(() => {
+    const handleCartArrive = () => {
+      setIsPulsing(true);
+      if (pulseTimerRef.current) {
+        clearTimeout(pulseTimerRef.current);
+      }
+      pulseTimerRef.current = setTimeout(() => {
+        setIsPulsing(false);
+      }, 550);
+    };
+
+    window.addEventListener("shonkhonil-cart-arrive", handleCartArrive);
+    return () => {
+      window.removeEventListener("shonkhonil-cart-arrive", handleCartArrive);
+      if (pulseTimerRef.current) {
+        clearTimeout(pulseTimerRef.current);
+      }
+    };
+  }, []);
 
   useEffect(() => {
     if (!mounted) {
@@ -70,11 +92,16 @@ function CartAction({ mobile = false, onNavigate }) {
   return (
     <Link
       aria-label={mounted && totalItems > 0 ? `Shopping cart, ${totalItems} items` : "Shopping cart"}
-      className={`relative inline-flex shrink-0 items-center justify-center rounded-full p-0 leading-none text-white transition-colors duration-300 ${
+      className={`relative inline-flex shrink-0 cursor-pointer items-center justify-center rounded-full p-0 leading-none text-white transition-all duration-300 ${
         mobile
           ? "h-9 w-9 hover:bg-white/10"
           : "h-8 w-8 hover:bg-white/15"
+      } ${
+        isPulsing
+          ? "ring-2 ring-[#2896b4] shadow-[0_0_16px_rgba(40,150,180,0.45)]"
+          : ""
       }`}
+      data-cart-target="true"
       href="/cart"
       onClick={onNavigate}
     >
@@ -84,11 +111,15 @@ function CartAction({ mobile = false, onNavigate }) {
       />
       {mounted && totalItems > 0 && (
         <span
-          className={`absolute -right-0.5 -top-0.5 flex min-h-4 min-w-4 items-center justify-center rounded-full px-1 text-[9px] font-bold leading-none text-white ring-2 ring-[#091b36] transition-colors duration-300 ${
-            isHighlighted ? "bg-[#10b981]" : "bg-[#2796b4]"
+          className={`absolute -right-0.5 -top-0.5 flex min-h-4 min-w-4 items-center justify-center rounded-full px-1 text-[9px] font-bold leading-none text-white transition-all duration-300 ${
+            isPulsing
+              ? "bg-[#2896b4] ring-2 ring-[#2896b4]"
+              : isHighlighted
+                ? "bg-[#10b981] ring-2 ring-[#091b36]"
+                : "bg-[#2796b4] ring-2 ring-[#091b36]"
           }`}
         >
-          {isHighlighted && (
+          {(isHighlighted || isPulsing) && (
             <span
               aria-hidden="true"
               className="absolute inset-0 animate-ping rounded-full bg-[#2dd4bf]/75"
