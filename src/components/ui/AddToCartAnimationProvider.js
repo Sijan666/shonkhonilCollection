@@ -217,7 +217,7 @@ export function AddToCartAnimationProvider({ children }) {
           </div>
 
           <Link
-            className="shrink-0 cursor-pointer rounded-full bg-[#2896b4] px-3 py-1.5 text-[11px] font-semibold whitespace-nowrap text-white transition-colors hover:bg-[#21829c]"
+            className="shrink-0 cursor-pointer rounded-full bg-[#0f718c] px-3 py-1.5 text-[11px] font-semibold whitespace-nowrap text-white transition-colors hover:bg-[#0c5d73] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
             href="/cart"
             onClick={dismissToast}
           >
