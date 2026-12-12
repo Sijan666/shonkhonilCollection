@@ -72,7 +72,7 @@ export default function QuickViewModal({
         <div className="flex flex-col justify-between gap-4 p-5 sm:p-6">
           <div className="flex flex-col gap-2.5">
             <div className="flex items-center justify-between gap-2 pr-8">
-              <span className="text-[12px] font-bold tracking-[0.4px] text-[#2796b4] uppercase">
+              <span className="text-[12px] font-bold tracking-[0.4px] text-[#0f718c] uppercase">
                 {product.category}
               </span>
               <span className="flex items-center gap-1 text-[12px]">
@@ -83,7 +83,7 @@ export default function QuickViewModal({
                 <span className="font-bold text-[#091b36]">
                   {product.rating}
                 </span>
-                <span className="text-[#717783]">{product.reviews}</span>
+                <span className="text-[#475569]">{product.reviews}</span>
               </span>
             </div>
 
@@ -99,7 +99,7 @@ export default function QuickViewModal({
                 {product.price}
               </span>
               {product.oldPrice && (
-                <span className="text-[14px] text-[#717783] line-through">
+                <span className="text-[14px] text-[#475569] line-through">
                   {product.oldPrice}
                 </span>
               )}
@@ -115,13 +115,13 @@ export default function QuickViewModal({
             </p>
 
             <div className="flex flex-wrap items-center gap-x-4 gap-y-1 border-y border-[#e2e8f0] py-2.5 text-[12px]">
-              <span className="text-[#64748b]">
+              <span className="text-[#475569]">
                 Fabric:{" "}
                 <strong className="font-semibold text-[#091b36]">
                   {product.fabric}
                 </strong>
               </span>
-              <span className="text-[#64748b]">
+              <span className="text-[#475569]">
                 Status:{" "}
                 <strong
                   className={`font-semibold ${
