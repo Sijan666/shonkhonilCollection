@@ -1,6 +1,5 @@
 import { Poppins } from "next/font/google";
 import "./globals.css";
-import Container from "@/components/ui/Container";
 import Navbar from "@/components/sections/Navbar";
 import Footer from "@/components/sections/Footer";
 import FloatingContactWidget from "@/components/ui/FloatingContactWidget";
@@ -31,11 +30,7 @@ export default function RootLayout({ children }) {
         <CartProvider>
           <AddToCartAnimationProvider>
             <WishlistProvider>
-              <header className="pointer-events-none fixed inset-x-0 top-0 z-40">
-                <Container className="pointer-events-auto relative">
-                  <Navbar />
-                </Container>
-              </header>
+              <Navbar />
               {children}
               <Footer />
               <FloatingContactWidget />
