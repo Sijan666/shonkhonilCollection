@@ -59,10 +59,10 @@ export default function OrderConfirmation({ order }) {
     }
   };
 
-  const handleDownloadInvoice = () => {
+  const handleDownloadInvoice = async () => {
     setDownloading(true);
     try {
-      downloadInvoicePdf(order);
+      await downloadInvoicePdf(order);
     } finally {
       setTimeout(() => setDownloading(false), 1200);
     }
@@ -77,16 +77,18 @@ export default function OrderConfirmation({ order }) {
       <div className="bg-[#091b36] px-5 py-7 text-white sm:px-8 sm:py-8">
         <div className="flex flex-col items-center text-center sm:flex-row sm:items-start sm:justify-between sm:text-left">
           <div className="flex flex-col items-center sm:items-start">
-            <span className="no-print mb-3 flex size-11 items-center justify-center rounded-full border border-white/20 bg-white/10 text-[#71d5ee] print:hidden">
-              <FiCheck aria-hidden="true" className="size-5" />
-            </span>
+            <Image
+              alt="Shonkhonil"
+              className="mb-2.5 h-auto w-24 shrink-0 sm:w-26"
+              height={57}
+              priority
+              src="/images/logo.png"
+              width={102}
+            />
             <p className="text-[11px] font-semibold tracking-[1.5px] text-[#71d5ee] uppercase">
               Official Atelier Invoice
             </p>
-            <h2 className="mt-1 text-[24px] font-bold tracking-[-0.4px] text-white sm:text-[28px]">
-              Shonkhonil
-            </h2>
-            <p className="mt-1 text-[13px] leading-5 text-[#e2e8f0] md:text-[12px]">
+            <p className="mt-1.5 text-[13px] leading-5 text-[#e2e8f0] md:text-[12px]">
               Road 11, Banani, Dhaka-1213, Bangladesh
             </p>
             <p className="text-[13px] leading-5 text-[#cbd5e1] md:text-[12px]">
