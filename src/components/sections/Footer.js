@@ -254,7 +254,7 @@ export default function Footer() {
               © 2026 Shonkhonil Collection. All rights reserved.
             </p>
             <nav
-              aria-label="Legal"
+              aria-label="Legal links"
               className="flex flex-wrap items-center gap-x-[12px] gap-y-1 text-[13px] font-normal leading-[20px] text-[#cbd5e1]"
             >
               <Link href="/privacy-policy">Privacy Policy</Link>
@@ -363,16 +363,22 @@ export default function Footer() {
         </div>
 
         <div className="mt-10 flex flex-col gap-4 border-t border-[rgba(32,49,77,0.6)] pt-[17px] sm:flex-row sm:items-center sm:justify-between">
-          <p className="text-[14px] leading-5 text-[#717783]">
+          <p className="text-[14px] leading-5 text-[#cbd5e1]">
             © 2026 Shonkhonil Collection. All rights reserved.
           </p>
           <nav
             aria-label="Legal"
-            className="flex flex-wrap gap-x-4 gap-y-2 text-[14px] leading-5 text-[#717783]"
+            className="flex flex-wrap gap-x-4 gap-y-2 text-[14px] leading-5 text-[#cbd5e1]"
           >
-            <Link href="/privacy-policy">Privacy Policy</Link>
-            <Link href="/terms">Terms &amp; Conditions</Link>
-            <Link href="/about">Artisan Heritage</Link>
+            <Link className="transition-colors hover:text-white" href="/privacy-policy">
+              Privacy Policy
+            </Link>
+            <Link className="transition-colors hover:text-white" href="/terms">
+              Terms &amp; Conditions
+            </Link>
+            <Link className="transition-colors hover:text-white" href="/about">
+              Artisan Heritage
+            </Link>
           </nav>
         </div>
         </Container>
