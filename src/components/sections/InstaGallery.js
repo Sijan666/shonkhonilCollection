@@ -95,7 +95,6 @@ export default function InstaGallery() {
               height={512}
               sizes="(max-width: 640px) 50vw, (max-width: 1024px) 33vw, 20vw"
               className={`absolute max-w-none ${item.position}`}
-              priority={index < 2}
             />
           </div>
         ))}

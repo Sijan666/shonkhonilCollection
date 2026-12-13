@@ -60,6 +60,7 @@ function TestimonialCard({ testimonial }) {
             alt=""
             width={336}
             height={336}
+            sizes="44px"
             className={`absolute max-w-none ${testimonial.imagePosition}`}
           />
         </div>
@@ -168,7 +169,7 @@ export default function Testimonials() {
           <div className="mt-4 flex items-center justify-center gap-3">
             <button
               aria-label="Previous testimonial"
-              className="testimonials-prev flex h-9 w-9 items-center justify-center rounded-full border border-[#091b36]/20 bg-[#fdfdfd] text-[#091b36] shadow-sm transition-all hover:bg-[#091b36] hover:text-white active:scale-95"
+              className="testimonials-prev flex h-9 w-9 cursor-pointer items-center justify-center rounded-full border border-[#091b36]/20 bg-[#fdfdfd] text-[#091b36] shadow-sm transition-all hover:bg-[#091b36] hover:text-white active:scale-95"
               type="button"
             >
               <FaLongArrowAltRight
@@ -179,7 +180,7 @@ export default function Testimonials() {
 
             <button
               aria-label="Next testimonial"
-              className="testimonials-next flex h-9 w-9 items-center justify-center rounded-full border border-[#091b36]/20 bg-[#fdfdfd] text-[#091b36] shadow-sm transition-all hover:bg-[#091b36] hover:text-white active:scale-95"
+              className="testimonials-next flex h-9 w-9 cursor-pointer items-center justify-center rounded-full border border-[#091b36]/20 bg-[#fdfdfd] text-[#091b36] shadow-sm transition-all hover:bg-[#091b36] hover:text-white active:scale-95"
               type="button"
             >
               <FaLongArrowAltRight

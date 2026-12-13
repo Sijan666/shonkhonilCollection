@@ -80,7 +80,7 @@ export default function ProductCard({
             src={product.image}
             alt={product.title}
             fill
-            sizes="(max-width: 640px) 50vw, (max-width: 1024px) 33vw, 25vw"
+            sizes="(max-width: 359px) calc(100vw - 44px), (max-width: 1023px) 50vw, 25vw"
             className="object-cover"
           />
         </Link>
@@ -114,10 +114,10 @@ export default function ProductCard({
         </div>
 
         <Link
-          className="block w-full transition-colors hover:text-[#2796b4]"
+          className="block w-full transition-colors hover:text-[#176b82]"
           href={productHref}
         >
-          <h3 className="w-full truncate text-[15px] font-semibold leading-5 text-[#05080f] transition-colors group-hover:text-[#2796b4] md:text-base md:leading-6 md:text-[#091b36]">
+          <h3 className="w-full truncate text-[15px] font-semibold leading-5 text-[#05080f] transition-colors group-hover:text-[#176b82] md:text-base md:leading-6 md:text-[#091b36]">
             {product.title}
           </h3>
         </Link>
@@ -184,7 +184,7 @@ export default function ProductCard({
 
         {onQuickView && (
           <button
-            className="h-8 w-full cursor-pointer rounded-full border border-[#c3c3c3] bg-white px-2 text-[13px] font-semibold text-[#05080f] transition-colors duration-200 hover:border-[#2796b4] hover:text-[#2796b4] sm:h-9 md:text-xs md:text-[#091b36]"
+            className="h-8 w-full cursor-pointer rounded-full border border-[#c3c3c3] bg-white px-2 text-[13px] font-semibold text-[#05080f] transition-colors duration-200 hover:border-[#176b82] hover:text-[#176b82] sm:h-9 md:text-xs md:text-[#091b36]"
             onClick={(e) => {
               e.stopPropagation();
               onQuickView(e);

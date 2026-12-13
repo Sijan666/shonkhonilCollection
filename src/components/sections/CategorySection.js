@@ -91,6 +91,7 @@ function CategoryCard({ category }) {
           alt=""
           width={category.imageWidth}
           height={category.imageHeight}
+          sizes="(max-width: 767px) 64px, (max-width: 1183px) 25vw, 12vw"
           className={`absolute max-w-none ${category.imagePosition}`}
         />
         <div className="absolute inset-0 bg-[linear-gradient(to_top,rgba(9,27,54,0.7)_0%,rgba(9,27,54,0)_50%,rgba(9,27,54,0)_100%)] opacity-60" />

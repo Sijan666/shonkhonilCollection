@@ -39,8 +39,7 @@ export default function CollectionShowcase() {
               src="/images/sections/collection-editorial.png"
               alt="A model wearing an embroidered teal festive dress"
               fill
-              priority
-              sizes="(max-width: 768px) 100vw, 50vw"
+              sizes="(max-width: 767px) calc(100vw - 28px), (max-width: 1023px) 100vw, 50vw"
               className="object-cover"
             />
 
@@ -100,7 +99,7 @@ export default function CollectionShowcase() {
             </ul>
 
             <Link
-              className="flex w-full items-center justify-center gap-2 rounded-[24px] bg-[#2896b4] py-[11px] text-[14px] font-semibold leading-5 text-white shadow-[0_1px_3px_rgba(0,0,0,0.1)] transition-colors hover:bg-[#22829d]"
+              className="flex w-full items-center justify-center gap-2 rounded-[24px] bg-[#176b82] py-[11px] text-[14px] font-semibold leading-5 text-white shadow-[0_1px_3px_rgba(0,0,0,0.1)] transition-colors hover:bg-[#105669]"
               href="#featured-products"
             >
               Explore Full Collection
@@ -123,8 +122,7 @@ export default function CollectionShowcase() {
             alt="A model wearing an embroidered teal festive dress"
             width={512}
             height={640}
-            priority
-            sizes="(max-width: 1024px) 100vw, 50vw"
+            sizes="(max-width: 1023px) 100vw, 50vw"
             className="absolute top-0 left-[-61.89%] h-full w-[223.78%] max-w-none"
           />
 
@@ -200,7 +198,7 @@ export default function CollectionShowcase() {
             href="#featured-products"
             variant="primary"
             size="lg"
-            className="!h-auto !rounded-full !bg-[#2796b4] !px-6 !py-4 !text-[18px] !font-semibold !leading-6 !text-white !shadow-[0_4px_6px_-1px_rgba(0,0,0,0.1)]"
+            className="!h-auto !cursor-pointer !rounded-full !bg-[#176b82] !px-6 !py-4 !text-[18px] !font-semibold !leading-6 !text-white !shadow-[0_4px_6px_-1px_rgba(0,0,0,0.1)]"
           >
             Explore Full Collection
             <FaLongArrowAltRight className="w-4 h-4 shrink-0" />

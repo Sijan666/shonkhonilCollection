@@ -224,7 +224,7 @@ export default function FeaturedProducts() {
                 aria-expanded={sortOpen}
                 aria-haspopup="listbox"
                 aria-label={`Sort products by ${sortBy}`}
-                className="flex items-center gap-2 rounded-[4px] border border-[#cbd5e1] bg-white px-[9px] py-[4px] text-[13px] font-medium leading-[18px] text-[#05080f]"
+                className="flex cursor-pointer items-center gap-2 rounded-[4px] border border-[#cbd5e1] bg-white px-[9px] py-[4px] text-[13px] font-medium leading-[18px] text-[#05080f]"
                 onClick={() => setSortOpen((open) => !open)}
                 type="button"
               >
@@ -245,7 +245,7 @@ export default function FeaturedProducts() {
                     <li key={option}>
                       <button
                         aria-selected={sortBy === option}
-                        className={`w-full px-3 py-1.5 text-left text-[13px] transition-colors ${
+                        className={`w-full cursor-pointer px-3 py-1.5 text-left text-[13px] transition-colors ${
                           sortBy === option
                             ? "bg-[#f0f3ff] font-semibold text-[#0f718c]"
                             : "text-[#05080f] hover:bg-[#f8fafc]"
@@ -276,9 +276,9 @@ export default function FeaturedProducts() {
               return (
                 <button
                   aria-pressed={isActive}
-                  className={`shrink-0 whitespace-nowrap rounded-full text-[13px] leading-[18px] transition-colors ${
+                  className={`shrink-0 cursor-pointer whitespace-nowrap rounded-full text-[13px] leading-[18px] transition-colors ${
                     isActive
-                      ? "bg-[#2796b4] px-3.5 py-1.5 font-medium text-white shadow-[0_1px_1px_rgba(0,0,0,0.05)]"
+                      ? "bg-[#176b82] px-3.5 py-1.5 font-medium text-white shadow-[0_1px_1px_rgba(0,0,0,0.05)]"
                       : "border border-[#e2e8f0] bg-white px-[14px] py-[5px] font-normal text-[#05080f]"
                   }`}
                   key={filter}
@@ -332,9 +332,9 @@ export default function FeaturedProducts() {
               return (
                 <button
                   aria-pressed={isActive}
-                  className={`h-10 shrink-0 rounded-full px-4 py-1 text-[14px] font-semibold leading-5 whitespace-nowrap shadow-[0_1px_1px_rgba(0,0,0,0.05)] transition-colors ${
+                  className={`h-10 shrink-0 cursor-pointer rounded-full px-4 py-1 text-[14px] font-semibold leading-5 whitespace-nowrap shadow-[0_1px_1px_rgba(0,0,0,0.05)] transition-colors ${
                     isActive
-                      ? "bg-[#2796b4] text-white"
+                      ? "bg-[#176b82] text-white"
                       : "bg-[rgba(255,255,255,0.8)] text-[#404752] hover:bg-white"
                   }`}
                   key={filter}
@@ -353,7 +353,7 @@ export default function FeaturedProducts() {
               aria-expanded={sortOpen}
               aria-haspopup="listbox"
               aria-label={`Sort products by ${sortBy}`}
-              className="flex items-center gap-2 rounded-full bg-[rgba(255,255,255,0.8)] py-1 pr-3 pl-4 font-semibold text-[#091b36] shadow-[0_1px_2px_rgba(0,0,0,0.05)] backdrop-blur-[8px]"
+              className="flex cursor-pointer items-center gap-2 rounded-full bg-[rgba(255,255,255,0.8)] py-1 pr-3 pl-4 font-semibold text-[#091b36] shadow-[0_1px_2px_rgba(0,0,0,0.05)] backdrop-blur-[8px]"
               onClick={() => setSortOpen((open) => !open)}
               type="button"
             >
@@ -374,7 +374,7 @@ export default function FeaturedProducts() {
                   <li key={option}>
                     <button
                       aria-selected={sortBy === option}
-                      className={`w-full px-4 py-2 text-left text-[14px] transition-colors ${
+                      className={`w-full cursor-pointer px-4 py-2 text-left text-[14px] transition-colors ${
                         sortBy === option
                           ? "bg-[#f0f3ff] font-semibold text-[#0f718c]"
                           : "text-[#091b36] hover:bg-[#f8fafc]"
