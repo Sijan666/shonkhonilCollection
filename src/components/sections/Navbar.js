@@ -31,7 +31,7 @@ function WishlistAction({ mobile = false, onNavigate }) {
         className={mobile ? "size-5" : "size-4.5"}
       />
       {mounted && wishlistCount > 0 && (
-        <span className="absolute -right-1 -top-1 flex min-h-4 min-w-4 items-center justify-center rounded-full bg-[#2796b4] px-1 text-[9px] font-bold leading-none text-white ring-2 ring-[#091b36]">
+        <span className="absolute -right-1 -top-1 flex min-h-4 min-w-4 items-center justify-center rounded-full bg-[#176b82] px-1 text-[9px] font-bold leading-none text-white ring-2 ring-[#091b36]">
           {wishlistCount > 99 ? "99+" : wishlistCount}
         </span>
       )}
@@ -113,10 +113,10 @@ function CartAction({ mobile = false, onNavigate }) {
         <span
           className={`absolute -right-0.5 -top-0.5 flex min-h-4 min-w-4 items-center justify-center rounded-full px-1 text-[9px] font-bold leading-none text-white transition-all duration-300 ${
             isPulsing
-              ? "bg-[#2896b4] ring-2 ring-[#2896b4]"
+              ? "bg-[#176b82] ring-2 ring-[#2896b4]"
               : isHighlighted
                 ? "bg-[#10b981] ring-2 ring-[#091b36]"
-                : "bg-[#2796b4] ring-2 ring-[#091b36]"
+                : "bg-[#176b82] ring-2 ring-[#091b36]"
           }`}
         >
           {(isHighlighted || isPulsing) && (
@@ -202,7 +202,7 @@ function SearchField({
       {query && (
         <button
           aria-label="Clear search"
-          className="inline-flex size-7 shrink-0 items-center justify-center rounded-full text-white/70 transition-colors hover:bg-white/10 hover:text-white"
+          className="inline-flex size-7 shrink-0 cursor-pointer items-center justify-center rounded-full text-white/70 transition-colors hover:bg-white/10 hover:text-white"
           onClick={() => {
             onQueryChange("");
             onClose();
@@ -274,7 +274,7 @@ function SearchResultsDropdown({
                       {product.category}
                     </span>
                     {product.fabric && (
-                      <span className="truncate text-[10px] text-white/55">
+                      <span className="truncate text-[10px] text-white/75">
                         {product.fabric}
                       </span>
                     )}
@@ -283,7 +283,7 @@ function SearchResultsDropdown({
                     <span>{product.price || `৳ ${product.priceValue}`}</span>
                     {product.oldPrice && (
                       <>
-                        <span className="truncate text-[10px] font-normal text-white/45 line-through">
+                        <span className="truncate text-[10px] font-normal text-white/75 line-through">
                           {product.oldPrice}
                         </span>
                         {product.discount && (
@@ -319,7 +319,7 @@ function IconAction({
   return (
     <button
       aria-label={label}
-      className="relative inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full p-0 leading-none text-white transition-colors hover:bg-white/15 focus-visible:outline-2 focus-visible:outline-white"
+      className="relative inline-flex h-8 w-8 shrink-0 cursor-pointer items-center justify-center rounded-full p-0 leading-none text-white transition-colors hover:bg-white/15 focus-visible:outline-2 focus-visible:outline-white"
       onClick={onClick}
       type="button"
     >
@@ -363,7 +363,7 @@ function NavigationLinks({ onNavigate, mobile = false }) {
           <Link
             className={
               isActive
-                ? `inline-flex w-fit rounded-full bg-[linear-gradient(109.65deg,#2796b4_11.68%,#01c0fb_95.23%)] ${mobile ? "px-5 py-2.5" : "px-4 py-1.5"} text-sm font-semibold leading-5.5 text-white shadow-[0_4px_7px_rgba(8,120,209,0.25)]`
+                ? `inline-flex w-fit rounded-full bg-[linear-gradient(109.65deg,#176b82_11.68%,#0f718c_95.23%)] ${mobile ? "px-5 py-2.5" : "px-4 py-1.5"} text-sm font-semibold leading-5.5 text-white shadow-[0_4px_7px_rgba(8,120,209,0.25)]`
                 : mobile
                   ? "rounded-lg px-3 py-2 text-sm font-semibold text-white/90 hover:bg-white/10 hover:text-white"
                   : "whitespace-nowrap rounded-full px-2 py-1 text-sm font-semibold leading-5 text-white/90 transition-colors hover:bg-white/15 hover:text-white"
@@ -511,6 +511,7 @@ export default function Navbar() {
                 alt="Shonkhonil"
                 width={102}
                 height={57}
+                sizes="(max-width: 1279px) 88px, 102px"
                 className={`h-auto transition-all duration-300 ${
                   scrolled ? "w-22" : "w-25.5"
                 }`}
@@ -571,6 +572,7 @@ export default function Navbar() {
                   alt="Shonkhonil"
                   width={102}
                   height={57}
+                  sizes="(max-width: 639px) 64px, 84px"
                   className="h-auto w-16 sm:w-21"
                   priority
                 />
@@ -579,7 +581,7 @@ export default function Navbar() {
               <div className="flex shrink-0 items-center justify-end gap-1.5 sm:gap-2">
                 <button
                   aria-label="Search collection"
-                  className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-full p-0 leading-none text-white transition-colors hover:bg-white/10 focus-visible:outline-2 focus-visible:outline-white"
+                  className="inline-flex h-9 w-9 shrink-0 cursor-pointer items-center justify-center rounded-full p-0 leading-none text-white transition-colors hover:bg-white/10 focus-visible:outline-2 focus-visible:outline-white"
                   onClick={(event) => {
                     event.stopPropagation();
                     setMenuOpen(false);
@@ -601,7 +603,7 @@ export default function Navbar() {
                   aria-controls="mobile-navigation"
                   aria-expanded={menuOpen}
                   aria-label={menuOpen ? "Close menu" : "Open menu"}
-                  className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-full p-0 leading-none text-white transition-colors hover:bg-white/10 focus-visible:outline-2 focus-visible:outline-white"
+                  className="inline-flex h-9 w-9 shrink-0 cursor-pointer items-center justify-center rounded-full p-0 leading-none text-white transition-colors hover:bg-white/10 focus-visible:outline-2 focus-visible:outline-white"
                   onClick={() => setMenuOpen((open) => !open)}
                   ref={menuButtonRef}
                   type="button"

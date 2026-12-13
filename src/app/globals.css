@@ -23,7 +23,8 @@
   }
 
   button,
-  [role="button"] {
+  [role="button"],
+  a {
     cursor: pointer;
   }
 

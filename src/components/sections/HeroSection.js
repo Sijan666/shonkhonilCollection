@@ -162,7 +162,10 @@ export default function HeroSection() {
           src={slide.image}
           alt=""
           fill
-          priority={index === 0}
+          aria-hidden={activeSlide !== index}
+          fetchPriority={activeSlide === index ? "high" : "auto"}
+          priority={activeSlide === index}
+          quality={80}
           sizes="100vw"
           className={`object-cover object-center transition-opacity duration-700 ease-in-out ${
             activeSlide === index ? "opacity-100" : "opacity-0"
@@ -319,7 +322,7 @@ export default function HeroSection() {
 
       <Button
         aria-label="Previous slide"
-        className="absolute left-4 top-1/2 z-20 h-12! w-12! -translate-y-1/2 rounded-full! border! border-white/20! bg-[#091b36]/75! p-0! text-white! backdrop-blur-xl! shadow-[0_8px_24px_rgba(9,27,54,0.3)]! hover:bg-[#091b36]/90! max-sm:hidden md:left-11"
+        className="absolute left-4 top-1/2 z-20 h-12! w-12! -translate-y-1/2 rounded-full! border! border-white/20! bg-[#091b36]/90! p-0! text-white! backdrop-blur-xl! shadow-[0_8px_24px_rgba(9,27,54,0.3)]! hover:bg-[#091b36]! max-sm:hidden md:left-11"
         onClick={selectPreviousSlide}
         size="sm"
         variant="glass"
@@ -328,7 +331,7 @@ export default function HeroSection() {
       </Button>
       <Button
         aria-label="Next slide"
-        className="absolute right-4 top-1/2 z-20 h-12! w-12! -translate-y-1/2 rounded-full! border! border-white/20! bg-[#091b36]/75! p-0! text-white! backdrop-blur-xl! shadow-[0_8px_24px_rgba(9,27,54,0.3)]! hover:bg-[#091b36]/90! max-sm:hidden md:right-10.5"
+        className="absolute right-4 top-1/2 z-20 h-12! w-12! -translate-y-1/2 rounded-full! border! border-white/20! bg-[#091b36]/90! p-0! text-white! backdrop-blur-xl! shadow-[0_8px_24px_rgba(9,27,54,0.3)]! hover:bg-[#091b36]! max-sm:hidden md:right-10.5"
         onClick={selectNextSlide}
         size="sm"
         variant="glass"
