@@ -2,7 +2,7 @@ import { Poppins } from "next/font/google";
 import "./globals.css";
 import Navbar from "@/components/sections/Navbar";
 import Footer from "@/components/sections/Footer";
-import FloatingContactWidget from "@/components/ui/FloatingContactWidget";
+import DeferredFloatingContactWidget from "@/components/ui/DeferredFloatingContactWidget";
 import { CartProvider } from "@/context/CartContext";
 import { WishlistProvider } from "@/context/WishlistContext";
 import { AddToCartAnimationProvider } from "@/components/ui/AddToCartAnimationProvider";
@@ -33,7 +33,7 @@ export default function RootLayout({ children }) {
               <Navbar />
               {children}
               <Footer />
-              <FloatingContactWidget />
+              <DeferredFloatingContactWidget />
             </WishlistProvider>
           </AddToCartAnimationProvider>
         </CartProvider>
