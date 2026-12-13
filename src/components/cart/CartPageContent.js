@@ -82,7 +82,7 @@ export default function CartPage() {
                     className="flex min-w-0 flex-col gap-4 rounded-2xl border border-[#e2e8f0] bg-white p-4 shadow-[0_8px_28px_-20px_rgba(9,27,54,0.2)] sm:flex-row sm:items-center sm:p-5"
                     key={itemKey}
                   >
-                    <div className="relative aspect-[4/5] w-full shrink-0 overflow-hidden rounded-xl bg-[#f0f3ff] sm:size-28">
+                    <div className="relative aspect-4/5 w-full shrink-0 overflow-hidden rounded-xl bg-[#f0f3ff] sm:size-28">
                       <Image
                         alt={item.title}
                         className="object-cover"
@@ -95,7 +95,7 @@ export default function CartPage() {
                       <div className="flex min-w-0 items-start justify-between gap-3">
                         <div className="min-w-0">
                           <Link
-                            className="break-words text-[15px] font-semibold leading-5 text-[#091b36] hover:text-[#2796b4]"
+                            className="wrap-break-word text-[15px] font-semibold leading-5 text-[#091b36] hover:text-[#2796b4]"
                             href={item.slug ? `/shop/${item.slug}` : "/shop"}
                           >
                             {item.title}
@@ -107,7 +107,7 @@ export default function CartPage() {
                         </div>
                         <button
                           aria-label={`Remove ${item.title} from bag`}
-                          className="shrink-0 text-[11px] font-semibold text-[#64748b] underline-offset-4 hover:text-[#a13e3e] hover:underline"
+                          className="shrink-0 text-[11px] font-semibold text-red-700 underline-offset-4 hover:text-[#a13e3e] hover:underline"
                           onClick={() => removeFromCart(itemKey)}
                           type="button"
                         >
