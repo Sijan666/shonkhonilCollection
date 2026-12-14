@@ -242,12 +242,12 @@ export default function FeaturedProducts() {
                   role="listbox"
                 >
                   {sortOptions.map((option) => (
-                    <li key={option}>
+                    <li key={option} role="none">
                       <button
                         aria-selected={sortBy === option}
                         className={`w-full cursor-pointer px-3 py-1.5 text-left text-[13px] transition-colors ${
                           sortBy === option
-                            ? "bg-[#f0f3ff] font-semibold text-[#0f718c]"
+                            ? "bg-[#f0f3ff] font-semibold text-[#0f5c73]"
                             : "text-[#05080f] hover:bg-[#f8fafc]"
                         }`}
                         onClick={() => {
@@ -269,7 +269,7 @@ export default function FeaturedProducts() {
           <div
             aria-label="Product categories"
             className="flex w-full gap-1.5 overflow-x-auto pb-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
-            role="tablist"
+            role="group"
           >
             {filters.map((filter) => {
               const isActive = activeFilter === filter;
@@ -278,7 +278,7 @@ export default function FeaturedProducts() {
                   aria-pressed={isActive}
                   className={`shrink-0 cursor-pointer whitespace-nowrap rounded-full text-[13px] leading-[18px] transition-colors ${
                     isActive
-                      ? "bg-[#176b82] px-3.5 py-1.5 font-medium text-white shadow-[0_1px_1px_rgba(0,0,0,0.05)]"
+                      ? "bg-[#0f5c73] px-3.5 py-1.5 font-medium text-white shadow-[0_1px_1px_rgba(0,0,0,0.05)]"
                       : "border border-[#e2e8f0] bg-white px-[14px] py-[5px] font-normal text-[#05080f]"
                   }`}
                   key={filter}
@@ -320,12 +320,13 @@ export default function FeaturedProducts() {
         className={`${inter} hidden pt-2 !px-3 sm:!px-4 md:block lg:!px-0`}
         id="featured-products"
       >
+      <h2 className="sr-only">Curated Couture</h2>
       <div className="flex flex-col gap-4">
         <div className="flex flex-col gap-3 md:flex-row md:items-center md:justify-between">
           <div
             aria-label="Product categories"
             className="flex min-w-0 max-w-full gap-1 overflow-x-auto pb-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
-            role="tablist"
+            role="group"
           >
             {filters.map((filter) => {
               const isActive = activeFilter === filter;
@@ -334,7 +335,7 @@ export default function FeaturedProducts() {
                   aria-pressed={isActive}
                   className={`h-10 shrink-0 cursor-pointer rounded-full px-4 py-1 text-[14px] font-semibold leading-5 whitespace-nowrap shadow-[0_1px_1px_rgba(0,0,0,0.05)] transition-colors ${
                     isActive
-                      ? "bg-[#176b82] text-white"
+                      ? "bg-[#0f5c73] text-white"
                       : "bg-[rgba(255,255,255,0.8)] text-[#404752] hover:bg-white"
                   }`}
                   key={filter}
@@ -371,12 +372,12 @@ export default function FeaturedProducts() {
                 role="listbox"
               >
                 {sortOptions.map((option) => (
-                  <li key={option}>
+                  <li key={option} role="none">
                     <button
                       aria-selected={sortBy === option}
                       className={`w-full cursor-pointer px-4 py-2 text-left text-[14px] transition-colors ${
                         sortBy === option
-                          ? "bg-[#f0f3ff] font-semibold text-[#0f718c]"
+                          ? "bg-[#f0f3ff] font-semibold text-[#0f5c73]"
                           : "text-[#091b36] hover:bg-[#f8fafc]"
                       }`}
                       onClick={() => {

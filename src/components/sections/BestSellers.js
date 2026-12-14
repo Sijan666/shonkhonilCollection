@@ -37,7 +37,7 @@ const products = [
   {
     slug: "digital-print-lawn-3-piece",
     badge: "Fast Selling",
-    badgeClass: "bg-[#006581] text-white",
+    badgeClass: "bg-[#0f5c73] text-white",
     category: "Summer Lawn",
     rating: "4.8",
     reviews: "(215)",
@@ -102,7 +102,7 @@ export default function BestSellers() {
             </p>
           </div>
           <Link
-            className="shrink-0 whitespace-nowrap text-[14px] font-semibold leading-5 text-[#0d6970]"
+            className="shrink-0 whitespace-nowrap text-[14px] font-semibold leading-5 text-[#0f5c73]"
             href="#bestsellers"
           >
             View All →
@@ -143,13 +143,13 @@ export default function BestSellers() {
             </p>
           </div>
           <Link
-            className="flex shrink-0 items-center gap-1 self-end whitespace-nowrap text-[14px] font-bold leading-5 text-[#0f718c] sm:self-auto"
+            className="flex shrink-0 items-center gap-1 self-end whitespace-nowrap text-[14px] font-bold leading-5 text-[#0f5c73] sm:self-auto"
             href="#bestsellers"
           >
             View All Bestsellers
             <FaLongArrowAltRight
               aria-hidden="true"
-              className="size-3 shrink-0 text-[#0f718c]"
+              className="size-3 shrink-0 text-[#0f5c73]"
             />
           </Link>
         </div>

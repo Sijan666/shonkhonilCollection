@@ -31,7 +31,7 @@ function WishlistAction({ mobile = false, onNavigate }) {
         className={mobile ? "size-5" : "size-4.5"}
       />
       {mounted && wishlistCount > 0 && (
-        <span className="absolute -right-1 -top-1 flex min-h-4 min-w-4 items-center justify-center rounded-full bg-[#176b82] px-1 text-[9px] font-bold leading-none text-white ring-2 ring-[#091b36]">
+        <span className="absolute -right-1 -top-1 flex min-h-4 min-w-4 items-center justify-center rounded-full bg-[#0f5c73] px-1 text-[9px] font-bold leading-none text-white ring-2 ring-[#091b36]">
           {wishlistCount > 99 ? "99+" : wishlistCount}
         </span>
       )}
@@ -113,10 +113,10 @@ function CartAction({ mobile = false, onNavigate }) {
         <span
           className={`absolute -right-0.5 -top-0.5 flex min-h-4 min-w-4 items-center justify-center rounded-full px-1 text-[9px] font-bold leading-none text-white transition-all duration-300 ${
             isPulsing
-              ? "bg-[#176b82] ring-2 ring-[#2896b4]"
+              ? "bg-[#0f5c73] ring-2 ring-[#2896b4]"
               : isHighlighted
-                ? "bg-[#10b981] ring-2 ring-[#091b36]"
-                : "bg-[#176b82] ring-2 ring-[#091b36]"
+                ? "bg-[#0f5c73] ring-2 ring-[#62d4ff]"
+                : "bg-[#0f5c73] ring-2 ring-[#091b36]"
           }`}
         >
           {(isHighlighted || isPulsing) && (
@@ -175,14 +175,14 @@ function SearchField({
         className={mobile ? "size-3 shrink-0 text-white/75" : "size-4 shrink-0 text-white/75"}
       />
       <input
-        aria-label="Search"
+        aria-label="Search the collection"
         aria-autocomplete="list"
         aria-controls={mobile ? "mobile-live-search-results" : "desktop-live-search-results"}
         aria-expanded={open && Boolean(query.trim())}
         aria-haspopup="listbox"
         autoComplete="off"
-        className="min-w-0 flex-1 bg-transparent text-sm text-white outline-none placeholder:text-white/60"
-        id={mobile ? "mobile-search-input" : "desktop-search-input"}
+        className="min-w-0 flex-1 bg-transparent text-sm text-white outline-none placeholder:text-white/75"
+        id={mobile ? "mobile-navbar-search" : "desktop-navbar-search"}
         onChange={(event) => {
           onQueryChange(event.target.value);
           onOpen(Boolean(event.target.value.trim()));
@@ -244,13 +244,16 @@ function SearchResultsDropdown({
           ? "left-0 right-0 w-auto"
           : "right-0 w-[min(24rem,calc(100vw_-_2rem))]"
       }`}
-      id={id}
-      role="listbox"
     >
       {results.length > 0 ? (
-        <ul className="max-h-[min(24rem,calc(100vh_-_10rem))] overflow-y-auto p-2">
+        <ul
+          aria-label="Search results"
+          className="max-h-[min(24rem,calc(100vh_-_10rem))] overflow-y-auto p-2"
+          id={id}
+          role="listbox"
+        >
           {results.map((product) => (
-            <li key={product.id}>
+            <li key={product.id} role="none">
               <Link
                 className="flex min-w-0 items-center gap-3 rounded-xl p-2 transition-colors hover:bg-white/10 focus-visible:bg-white/10 focus-visible:outline-none"
                 href={product.slug ? `/shop/${product.slug}` : "/shop"}
@@ -300,7 +303,11 @@ function SearchResultsDropdown({
           ))}
         </ul>
       ) : (
-        <p className="px-4 py-5 text-center text-[13px] leading-5 text-white/70">
+        <p
+          className="px-4 py-5 text-center text-[13px] leading-5 text-white/80"
+          id={id}
+          role="status"
+        >
           No pieces match “{query.trim()}”. Try another style, fabric, or collection.
         </p>
       )}
@@ -363,7 +370,7 @@ function NavigationLinks({ onNavigate, mobile = false }) {
           <Link
             className={
               isActive
-                ? `inline-flex w-fit rounded-full bg-[linear-gradient(109.65deg,#176b82_11.68%,#0f718c_95.23%)] ${mobile ? "px-5 py-2.5" : "px-4 py-1.5"} text-sm font-semibold leading-5.5 text-white shadow-[0_4px_7px_rgba(8,120,209,0.25)]`
+                ? `inline-flex w-fit rounded-full bg-[linear-gradient(109.65deg,#0f5c73_11.68%,#115e75_95.23%)] ${mobile ? "px-5 py-2.5" : "px-4 py-1.5"} text-sm font-semibold leading-5.5 text-white shadow-[0_4px_7px_rgba(8,120,209,0.25)]`
                 : mobile
                   ? "rounded-lg px-3 py-2 text-sm font-semibold text-white/90 hover:bg-white/10 hover:text-white"
                   : "whitespace-nowrap rounded-full px-2 py-1 text-sm font-semibold leading-5 text-white/90 transition-colors hover:bg-white/15 hover:text-white"
@@ -585,7 +592,7 @@ export default function Navbar() {
                   onClick={(event) => {
                     event.stopPropagation();
                     setMenuOpen(false);
-                    document.getElementById("mobile-search-input")?.focus();
+                    mobileSearchInputRef.current?.focus();
                   }}
                   type="button"
                 >

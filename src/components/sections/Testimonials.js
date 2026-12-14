@@ -1,5 +1,6 @@
 "use client";
 
+import { useState } from "react";
 import Image from "next/image";
 import { Swiper, SwiperSlide } from "swiper/react";
 import { Autoplay, Navigation } from "swiper/modules";
@@ -70,7 +71,7 @@ function TestimonialCard({ testimonial }) {
               {testimonial.name}
             </h3>
             <FaCheckCircle
-              aria-label="Verified buyer"
+              aria-hidden="true"
               className="size-[13px] shrink-0 text-[#005fa8]"
             />
           </div>
@@ -84,6 +85,8 @@ function TestimonialCard({ testimonial }) {
 }
 
 export default function Testimonials() {
+  const [activeSlide, setActiveSlide] = useState(0);
+
   return (
     <>
       {/* Mobile Layout (< 768px) */}
@@ -92,7 +95,7 @@ export default function Testimonials() {
         id="testimonials-mobile"
       >
         <header className="flex w-full max-w-[320px] flex-col items-center gap-1 text-center">
-          <p className="text-[12px] font-bold leading-4 tracking-[1px] text-[#0d6970] uppercase">
+          <p className="text-[12px] font-bold leading-4 tracking-[1px] text-[#0f5c73] uppercase">
             Client Reflections
           </p>
           <h2 className="text-[22px] font-bold leading-[30px] text-[#05080f]">
@@ -115,61 +118,71 @@ export default function Testimonials() {
               prevEl: ".testimonials-prev",
               nextEl: ".testimonials-next",
             }}
+            onSlideChange={(swiper) => setActiveSlide(swiper.realIndex ?? 0)}
+            onSwiper={(swiper) => setActiveSlide(swiper.realIndex ?? 0)}
             slidesPerView={1}
             spaceBetween={16}
           >
-            {testimonials.map((testimonial) => (
-              <SwiperSlide className="!h-auto" key={testimonial.name}>
-                <article className="flex h-full min-w-0 flex-col justify-between gap-3 rounded-[12px] border border-[#e2e8f0] bg-white p-5 shadow-[0_1px_2px_rgba(0,0,0,0.05)]">
-                  <div className="flex flex-col gap-2">
-                    <div aria-label="5 out of 5 stars" className="flex items-center gap-0.5">
-                      {Array.from({ length: 5 }, (_, index) => (
-                        <FaStar
-                          aria-hidden="true"
-                          className="size-3 shrink-0 text-[#f59e0b]"
-                          key={index}
-                        />
-                      ))}
-                    </div>
-                    <p className="text-[14px] leading-[22px] text-[#05080f] italic">
-                      {testimonial.quote}
-                    </p>
-                  </div>
-
-                  <div className="flex items-center gap-2.5 pt-1">
-                    <div className="relative size-9 shrink-0 overflow-hidden rounded-full border border-[#e2e8f0] shadow-[0_1px_2px_rgba(0,0,0,0.05)]">
-                      <Image
-                        src={testimonial.avatar}
-                        alt={testimonial.name}
-                        fill
-                        sizes="36px"
-                        className="object-cover"
-                      />
-                    </div>
-                    <div className="min-w-0 flex-1">
-                      <div className="flex items-center gap-1">
-                        <h3 className="truncate text-[14px] font-bold leading-5 text-[#05080f]">
-                          {testimonial.name}
-                        </h3>
-                        <FaCheckCircle
-                          aria-label="Verified buyer"
-                          className="size-[11px] shrink-0 text-[#005fa8]"
-                        />
+            {testimonials.map((testimonial, index) => {
+              const isInactive = index !== activeSlide;
+              return (
+                <SwiperSlide
+                  aria-hidden={isInactive}
+                  className="!h-auto"
+                  inert={isInactive}
+                  key={testimonial.name}
+                >
+                  <article className="flex h-full min-w-0 flex-col justify-between gap-3 rounded-[12px] border border-[#e2e8f0] bg-white p-5 shadow-[0_1px_2px_rgba(0,0,0,0.05)]">
+                    <div className="flex flex-col gap-2">
+                      <div aria-label="5 out of 5 stars" className="flex items-center gap-0.5">
+                        {Array.from({ length: 5 }, (_, starIndex) => (
+                          <FaStar
+                            aria-hidden="true"
+                            className="size-3 shrink-0 text-[#f59e0b]"
+                            key={starIndex}
+                          />
+                        ))}
                       </div>
-                      <p className="truncate text-[13px] leading-[18px] text-[#05080f]">
-                        {testimonial.location}
+                      <p className="text-[14px] leading-[22px] text-[#05080f] italic">
+                        {testimonial.quote}
                       </p>
                     </div>
-                  </div>
-                </article>
-              </SwiperSlide>
-            ))}
+
+                    <div className="flex items-center gap-2.5 pt-1">
+                      <div className="relative size-9 shrink-0 overflow-hidden rounded-full border border-[#e2e8f0] shadow-[0_1px_2px_rgba(0,0,0,0.05)]">
+                        <Image
+                          src={testimonial.avatar}
+                          alt={testimonial.name}
+                          fill
+                          sizes="36px"
+                          className="object-cover"
+                        />
+                      </div>
+                      <div className="min-w-0 flex-1">
+                        <div className="flex items-center gap-1">
+                          <h3 className="truncate text-[14px] font-bold leading-5 text-[#05080f]">
+                            {testimonial.name}
+                          </h3>
+                          <FaCheckCircle
+                            aria-hidden="true"
+                            className="size-[11px] shrink-0 text-[#005fa8]"
+                          />
+                        </div>
+                        <p className="truncate text-[13px] leading-[18px] text-[#05080f]">
+                          {testimonial.location}
+                        </p>
+                      </div>
+                    </div>
+                  </article>
+                </SwiperSlide>
+              );
+            })}
           </Swiper>
 
           <div className="mt-4 flex items-center justify-center gap-3">
             <button
               aria-label="Previous testimonial"
-              className="testimonials-prev flex h-9 w-9 cursor-pointer items-center justify-center rounded-full border border-[#091b36]/20 bg-[#fdfdfd] text-[#091b36] shadow-sm transition-all hover:bg-[#091b36] hover:text-white active:scale-95"
+              className="testimonials-prev flex h-9 w-9 cursor-pointer items-center justify-center rounded-full border border-[#091b36]/20 bg-[#fdfdfd] text-[#091b36] shadow-sm transition-colors hover:bg-[#091b36] hover:text-white"
               type="button"
             >
               <FaLongArrowAltRight
@@ -180,7 +193,7 @@ export default function Testimonials() {
 
             <button
               aria-label="Next testimonial"
-              className="testimonials-next flex h-9 w-9 cursor-pointer items-center justify-center rounded-full border border-[#091b36]/20 bg-[#fdfdfd] text-[#091b36] shadow-sm transition-all hover:bg-[#091b36] hover:text-white active:scale-95"
+              className="testimonials-next flex h-9 w-9 cursor-pointer items-center justify-center rounded-full border border-[#091b36]/20 bg-[#fdfdfd] text-[#091b36] shadow-sm transition-colors hover:bg-[#091b36] hover:text-white"
               type="button"
             >
               <FaLongArrowAltRight
@@ -200,7 +213,7 @@ export default function Testimonials() {
       >
       <div className="flex flex-col items-center gap-4">
         <header className="flex w-full max-w-[672px] flex-col items-center gap-1 pt-0.5">
-          <p className="text-center text-[14px] font-bold leading-5 tracking-[1.4px] text-[#005fa8] uppercase">
+          <p className="text-center text-[14px] font-bold leading-5 tracking-[1.4px] text-[#0f5c73] uppercase">
             Client Reflections
           </p>
           <h2 className="pt-0.5 text-center text-[clamp(28px,3.3vw,40px)] font-semibold leading-[1.2] text-[#091b36]">

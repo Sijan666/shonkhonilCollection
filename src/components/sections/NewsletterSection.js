@@ -52,6 +52,8 @@ export default function NewsletterSection() {
 
   const submitTimerRef = useRef(null);
   const resetTimerRef = useRef(null);
+  const mobileEmailId = useId();
+  const desktopEmailId = useId();
   const mobileFeedbackId = useId();
   const desktopFeedbackId = useId();
 
@@ -187,7 +189,7 @@ export default function NewsletterSection() {
             noValidate
             onSubmit={handleSubscription}
           >
-            <label className="w-full min-w-0">
+            <label className="w-full min-w-0" htmlFor={mobileEmailId}>
               <span className="sr-only">Email address</span>
               <input
                 aria-describedby={
@@ -200,6 +202,7 @@ export default function NewsletterSection() {
                     ? "border-rose-400/80"
                     : "border-[rgba(255,255,255,0.2)]"
                 }`}
+                id={mobileEmailId}
                 onChange={(event) => handleEmailChange(event.target.value)}
                 placeholder="Enter your email address..."
                 type="email"
@@ -212,8 +215,8 @@ export default function NewsletterSection() {
                 buttonPhase === "confirmed"
                   ? "border border-[#62d4ff]/45 bg-[#112d42] shadow-[0_0_20px_rgba(98,212,255,0.2)]"
                   : buttonPhase === "submitting"
-                    ? "bg-[#0c5d73]"
-                    : "bg-[#0f718c] hover:bg-[#0c5d73]"
+                    ? "bg-[#0c4a5d]"
+                    : "bg-[#0f5c73] hover:bg-[#0c4a5d]"
               }`}
               disabled={buttonPhase === "submitting"}
               type="submit"
@@ -282,7 +285,7 @@ export default function NewsletterSection() {
               onSubmit={handleSubscription}
             >
               <div className="flex w-full flex-col items-stretch justify-center gap-3 sm:flex-row sm:items-center sm:gap-4">
-                <label className="relative min-w-0 flex-1">
+                <label className="relative min-w-0 flex-1" htmlFor={desktopEmailId}>
                   <span className="sr-only">Email address</span>
                   <span className="pointer-events-none absolute inset-y-0 left-4 flex items-center text-[#c0c7d4]">
                     <NewsletterIcon type="mail" />
@@ -296,6 +299,7 @@ export default function NewsletterSection() {
                     className={`h-13 w-full rounded-full border bg-[rgba(255,255,255,0.1)] py-4 pr-4 pl-11 text-[14px] leading-5 text-white backdrop-blur-md transition-all duration-300 placeholder:text-[#d6e3ff] focus-visible:outline-2 focus-visible:outline-[#62d4ff] ${
                       hasError ? "border-rose-400/80" : "border-transparent"
                     }`}
+                    id={desktopEmailId}
                     onChange={(event) => handleEmailChange(event.target.value)}
                     placeholder="Enter your email address..."
                     type="email"
@@ -307,7 +311,7 @@ export default function NewsletterSection() {
                   className={`group relative! h-auto! w-full! cursor-pointer overflow-hidden rounded-full! px-6! py-4! text-[16px]! font-semibold! leading-6! text-white! transition-all! duration-500! focus-visible:outline-2! focus-visible:outline-offset-2! focus-visible:outline-white! disabled:cursor-not-allowed! sm:w-auto! ${
                     buttonPhase === "confirmed"
                       ? "border! border-[#62d4ff]/45! bg-[#112d42]! shadow-[0_0_24px_rgba(98,212,255,0.22)]!"
-                      : "bg-linear-to-r! from-[#095d9e]! to-[#0f718c]! shadow-[0_4px_6px_-1px_rgba(0,0,0,0.1)]!"
+                      : "bg-linear-to-r! from-[#0f5c73]! to-[#115e75]! hover:from-[#0c4a5d]! hover:to-[#0f5c73]! shadow-[0_4px_6px_-1px_rgba(0,0,0,0.1)]!"
                   }`}
                   disabled={buttonPhase === "submitting"}
                   size="lg"

@@ -45,7 +45,7 @@ export default function WhyChooseSection() {
         id="why-choose-shonkhonil-mobile"
       >
         <header className="flex w-full max-w-[320px] flex-col items-center gap-1 text-center">
-          <p className="text-[12px] font-bold leading-4 tracking-[1px] text-[#0d6970] uppercase">
+          <p className="text-[12px] font-bold leading-4 tracking-[1px] text-[#0f5c73] uppercase">
             The Heritage Standard
           </p>
           <h2 className="text-[22px] font-bold leading-[30px] text-[#05080f]">
@@ -90,7 +90,7 @@ export default function WhyChooseSection() {
       >
       <div className="flex flex-col gap-4">
         <header className="mx-auto flex w-full max-w-[672px] flex-col items-center gap-1 pt-0.5">
-          <p className="text-center text-[14px] font-bold leading-5 tracking-[1.4px] text-[#0f718c] uppercase">
+          <p className="text-center text-[14px] font-bold leading-5 tracking-[1.4px] text-[#0f5c73] uppercase">
             The Heritage Standard
           </p>
           <h2 className="pt-0.5 text-center text-[clamp(28px,3.3vw,40px)] font-semibold leading-[1.2] text-[#091b36]">

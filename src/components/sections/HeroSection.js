@@ -65,7 +65,7 @@ function SocialProof() {
             className="absolute left-0 top-[-39.51%] h-[179.02%] w-full max-w-none"
           />
         </span>
-        <span className="relative -ml-3.25 flex size-10.75 shrink-0 items-center justify-center rounded-full bg-[#0878d1] text-[17.18px] font-bold leading-[25.77px] text-white ring-2 ring-white/20 shadow-[0_4px_6px_-1px_rgba(0,0,0,0.1)]">
+        <span className="relative -ml-3.25 flex size-10.75 shrink-0 items-center justify-center rounded-full bg-[#0f5c73] text-[17.18px] font-bold leading-[25.77px] text-white ring-2 ring-white/20 shadow-[0_4px_6px_-1px_rgba(0,0,0,0.1)]">
           +10k
         </span>
       </div>
@@ -80,7 +80,7 @@ function SocialProof() {
             4.9 / 5
           </span>
         </div>
-        <span className="text-[12.885px] leading-[19.327px] text-[#c0c7d4]">
+        <span className="text-[12.885px] leading-[19.327px] text-[#e2e8f0]">
           Trusted by 10,000+ patrons nationwide
         </span>
       </div>
@@ -172,131 +172,30 @@ export default function HeroSection() {
           }`}
         />
       ))}
-      <div className="absolute inset-0 bg-[linear-gradient(246.86deg,rgba(9,16,22,0.68)_56.35%,rgba(9,16,22,0.68)_75.79%,rgba(9,16,22,0.88)_89.17%)] md:bg-[linear-gradient(90deg,rgba(9,27,54,0.95)_0%,rgba(9,27,54,0.7)_50%,rgba(9,27,54,0)_100%)]" />
+      <div className="absolute inset-0 bg-[linear-gradient(180deg,rgba(9,16,22,0.78)_0%,rgba(9,16,22,0.82)_65%,rgba(9,16,22,0.92)_100%)] md:bg-[linear-gradient(90deg,rgba(9,27,54,0.96)_0%,rgba(9,27,54,0.88)_55%,rgba(9,27,54,0.45)_100%)]" />
 
-      {/* Mobile Hero Content (< 768px) */}
-      <div className="relative z-10 mx-auto flex w-full max-w-md flex-col items-center gap-[11.3px] px-4 text-center md:hidden">
-        <h1 className="text-[30px] font-semibold leading-[37.5px] tracking-[-0.75px] text-white">
-          <span className="block">
-            {currentSlide.line1Prefix}
-            <span className="font-normal italic text-[#2dd4bf] underline decoration-[#0d9488]/40 decoration-[3px] decoration-wavy underline-offset-4">
-              {currentSlide.line1Accent}
-            </span>
-            {currentSlide.line1Suffix}
-          </span>
-          <span className="block">{currentSlide.line2}</span>
-        </h1>
-
-        <p className="px-2 text-[15px] leading-[23px] text-[#e2e8f0]">
-          {currentSlide.subtitle}
-        </p>
-
-        <div className="flex w-full flex-wrap items-center justify-center gap-3 py-[12.7px]">
-          <Button
-            as="a"
-            className="h-auto! min-w-34! max-w-43! flex-1! rounded-full! bg-[#0d6970]! px-4! py-2.5! text-[14px]! font-semibold! leading-5! tracking-[0.3px]! text-white shadow-[0_4px_6px_-1px_#042f2e,0_2px_4px_-2px_#042f2e]!"
-            href={currentSlide.primaryCta.href}
-            variant="primary"
-          >
-            {currentSlide.primaryCta.label}
-            <FaLongArrowAltRight aria-hidden="true" />
-          </Button>
-          <Button
-            as="a"
-            className="h-auto! min-w-34! max-w-43.5! flex-1! rounded-full! border! border-white/25! bg-[#091b36]/65! px-4.25! py-2.75! text-[14px]! font-medium! leading-5! tracking-[0.3px]! text-white! backdrop-blur-xs! hover:bg-[#091b36]/80!"
-            href={currentSlide.secondaryCta.href}
-            variant="glass"
-          >
-            {currentSlide.secondaryCta.label}
-            <FaLongArrowAltRight aria-hidden="true" className="size-3 shrink-0" />
-          </Button>
-        </div>
-
-        <div className="flex items-center gap-2.5 rounded-full border border-white/10 bg-black/40 px-3.75 py-1.75 shadow-[inset_0_2px_4px_0_rgba(0,0,0,0.05)]">
-          <div aria-label="Over 10,000 customers" className="flex items-center">
-            <span className="relative z-20 -mr-1.5 size-5 shrink-0 overflow-hidden rounded-full border border-[#14b8a6]">
-              <Image
-                src="/images/customer-1.png"
-                alt=""
-                width={40}
-                height={24}
-                className="h-full w-full object-cover"
-              />
-            </span>
-            <span className="relative z-10 -mr-1.5 size-5 shrink-0 overflow-hidden rounded-full border border-[#14b8a6]">
-              <Image
-                src="/images/customer-2.png"
-                alt=""
-                width={24}
-                height={40}
-                className="h-full w-full object-cover"
-              />
-            </span>
-            <span className="relative z-0 flex h-5 min-w-5.25 shrink-0 items-center justify-center rounded-full border border-[#14b8a6] bg-[#115e59] px-1 text-[10px] font-bold leading-3 text-[#99f6e4]">
-              +10k
-            </span>
-          </div>
-
-          <div className="flex flex-col items-start gap-[0.5px] text-left">
-            <div className="flex items-center gap-1">
-              <FaStar
-                aria-hidden="true"
-                className="size-2.5 shrink-0 text-[#f59e0b]"
-              />
-              <span className="text-[13px] font-bold leading-4 text-white">
-                4.9/5
-              </span>
-            </div>
-            <span className="text-[12px] leading-4 text-[#e2e8f0]">
-              Trusted by 10,000+ patrons
-            </span>
-          </div>
-        </div>
-
-        <div
-          aria-label="Choose slide"
-          className="flex w-full items-center justify-center gap-1.5 pt-[8.7px]"
-          role="group"
-        >
-          {[0, 1, 2].map((slide) => (
-            <button
-              aria-label={`Go to slide ${slide + 1}`}
-              aria-pressed={activeSlide === slide}
-              className={`h-1.5 cursor-pointer rounded-full transition-all focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white ${
-                activeSlide === slide
-                  ? "w-5 bg-[#2dd4bf]"
-                  : "w-1.5 bg-white/45"
-              }`}
-              key={slide}
-              onClick={() => setActiveSlide(slide)}
-              type="button"
-            />
-          ))}
-        </div>
-      </div>
-
-      {/* Tablet & Desktop Hero Content (>= 768px) */}
-      <Container className="relative z-10 hidden h-full md:block">
-        <div className="absolute inset-y-29.5 left-0 right-0 flex flex-col justify-center px-4 sm:left-[7%] sm:right-[12%] sm:px-6 md:inset-y-31.25 md:left-[8.55%] md:right-[18%] md:px-8 xl:inset-[125px_34%_59px_5.5%] xl:px-[42.949px]">
-          <h1 className="text-[clamp(1.625rem,4.4vw,60.129px)] font-semibold leading-[1.08] tracking-[-1.5032px] text-[#f9f9ff] xl:text-[60.129px]">
-            <span className="block sm:whitespace-nowrap">
+      {/* Hero Content (Single <h1> across all viewports) */}
+      <Container className="relative z-10 px-0! md:h-full md:px-6! lg:px-8!">
+        <div className="mx-auto flex w-full max-w-md flex-col items-center gap-[11.3px] px-4 text-center md:absolute md:inset-y-31.25 md:left-[8.55%] md:right-[18%] md:max-w-none md:items-start md:justify-center md:gap-0 md:px-8 md:text-left xl:inset-[125px_34%_59px_5.5%] xl:px-[42.949px]">
+          <h1 className="text-[30px] font-semibold leading-[37.5px] tracking-[-0.75px] text-white md:text-[clamp(1.625rem,4.4vw,60.129px)] md:leading-[1.08] md:tracking-[-1.5032px] md:text-[#f9f9ff] xl:text-[60.129px]">
+            <span className="block md:whitespace-nowrap">
               {currentSlide.line1Prefix}
-              <span className="bg-linear-to-r from-[#62d4ff] via-[#d3e4ff] to-[#0f93a9] bg-clip-text text-transparent">
+              <span className="font-normal italic text-[#5eead4] underline decoration-[#0d9488]/40 decoration-[3px] decoration-wavy underline-offset-4 md:bg-linear-to-r md:from-[#62d4ff] md:via-[#d3e4ff] md:to-[#5eead4] md:bg-clip-text md:font-semibold md:not-italic md:text-transparent md:no-underline">
                 {currentSlide.line1Accent}
               </span>
               {currentSlide.line1Suffix}
             </span>
-            <span className="block sm:whitespace-nowrap">{currentSlide.line2}</span>
+            <span className="block md:whitespace-nowrap">{currentSlide.line2}</span>
           </h1>
 
-          <p className="mt-[17.18px] max-w-137.5 text-sm leading-[1.55] text-[#c0c7d4] sm:text-base md:text-lg xl:text-[19.327px] xl:leading-[30.065px]">
+          <p className="px-2 text-[15px] leading-[23px] text-[#e2e8f0] md:mt-[17.18px] md:max-w-137.5 md:px-0 md:text-lg md:leading-[1.55] xl:text-[19.327px] xl:leading-[30.065px]">
             {currentSlide.subtitle}
           </p>
 
-          <div className="mt-[17.18px] flex flex-wrap items-center gap-2 pt-1">
+          <div className="flex w-full flex-wrap items-center justify-center gap-3 py-[12.7px] md:mt-[17.18px] md:w-auto md:justify-start md:gap-2 md:py-0 md:pt-1">
             <Button
               as="a"
-              className="h-auto! rounded-full! bg-linear-to-b! from-[#11414e]! to-[#0f718c]! px-[25.77px]! py-3! text-[15px]! font-normal! leading-[25.77px]! text-white drop-shadow-[0_12.885px_17.18px_rgba(8,120,209,0.28)] xl:py-[17.18px]! xl:text-[17.18px]!"
+              className="h-auto! min-w-34! max-w-43! flex-1! rounded-full! bg-[#0f5c73]! px-4! py-2.5! text-[14px]! font-semibold! leading-5! tracking-[0.3px]! text-white shadow-[0_4px_6px_-1px_#042f2e,0_2px_4px_-2px_#042f2e]! hover:bg-[#0c4a5d]! md:min-w-0! md:max-w-none! md:flex-none! md:bg-linear-to-b! md:from-[#0f5c73]! md:to-[#115e75]! md:px-[25.77px]! md:py-3! md:text-[15px]! md:font-normal! md:leading-[25.77px]! md:tracking-normal! md:shadow-none! md:drop-shadow-[0_12.885px_17.18px_rgba(8,120,209,0.28)] xl:py-[17.18px]! xl:text-[17.18px]!"
               href={currentSlide.primaryCta.href}
               variant="primary"
             >
@@ -305,17 +204,82 @@ export default function HeroSection() {
             </Button>
             <Button
               as="a"
-              className="h-auto! rounded-full! border! border-white/25! bg-[#091b36]/65! px-[25.77px]! py-3! text-[15px]! font-normal! leading-[25.77px]! text-[#f9f9ff]! backdrop-blur-[25.77px]! hover:bg-[#091b36]/80! xl:py-[17.18px]! xl:text-[17.18px]!"
+              className="h-auto! min-w-34! max-w-43.5! flex-1! rounded-full! border! border-white/25! bg-[#091b36]/75! px-4.25! py-2.75! text-[14px]! font-medium! leading-5! tracking-[0.3px]! text-white! backdrop-blur-xs! hover:bg-[#091b36]/90! md:min-w-0! md:max-w-none! md:flex-none! md:px-[25.77px]! md:py-3! md:text-[15px]! md:font-normal! md:leading-[25.77px]! md:tracking-normal! md:text-[#f9f9ff]! md:backdrop-blur-[25.77px]! xl:py-[17.18px]! xl:text-[17.18px]!"
               href={currentSlide.secondaryCta.href}
               variant="glass"
             >
               {currentSlide.secondaryCta.label}
-              <FaLongArrowAltRight aria-hidden="true" className="size-4 shrink-0" />
+              <FaLongArrowAltRight aria-hidden="true" className="size-3 shrink-0 md:size-4" />
             </Button>
           </div>
 
-          <div className="mt-[17.18px]">
+          {/* Mobile Social Proof */}
+          <div className="flex items-center gap-2.5 rounded-full border border-white/10 bg-[#091b36]/75 px-3.75 py-1.75 shadow-[inset_0_2px_4px_0_rgba(0,0,0,0.05)] md:hidden">
+            <div aria-label="Over 10,000 customers" className="flex items-center">
+              <span className="relative z-20 -mr-1.5 size-5 shrink-0 overflow-hidden rounded-full border border-[#5eead4]">
+                <Image
+                  src="/images/customer-1.png"
+                  alt=""
+                  width={40}
+                  height={24}
+                  className="h-full w-full object-cover"
+                />
+              </span>
+              <span className="relative z-10 -mr-1.5 size-5 shrink-0 overflow-hidden rounded-full border border-[#5eead4]">
+                <Image
+                  src="/images/customer-2.png"
+                  alt=""
+                  width={24}
+                  height={40}
+                  className="h-full w-full object-cover"
+                />
+              </span>
+              <span className="relative z-0 flex h-5 min-w-5.25 shrink-0 items-center justify-center rounded-full border border-[#5eead4] bg-[#0f5c73] px-1 text-[10px] font-bold leading-3 text-white">
+                +10k
+              </span>
+            </div>
+
+            <div className="flex flex-col items-start gap-[0.5px] text-left">
+              <div className="flex items-center gap-1">
+                <FaStar
+                  aria-hidden="true"
+                  className="size-2.5 shrink-0 text-[#f59e0b]"
+                />
+                <span className="text-[13px] font-bold leading-4 text-white">
+                  4.9/5
+                </span>
+              </div>
+              <span className="text-[12px] leading-4 text-[#e2e8f0]">
+                Trusted by 10,000+ patrons
+              </span>
+            </div>
+          </div>
+
+          {/* Tablet & Desktop Social Proof */}
+          <div className="mt-[17.18px] hidden md:block">
             <SocialProof />
+          </div>
+
+          {/* Mobile Slide Indicators */}
+          <div
+            aria-label="Choose slide"
+            className="flex w-full items-center justify-center gap-1.5 pt-[8.7px] md:hidden"
+            role="group"
+          >
+            {[0, 1, 2].map((slide) => (
+              <button
+                aria-label={`Go to slide ${slide + 1}`}
+                aria-pressed={activeSlide === slide}
+                className={`h-1.5 cursor-pointer rounded-full transition-all focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white ${
+                  activeSlide === slide
+                    ? "w-5 bg-[#5eead4]"
+                    : "w-1.5 bg-white/65"
+                }`}
+                key={slide}
+                onClick={() => setActiveSlide(slide)}
+                type="button"
+              />
+            ))}
           </div>
         </div>
       </Container>
@@ -341,7 +305,7 @@ export default function HeroSection() {
 
       <div
         aria-label="Choose slide"
-        className="absolute bottom-6 left-1/2 z-20 hidden -translate-x-1/2 items-center gap-1 rounded-full bg-white/15 px-4 py-1.5 backdrop-blur-xl md:flex"
+        className="absolute bottom-6 left-1/2 z-20 hidden -translate-x-1/2 items-center gap-1 rounded-full bg-[#091b36]/75 px-4 py-1.5 backdrop-blur-xl md:flex"
         role="group"
       >
         {[0, 1, 2].map((slide) => (
@@ -349,7 +313,7 @@ export default function HeroSection() {
             aria-label={`Go to slide ${slide + 1}`}
             aria-pressed={activeSlide === slide}
             className={`h-2 cursor-pointer rounded-full transition-all focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white ${
-              activeSlide === slide ? "w-8 bg-[#f9f9ff]" : "w-2 bg-white/50"
+              activeSlide === slide ? "w-8 bg-[#f9f9ff]" : "w-2 bg-white/65"
             }`}
             key={slide}
             onClick={() => setActiveSlide(slide)}

@@ -66,7 +66,7 @@ export default function PromoBanner() {
 
             <div className="w-full pt-2">
               <Link
-                className="flex w-full items-center justify-center gap-2 rounded-[26px] bg-[#2796b4] py-[12px] text-[14px] font-bold leading-5 tracking-[0.6px] text-white uppercase transition-colors hover:bg-[#22829d]"
+                className="flex w-full items-center justify-center gap-2 rounded-[26px] bg-[#0f5c73] py-[12px] text-[14px] font-bold leading-5 tracking-[0.6px] text-white uppercase transition-colors hover:bg-[#0c4a5d]"
                 href="#featured-products"
               >
                 SHOP THE DEAL <FaLongArrowAltRight aria-hidden="true" />
@@ -86,7 +86,7 @@ export default function PromoBanner() {
         <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_84px_30px_at_50%_50%,rgba(98,212,255,0.18),transparent)] opacity-80" />
         <div className="relative grid grid-cols-1 items-center gap-6 p-5 sm:p-8 lg:min-h-[414.5px] lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)] lg:gap-6 lg:p-10">
           <div className="flex min-w-0 flex-col items-start gap-4 pt-0.5 lg:pt-0">
-            <span className="rounded-full bg-[rgba(255,255,255,0.15)] px-4 py-1 text-[12px] font-bold leading-4 tracking-[1.2px] text-[#bce9ff] uppercase backdrop-blur-[12px]">
+            <span className="rounded-full bg-[#091b36]/60 px-4 py-1 text-[12px] font-bold leading-4 tracking-[1.2px] text-[#bce9ff] uppercase backdrop-blur-[12px]">
               Limited Time Offer
             </span>
 
@@ -102,9 +102,9 @@ export default function PromoBanner() {
               </p>
             </div>
 
-            <p className="max-w-[512px] text-[16px] leading-6 text-[#c0c7d4]">
+            <p className="max-w-[512px] text-[16px] leading-6 text-[#e2e8f0]">
               Apply code{" "}
-              <span className="rounded bg-[rgba(255,255,255,0.1)] px-2 py-0.5 font-bold text-[#f9f9ff]">
+              <span className="rounded bg-[#091b36]/55 px-2 py-0.5 font-bold text-[#f9f9ff]">
                 SHONKHONIL30
               </span>{" "}
               during checkout. Valid for both ready-to-wear suits and custom
@@ -116,7 +116,7 @@ export default function PromoBanner() {
               href="#featured-products"
               variant="primary"
               size="lg"
-              className="!h-auto !rounded-full !bg-gradient-to-r !from-[#2796b4] !to-[#62d4ff] !px-6 !py-4 !text-[18px] !font-semibold !leading-6 !text-white !shadow-[0_10px_15px_-3px_rgba(0,0,0,0.1)]"
+              className="!h-auto !rounded-full !bg-gradient-to-r !from-[#0f5c73] !to-[#115e75] hover:!from-[#0c4a5d] hover:!to-[#0f5c73] !px-6 !py-4 !text-[18px] !font-semibold !leading-6 !text-white !shadow-[0_10px_15px_-3px_rgba(0,0,0,0.1)]"
             >
               Shop the Deal
               <FaLongArrowAltRight aria-hidden="true" />
@@ -134,8 +134,8 @@ export default function PromoBanner() {
                 className="absolute top-0 left-[-18.82%] h-full w-[137.63%] max-w-none"
               />
             </div>
-            <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[rgba(9,27,54,0.8)] via-[rgba(9,27,54,0)] to-transparent" />
-            <div className="absolute right-4 bottom-4 left-4 flex items-center justify-between gap-2 rounded-xl bg-[rgba(255,255,255,0.2)] p-3 text-white backdrop-blur-[12px]">
+            <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[rgba(9,27,54,0.85)] via-[rgba(9,27,54,0)] to-transparent" />
+            <div className="absolute right-4 bottom-4 left-4 flex items-center justify-between gap-2 rounded-xl bg-[#091b36]/80 p-3 text-white backdrop-blur-[12px]">
               <div className="min-w-0">
                 <p className="text-[12px] font-bold leading-4 tracking-[0.6px] text-[#bce9ff] uppercase">
                   Pure Georgette &amp; Lawn

@@ -299,7 +299,7 @@ export default function Footer() {
               ].map(([label, icon]) => (
                 <a
                   aria-label={label}
-                  className="flex size-9 items-center justify-center rounded-full bg-[#20314d] text-[#f9f9ff] transition-colors hover:bg-[#2796b4]"
+                  className="flex size-9 items-center justify-center rounded-full bg-[#20314d] text-[#f9f9ff] transition-colors hover:bg-[#0f5c73]"
                   href={
                     icon === "instagram"
                       ? "https://www.instagram.com/shonkhonil_collection"

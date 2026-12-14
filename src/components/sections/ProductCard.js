@@ -99,7 +99,7 @@ export default function ProductCard({
       <div className="flex w-full flex-col gap-1.5 px-0.5 sm:gap-2 sm:px-1">
         <div className="flex w-full items-center justify-between gap-1.5">
           <span
-            className={`min-w-0 truncate text-[13px] font-bold leading-4 tracking-[0.3px] uppercase md:text-xs ${variant === "featured" ? "text-[#0f718c]" : "text-[#005fa8]"}`}
+            className={`min-w-0 truncate text-[13px] font-bold leading-4 tracking-[0.3px] uppercase md:text-xs ${variant === "featured" ? "text-[#0f5c73]" : "text-[#005fa8]"}`}
           >
             {product.category}
           </span>
@@ -114,10 +114,10 @@ export default function ProductCard({
         </div>
 
         <Link
-          className="block w-full transition-colors hover:text-[#176b82]"
+          className="block w-full transition-colors hover:text-[#0f5c73]"
           href={productHref}
         >
-          <h3 className="w-full truncate text-[15px] font-semibold leading-5 text-[#05080f] transition-colors group-hover:text-[#176b82] md:text-base md:leading-6 md:text-[#091b36]">
+          <h3 className="w-full truncate text-[15px] font-semibold leading-5 text-[#05080f] transition-colors group-hover:text-[#0f5c73] md:text-base md:leading-6 md:text-[#091b36]">
             {product.title}
           </h3>
         </Link>
@@ -144,7 +144,7 @@ export default function ProductCard({
               product.inStock === false
                 ? "cursor-not-allowed border-[#cbd5e1] bg-[#f1f5f9] text-[#475569]"
                 : showAdded
-                  ? "border-[#0f718c] bg-[#0f718c] text-white shadow-[0_4px_12px_rgba(15,113,140,0.28)]"
+                  ? "border-[#0f5c73] bg-[#0f5c73] text-white shadow-[0_4px_12px_rgba(15,92,115,0.28)]"
                   : "border-[#091b36] bg-white text-[#091b36] hover:bg-[#091b36]/5"
             }`}
             disabled={product.inStock === false}
@@ -169,7 +169,7 @@ export default function ProductCard({
             className={`inline-flex h-9 w-full min-w-0 cursor-pointer items-center justify-center gap-1.5 rounded-full px-2.5 text-[13px] font-semibold whitespace-nowrap text-white shadow-[0_1px_2px_rgba(9,27,54,0.16)] transition-all duration-300 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#091b36] sm:h-10 sm:flex-1 sm:text-[13px] ${
               product.inStock === false
                 ? "cursor-not-allowed bg-[#475569]"
-                : "bg-[#091b36] hover:bg-[#0f718c]"
+                : "bg-[#091b36] hover:bg-[#0f5c73]"
             }`}
             disabled={product.inStock === false}
             onClick={handleOrderNow}
@@ -184,7 +184,7 @@ export default function ProductCard({
 
         {onQuickView && (
           <button
-            className="h-8 w-full cursor-pointer rounded-full border border-[#c3c3c3] bg-white px-2 text-[13px] font-semibold text-[#05080f] transition-colors duration-200 hover:border-[#176b82] hover:text-[#176b82] sm:h-9 md:text-xs md:text-[#091b36]"
+            className="h-8 w-full cursor-pointer rounded-full border border-[#c3c3c3] bg-white px-2 text-[13px] font-semibold text-[#05080f] transition-colors duration-200 hover:border-[#0f5c73] hover:text-[#0f5c73] sm:h-9 md:text-xs md:text-[#091b36]"
             onClick={(e) => {
               e.stopPropagation();
               onQuickView(e);

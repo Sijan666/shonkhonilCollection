@@ -65,7 +65,7 @@ export default function CollectionShowcase() {
           </div>
 
           <div className="flex flex-col items-start gap-1 p-5">
-            <p className="text-[12px] font-bold leading-4 tracking-[1px] text-[#0d6970] uppercase">
+            <p className="text-[12px] font-bold leading-4 tracking-[1px] text-[#0f5c73] uppercase">
               Atelier Editorial
             </p>
             <h2 className="text-[22px] font-bold leading-[30px] text-[#05080f]">
@@ -99,11 +99,14 @@ export default function CollectionShowcase() {
             </ul>
 
             <Link
-              className="flex w-full items-center justify-center gap-2 rounded-[24px] bg-[#176b82] py-[11px] text-[14px] font-semibold leading-5 text-white shadow-[0_1px_3px_rgba(0,0,0,0.1)] transition-colors hover:bg-[#105669]"
+              className="flex w-full items-center justify-center gap-2 rounded-[24px] bg-[#0f5c73] py-[11px] text-[14px] font-semibold leading-5 text-white shadow-[0_1px_3px_rgba(0,0,0,0.1)] transition-colors hover:bg-[#0c4a5d]"
               href="#featured-products"
             >
               Explore Full Collection
-              <FaLongArrowAltRight className="w-4 h-4 shrink-0" />
+              <FaLongArrowAltRight
+                aria-hidden="true"
+                className="w-4 h-4 shrink-0"
+              />
             </Link>
           </div>
         </div>
@@ -158,7 +161,7 @@ export default function CollectionShowcase() {
         </div>
 
         <div className="flex min-w-0 flex-col items-start gap-4 pt-0.5 lg:self-center">
-          <p className="text-[14px] font-bold leading-5 tracking-[1.4px] text-[#0f718c] uppercase">
+          <p className="text-[14px] font-bold leading-5 tracking-[1.4px] text-[#0f5c73] uppercase">
             Atelier Editorial
           </p>
 
@@ -198,10 +201,13 @@ export default function CollectionShowcase() {
             href="#featured-products"
             variant="primary"
             size="lg"
-            className="!h-auto !cursor-pointer !rounded-full !bg-[#176b82] !px-6 !py-4 !text-[18px] !font-semibold !leading-6 !text-white !shadow-[0_4px_6px_-1px_rgba(0,0,0,0.1)]"
+            className="!h-auto !cursor-pointer !rounded-full !bg-[#0f5c73] hover:!bg-[#0c4a5d] !px-6 !py-4 !text-[18px] !font-semibold !leading-6 !text-white !shadow-[0_4px_6px_-1px_rgba(0,0,0,0.1)]"
           >
             Explore Full Collection
-            <FaLongArrowAltRight className="w-4 h-4 shrink-0" />
+            <FaLongArrowAltRight
+              aria-hidden="true"
+              className="w-4 h-4 shrink-0"
+            />
           </Button>
         </div>
       </div>
