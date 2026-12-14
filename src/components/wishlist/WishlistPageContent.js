@@ -55,7 +55,7 @@ export default function WishlistPage() {
           <>
             <div className="mb-6 flex flex-col gap-4 border-b border-[#dce4ec] pb-5 sm:flex-row sm:items-end sm:justify-between">
               <div>
-                <p className="text-[11px] font-semibold tracking-[1px] text-[#2796b4] uppercase">
+                <p className="text-[11px] font-semibold tracking-[1px] text-[#0f5c73] uppercase">
                   Your collection
                 </p>
                 <h2 className="mt-1 text-[22px] font-semibold text-[#091b36] sm:text-[26px]">
@@ -65,7 +65,7 @@ export default function WishlistPage() {
 
               <div className="flex flex-wrap items-center gap-3">
                 <button
-                  className="inline-flex min-h-10 items-center justify-center rounded-full bg-[#091b36] px-5 text-[12px] font-semibold text-white transition-colors hover:bg-[#2796b4]"
+                  className="inline-flex min-h-10 items-center justify-center rounded-full bg-[#091b36] px-5 text-[12px] font-semibold text-white transition-colors hover:bg-[#0f5c73]"
                   onClick={moveAllToBag}
                   type="button"
                 >
@@ -117,12 +117,12 @@ export default function WishlistPage() {
 
                   <div className="flex flex-1 flex-col p-4">
                     {item.category && (
-                      <p className="text-[10px] font-semibold tracking-[0.8px] text-[#2796b4] uppercase">
+                      <p className="text-[10px] font-semibold tracking-[0.8px] text-[#0f5c73] uppercase">
                         {item.category}
                       </p>
                     )}
                     <Link
-                      className="mt-1 break-words text-[15px] font-semibold leading-5 text-[#091b36] transition-colors hover:text-[#2796b4]"
+                      className="mt-1 break-words text-[15px] font-semibold leading-5 text-[#091b36] transition-colors hover:text-[#0f5c73]"
                       href={item.slug ? `/shop/${item.slug}` : "/shop"}
                     >
                       {item.title}
@@ -133,7 +133,7 @@ export default function WishlistPage() {
 
                     <div className="mt-auto flex flex-wrap gap-2 pt-4">
                       <button
-                        className="min-h-10 flex-1 rounded-full bg-[#091b36] px-3 text-[11px] font-semibold text-white transition-colors hover:bg-[#2796b4]"
+                        className="min-h-10 flex-1 rounded-full bg-[#091b36] px-3 text-[11px] font-semibold text-white transition-colors hover:bg-[#0f5c73]"
                         onClick={() => moveToBag(item)}
                         type="button"
                       >
@@ -162,7 +162,7 @@ export default function WishlistPage() {
 function EmptyWishlist() {
   return (
     <section className="mx-auto flex max-w-xl flex-col items-center rounded-2xl border border-[#e2e8f0] bg-white px-5 py-12 text-center shadow-[0_12px_35px_-20px_rgba(9,27,54,0.22)] sm:py-16">
-      <span className="flex size-14 items-center justify-center rounded-full bg-[#eff8fb] text-[#2796b4]">
+      <span className="flex size-14 items-center justify-center rounded-full bg-[#eff8fb] text-[#0f5c73]">
         <FaRegHeart
           aria-hidden="true"
           className="size-7"
@@ -175,7 +175,7 @@ function EmptyWishlist() {
         Save the pieces that speak to you and return to them whenever you like.
       </p>
       <Link
-        className="mt-6 inline-flex min-h-11 items-center justify-center rounded-full bg-[#091b36] px-6 text-[13px] font-semibold text-white transition-colors hover:bg-[#2796b4]"
+        className="mt-6 inline-flex min-h-11 items-center justify-center rounded-full bg-[#091b36] px-6 text-[13px] font-semibold text-white transition-colors hover:bg-[#0f5c73]"
         href="/shop"
       >
         Explore the Collection

@@ -118,7 +118,7 @@ export default function OrderTracker() {
   return (
     <div className="mx-auto grid min-w-0 max-w-5xl grid-cols-1 items-start gap-6 lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)]">
       <section className="min-w-0 rounded-2xl border border-[#e2e8f0] bg-white p-5 shadow-[0_12px_35px_-20px_rgba(9,27,54,0.22)] sm:p-7">
-        <p className="text-[10px] font-semibold tracking-[1px] text-[#2796b4] uppercase">
+        <p className="text-[10px] font-semibold tracking-[1px] text-[#0f5c73] uppercase">
           Order concierge
         </p>
         <h2 className="mt-2 text-[21px] font-semibold text-[#091b36]">
@@ -173,7 +173,7 @@ export default function OrderTracker() {
             </p>
           )}
           <button
-            className="min-h-12 rounded-full bg-[#091b36] px-5 text-[13px] font-semibold text-white transition-colors hover:bg-[#2796b4]"
+            className="min-h-12 rounded-full bg-[#091b36] px-5 text-[13px] font-semibold text-white transition-colors hover:bg-[#0f5c73]"
             type="submit"
           >
             Track Order
@@ -193,7 +193,7 @@ function OrderStatus({ order }) {
     <section className="min-w-0 rounded-2xl border border-[#e2e8f0] bg-white p-5 shadow-[0_12px_35px_-20px_rgba(9,27,54,0.22)] sm:p-7">
       <div className="flex flex-wrap items-start justify-between gap-3 border-b border-[#e9eef3] pb-4">
         <div className="min-w-0">
-          <p className="text-[10px] font-semibold tracking-[1px] text-[#2796b4] uppercase">
+          <p className="text-[10px] font-semibold tracking-[1px] text-[#0f5c73] uppercase">
             Order status
           </p>
           <h2 className="mt-1 break-all text-[17px] font-semibold text-[#091b36]">
@@ -214,7 +214,7 @@ function OrderStatus({ order }) {
                 className={`flex size-7 shrink-0 items-center justify-center rounded-full text-[10px] font-bold ${
                   complete
                     ? "bg-[#091b36] text-white"
-                    : "border border-[#cbd5e1] bg-white text-[#94a3b8]"
+                    : "border border-[#cbd5e1] bg-white text-[#475569]"
                 }`}
               >
                 {complete ? "✓" : index + 1}
@@ -223,13 +223,13 @@ function OrderStatus({ order }) {
                 className={`text-[12px] ${
                   complete
                     ? "font-semibold text-[#091b36]"
-                    : "text-[#94a3b8]"
+                    : "text-[#475569]"
                 }`}
               >
                 {stage}
               </span>
               {index === currentStage && (
-                <span className="ml-auto rounded-full bg-[#eff8fb] px-2 py-1 text-[9px] font-semibold text-[#176b85]">
+                <span className="ml-auto rounded-full bg-[#eff8fb] px-2 py-1 text-[9px] font-semibold text-[#0f5c73]">
                   Current
                 </span>
               )}
@@ -284,7 +284,7 @@ function OrderStatus({ order }) {
 function TrackerGuidance() {
   return (
     <div className="flex min-h-72 flex-col justify-center rounded-2xl border border-dashed border-[#cbd5e1] bg-white p-6 text-center sm:p-8">
-      <span className="mx-auto flex size-12 items-center justify-center rounded-full bg-[#eff8fb] text-[#2796b4]">
+      <span className="mx-auto flex size-12 items-center justify-center rounded-full bg-[#eff8fb] text-[#0f5c73]">
         <FaLongArrowAltRight
           aria-hidden="true"
           className="size-6"
