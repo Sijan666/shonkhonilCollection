@@ -33,7 +33,7 @@ const CONTACT_CHANNELS = [
     icon: FiPhoneCall,
     iconColor: "text-white",
     ringClass:
-      "border-transparent bg-[#2896b4] hover:bg-[#217e98] shadow-[0_6px_18px_rgba(40,150,180,0.35)]",
+      "border-transparent bg-[#0f5c73] hover:bg-[#115e75] shadow-[0_6px_18px_rgba(15,92,115,0.35)]",
   },
 ];
 
@@ -53,7 +53,7 @@ export default function FloatingContactWidget() {
           return (
             <a
               aria-label={`${channel.label} (${channel.sublabel})`}
-              className={`flex size-11 cursor-pointer items-center justify-center rounded-full border transition-colors duration-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2896b4] ${channel.ringClass}`}
+              className={`flex size-11 cursor-pointer items-center justify-center rounded-full border transition-colors duration-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0f5c73] ${channel.ringClass}`}
               href={channel.href}
               key={channel.id}
               rel={channel.external ? "noopener noreferrer" : undefined}

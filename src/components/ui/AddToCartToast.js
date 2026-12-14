@@ -38,7 +38,7 @@ export default function AddToCartToast({ toast, onDismiss }) {
       </div>
 
       <Link
-        className="shrink-0 cursor-pointer rounded-full bg-[#0f718c] px-3 py-1.5 text-[11px] font-semibold whitespace-nowrap text-white transition-colors hover:bg-[#0c5d73] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+        className="shrink-0 cursor-pointer rounded-full bg-[#0f5c73] px-3 py-1.5 text-[11px] font-semibold whitespace-nowrap text-white transition-colors hover:bg-[#0c4a5d] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
         href="/cart"
         onClick={onDismiss}
       >
