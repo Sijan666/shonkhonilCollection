@@ -52,7 +52,7 @@ export default function FestiveOfferSpotlight() {
       <div className="relative grid grid-cols-1 items-center gap-6 p-5 sm:p-8 lg:grid-cols-12 lg:gap-10 lg:p-10">
         <div className="flex min-w-0 flex-col gap-4 lg:col-span-7">
           <div className="flex flex-wrap items-center gap-2.5">
-            <span className="rounded-full bg-[#2796b4] px-3 py-1 text-[11px] font-bold tracking-[0.9px] text-white uppercase">
+            <span className="rounded-full bg-[#0f5c73] px-3 py-1 text-[11px] font-bold tracking-[0.9px] text-white uppercase">
               Limited-Time Edit
             </span>
             <span className="rounded-full border border-white/15 bg-white/10 px-3 py-1 text-[11px] font-semibold text-[#62d4ff]">
@@ -96,7 +96,7 @@ export default function FestiveOfferSpotlight() {
           <div className="flex flex-wrap items-center gap-3 pt-2">
             <Button
               as={Link}
-              className="!h-11 !rounded-full !bg-[linear-gradient(109.65deg,#2796b4_11.68%,#01c0fb_95.23%)] !px-7 !text-[13px] !font-semibold !text-white shadow-[0_6px_18px_rgba(8,120,209,0.28)] hover:!opacity-95"
+              className="!h-11 !rounded-full !bg-[linear-gradient(109.65deg,#0f5c73_11.68%,#115e75_95.23%)] !px-7 !text-[13px] !font-semibold !text-white shadow-[0_6px_18px_rgba(8,120,209,0.28)] hover:!opacity-95"
               href="/shop"
             >
               Shop Festive Edit

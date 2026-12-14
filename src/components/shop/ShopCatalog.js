@@ -292,7 +292,7 @@ export default function ShopCatalog() {
             />
             <span>Filters</span>
             {activeChips.length > 0 && (
-              <span className="flex size-4 items-center justify-center rounded-full bg-[#2796b4] text-[10px] font-bold text-white">
+              <span className="flex size-4 items-center justify-center rounded-full bg-[#0f5c73] text-[10px] font-bold text-white">
                 {activeChips.length}
               </span>
             )}
@@ -302,7 +302,7 @@ export default function ShopCatalog() {
           <label className="hidden md:block md:w-64 lg:w-80">
             <span className="sr-only">Search designs, fabrics, or tags</span>
             <input
-              className="h-10 w-full rounded-xl border border-[#c3c3c3] bg-[#fdfdfd] px-3.5 text-sm text-[#091b36] placeholder:text-[#475569] focus-visible:border-[#0f718c] focus-visible:outline-none"
+              className="h-10 w-full rounded-xl border border-[#c3c3c3] bg-[#fdfdfd] px-3.5 text-sm text-[#091b36] placeholder:text-[#475569] focus-visible:border-[#0f5c73] focus-visible:outline-none"
               onChange={(e) => {
                 setSearchQuery(e.target.value);
                 setCurrentPage(1);
@@ -317,7 +317,7 @@ export default function ShopCatalog() {
           <div className="flex min-w-0 flex-1 items-center justify-end gap-2">
             <select
               aria-label="Sort products"
-              className="h-10 min-w-0 max-w-[148px] flex-1 rounded-xl border border-[#c3c3c3] bg-white px-2.5 text-sm font-semibold text-[#05080f] focus-visible:border-[#2796b4] focus-visible:outline-none sm:max-w-[190px] sm:flex-none sm:px-3 md:text-[#091b36]"
+              className="h-10 min-w-0 max-w-[148px] flex-1 rounded-xl border border-[#c3c3c3] bg-white px-2.5 text-sm font-semibold text-[#05080f] focus-visible:border-[#0f5c73] focus-visible:outline-none sm:max-w-[190px] sm:flex-none sm:px-3 md:text-[#091b36]"
               onChange={(e) => {
                 setSortBy(e.target.value);
                 setCurrentPage(1);
@@ -377,13 +377,13 @@ export default function ShopCatalog() {
           <div className="mt-3.5 flex flex-wrap items-center gap-2">
             {activeChips.map((chip) => (
               <button
-                className="flex items-center gap-1.5 rounded-full border border-[#2796b4]/30 bg-[#f0f9ff] px-3 py-1 text-[13px] font-medium text-[#05080f] transition-colors hover:border-[#2796b4] md:text-[12px] md:text-[#091b36]"
+                className="flex items-center gap-1.5 rounded-full border border-[#0f5c73]/30 bg-[#f0f9ff] px-3 py-1 text-[13px] font-medium text-[#05080f] transition-colors hover:border-[#0f5c73] md:text-[12px] md:text-[#091b36]"
                 key={chip.id}
                 onClick={chip.onRemove}
                 type="button"
               >
                 <span>{chip.label}</span>
-                <span aria-hidden="true" className="text-[#2796b4]">
+                <span aria-hidden="true" className="text-[#0f5c73]">
                   ×
                 </span>
               </button>
@@ -460,7 +460,7 @@ export default function ShopCatalog() {
                   query to explore more pieces from our collection.
                 </p>
                 <Button
-                  className="mt-5 !rounded-full !bg-[#2796b4] !px-6 !py-2.5 !text-[13px] !font-semibold !text-white"
+                  className="mt-5 !rounded-full !bg-[#0f5c73] hover:!bg-[#115e75] !px-6 !py-2.5 !text-[13px] !font-semibold !text-white"
                   onClick={resetAllFilters}
                   size="sm"
                   variant="primary"
@@ -511,7 +511,7 @@ export default function ShopCatalog() {
                     </span>
                     <div className="h-1.5 w-full overflow-hidden rounded-full bg-[#e2e8f0]">
                       <div
-                        className="h-full rounded-full bg-[#2796b4] transition-all duration-300"
+                        className="h-full rounded-full bg-[#0f5c73] transition-all duration-300"
                         style={{ width: `${progressPercent}%` }}
                       />
                     </div>
@@ -660,7 +660,7 @@ export default function ShopCatalog() {
             />
 
             <Button
-              className="mt-6 !h-10 !w-full !rounded-full !bg-[#2796b4] !text-[13px] !font-semibold !text-white"
+              className="mt-6 !h-10 !w-full !rounded-full !bg-[#0f5c73] hover:!bg-[#115e75] !text-[13px] !font-semibold !text-white"
               onClick={() => setMobileDrawerOpen(false)}
               size="sm"
               variant="primary"

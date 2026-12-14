@@ -72,7 +72,7 @@ export default function QuickViewModal({
         <div className="flex flex-col justify-between gap-4 p-5 sm:p-6">
           <div className="flex flex-col gap-2.5">
             <div className="flex items-center justify-between gap-2 pr-8">
-              <span className="text-[12px] font-bold tracking-[0.4px] text-[#0f718c] uppercase">
+              <span className="text-[12px] font-bold tracking-[0.4px] text-[#0f5c73] uppercase">
                 {product.category}
               </span>
               <span className="flex items-center gap-1 text-[12px]">
@@ -125,7 +125,7 @@ export default function QuickViewModal({
                 Status:{" "}
                 <strong
                   className={`font-semibold ${
-                    product.inStock ? "text-[#0d6970]" : "text-[#ba1a1a]"
+                    product.inStock ? "text-[#0f5c73]" : "text-[#ba1a1a]"
                   }`}
                 >
                   {product.inStock ? "In Stock" : "Out of Stock"}
@@ -163,10 +163,10 @@ export default function QuickViewModal({
           <Button
             className={`!h-11 !w-full !rounded-full !text-[14px] !font-semibold !text-white ${
               !product.inStock
-                ? "!bg-[#94a3b8]"
+                ? "!bg-[#475569]"
                 : isAdded
-                  ? "!bg-[#0f718c]"
-                  : "!bg-[#2796b4]"
+                  ? "!bg-[#0c4a5d]"
+                  : "!bg-[#0f5c73] hover:!bg-[#115e75]"
             }`}
             disabled={!product.inStock}
             onClick={(event) => {

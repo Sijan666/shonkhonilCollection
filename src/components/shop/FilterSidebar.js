@@ -33,7 +33,7 @@ export default function FilterSidebar({
         </h2>
         {hasActiveFilters && (
           <button
-            className="text-[12px] font-semibold text-[#0f718c] transition-colors hover:text-[#091b36]"
+            className="text-[12px] font-semibold text-[#0f5c73] transition-colors hover:text-[#091b36]"
             onClick={onClearAll}
             type="button"
           >
@@ -81,14 +81,14 @@ export default function FilterSidebar({
       <div className="flex flex-col gap-3 border-t border-[#e2e8f0] pt-5">
         <div className="flex items-center justify-between">
           <h3 className="text-[13px] font-bold text-[#091b36]">Price Range</h3>
-          <span className="text-[12px] font-semibold text-[#0f718c]">
+          <span className="text-[12px] font-semibold text-[#0f5c73]">
             Up to ৳{maxPrice.toLocaleString("en-US")}
           </span>
         </div>
 
         <input
           aria-label="Maximum price in BDT"
-          className="h-1.5 w-full cursor-pointer accent-[#2796b4]"
+          className="h-1.5 w-full cursor-pointer accent-[#0f5c73]"
           max={10000}
           min={1500}
           onChange={(e) => onChangeMaxPrice(Number(e.target.value))}
@@ -97,7 +97,7 @@ export default function FilterSidebar({
           value={maxPrice}
         />
 
-        <div className="flex justify-between text-[11px] text-[#64748b]">
+        <div className="flex justify-between text-[11px] text-[#475569]">
           <span>৳1,500</span>
           <span>৳10,000</span>
         </div>
@@ -110,8 +110,8 @@ export default function FilterSidebar({
                 aria-pressed={active}
                 className={`rounded-full border px-3 py-1 text-[12px] font-medium transition-colors ${
                   active
-                    ? "border-[#2796b4] bg-[#2796b4] text-white"
-                    : "border-[#c3c3c3] bg-white text-[#404752] hover:border-[#2796b4] hover:text-[#091b36]"
+                    ? "border-[#0f5c73] bg-[#0f5c73] text-white"
+                    : "border-[#c3c3c3] bg-white text-[#404752] hover:border-[#0f5c73] hover:text-[#091b36]"
                 }`}
                 key={bracket.id}
                 onClick={() => onSelectBracket(active ? null : bracket.id)}
@@ -165,7 +165,7 @@ export default function FilterSidebar({
           <span>In Stock Only</span>
           <span
             className={`relative inline-flex h-5 w-9 shrink-0 items-center rounded-full transition-colors ${
-              inStockOnly ? "bg-[#2796b4]" : "bg-[#cbd5e1]"
+              inStockOnly ? "bg-[#0f5c73]" : "bg-[#cbd5e1]"
             }`}
           >
             <span

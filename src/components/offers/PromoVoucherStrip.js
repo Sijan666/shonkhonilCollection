@@ -82,7 +82,7 @@ export default function PromoVoucherStrip() {
                 aria-label={`Copy voucher code ${voucher.code}`}
                 className={`shrink-0 rounded-full px-3.5 py-1.5 text-[11px] font-semibold transition-colors ${
                   isCopied
-                    ? "bg-[#2796b4] text-white"
+                    ? "bg-[#0f5c73] text-white"
                     : "bg-[#091b36] text-white hover:bg-[#14305a]"
                 }`}
                 onClick={() => handleCopy(voucher.code)}

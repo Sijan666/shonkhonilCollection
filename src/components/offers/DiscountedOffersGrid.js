@@ -44,7 +44,7 @@ export default function DiscountedOffersGrid() {
     <div className="flex flex-col gap-6">
       <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
         <div className="flex flex-col gap-1.5">
-          <span className="text-[11px] font-bold tracking-[1px] text-[#2796b4] uppercase">
+          <span className="text-[11px] font-bold tracking-[1px] text-[#0f5c73] uppercase">
             Curated Markdowns
           </span>
           <h2

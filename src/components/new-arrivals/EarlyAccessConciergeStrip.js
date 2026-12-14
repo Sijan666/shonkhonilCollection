@@ -60,7 +60,7 @@ export default function EarlyAccessConciergeStrip() {
               <div className="flex flex-col gap-2.5 sm:flex-row">
                 <input
                   aria-label="Email or WhatsApp number for early drop alerts"
-                  className="h-11 min-w-0 flex-1 rounded-full border border-[#cbd5e1] bg-white px-4 text-[13px] text-[#091b36] outline-none transition-colors placeholder:text-[#94a3b8] focus:border-[#2796b4]"
+                  className="h-11 min-w-0 flex-1 rounded-full border border-[#cbd5e1] bg-white px-4 text-[13px] text-[#091b36] outline-none transition-colors placeholder:text-[#64748b] focus:border-[#0f5c73]"
                   onChange={(e) => {
                     setContactInput(e.target.value);
                     if (error) setError("");
@@ -70,7 +70,7 @@ export default function EarlyAccessConciergeStrip() {
                   value={contactInput}
                 />
                 <Button
-                  className="!h-11 shrink-0 !rounded-full !bg-[linear-gradient(109.65deg,#2796b4_11.68%,#01c0fb_95.23%)] !px-6 !text-[13px] !font-semibold !text-white shadow-[0_6px_18px_rgba(8,120,209,0.25)] hover:!opacity-95"
+                  className="!h-11 shrink-0 !rounded-full !bg-[linear-gradient(109.65deg,#0f5c73_11.68%,#115e75_95.23%)] !px-6 !text-[13px] !font-semibold !text-white shadow-[0_6px_18px_rgba(8,120,209,0.25)] hover:!opacity-95"
                   type="submit"
                 >
                   Notify Me
@@ -81,10 +81,10 @@ export default function EarlyAccessConciergeStrip() {
                   {error}
                 </p>
               )}
-              <div className="flex flex-wrap items-center justify-between gap-2 px-1 pt-1 text-[12px] text-[#64748b]">
+              <div className="flex flex-wrap items-center justify-between gap-2 px-1 pt-1 text-[12px] text-[#475569]">
                 <span>No spam — only capsule drops &amp; restocks.</span>
                 <Link
-                  className="font-semibold text-[#2796b4] transition-colors hover:text-[#091b36]"
+                  className="font-semibold text-[#0f5c73] transition-colors hover:text-[#091b36]"
                   href="/shop"
                 >
                   Explore Full Catalog →

@@ -86,7 +86,7 @@ export default function NewArrivalsCatalog() {
       <div className="flex flex-col gap-4 rounded-2xl border border-[#e2e8f0] bg-white p-4 shadow-[0_6px_24px_-8px_rgba(9,27,54,0.06)] sm:p-5">
         <div className="flex flex-col justify-between gap-3 sm:flex-row sm:items-center">
           <div className="flex min-w-0 flex-col gap-1">
-            <span className="text-[11px] font-bold tracking-[1px] text-[#2796b4] uppercase">
+            <span className="text-[11px] font-bold tracking-[1px] text-[#0f5c73] uppercase">
               Latest Releases
             </span>
             <h2
