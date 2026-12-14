@@ -12,7 +12,7 @@ export default function NotFound() {
           <span className="text-[12px] font-semibold tracking-[0.3em] text-[#62d4ff]">
             SHONKHONIL ATELIER
           </span>
-          <p className="mt-8 text-7xl font-semibold leading-none text-[#2796b4] sm:text-8xl">
+          <p className="mt-8 text-7xl font-semibold leading-none text-[#62d4ff] sm:text-8xl">
             404
           </p>
           <h1 className="mt-6 text-3xl font-semibold leading-tight sm:text-5xl">
@@ -24,7 +24,7 @@ export default function NotFound() {
           </p>
           <div className="mt-8 flex w-full flex-col justify-center gap-3 min-[380px]:w-auto min-[380px]:flex-row">
             <Link
-              className="inline-flex min-h-12 items-center justify-center rounded-full bg-[#2796b4] px-6 text-sm font-semibold text-white transition-colors hover:bg-[#1e829e] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+              className="inline-flex min-h-12 items-center justify-center rounded-full bg-[#0f5c73] px-6 text-sm font-semibold text-white transition-colors hover:bg-[#115e75] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
               href="/"
             >
               Return Home

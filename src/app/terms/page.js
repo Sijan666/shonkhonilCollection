@@ -47,7 +47,7 @@ export default function TermsPage() {
               id={section.id}
               key={section.id}
             >
-              <p className="text-[10px] font-semibold tracking-[1px] text-[#2796b4] uppercase">
+              <p className="text-[10px] font-semibold tracking-[1px] text-[#0f5c73] uppercase">
                 Section {String(index + 1).padStart(2, "0")}
               </p>
               <h2 className="mt-2 text-[18px] font-semibold text-[#091b36]">
@@ -58,9 +58,9 @@ export default function TermsPage() {
               </p>
             </section>
           ))}
-          <p className="px-1 text-[12px] text-[#64748b]">
+          <p className="px-1 text-[12px] text-[#475569]">
             Questions about these terms? Visit our{" "}
-            <Link className="font-semibold text-[#1684a2] hover:underline" href="/contact">
+            <Link className="font-semibold text-[#0f5c73] hover:underline" href="/contact">
               Contact page
             </Link>.
           </p>

@@ -50,7 +50,7 @@ function PolicyContent({ sections }) {
     <div className="mx-auto grid max-w-4xl min-w-0 gap-4">
       {sections.map((section, index) => (
         <section className="rounded-2xl border border-[#e2e8f0] bg-white p-5 sm:p-7" key={section.title}>
-          <p className="text-[10px] font-semibold tracking-[1px] text-[#2796b4] uppercase">
+          <p className="text-[10px] font-semibold tracking-[1px] text-[#0f5c73] uppercase">
             Section {String(index + 1).padStart(2, "0")}
           </p>
           <h2 className="mt-2 text-[18px] font-semibold text-[#091b36]">

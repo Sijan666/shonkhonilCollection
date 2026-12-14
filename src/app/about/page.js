@@ -98,7 +98,7 @@ export default function AboutPage() {
 
             <div className="flex min-w-0 flex-col gap-5 lg:col-span-7">
               <div className="flex flex-col gap-2">
-                <span className="text-[12px] font-bold tracking-[1px] text-[#2796b4] uppercase md:text-[11px]">
+                <span className="text-[12px] font-bold tracking-[1px] text-[#0f5c73] uppercase md:text-[11px]">
                   Craft &amp; Heritage
                 </span>
                 <h2
@@ -146,7 +146,7 @@ export default function AboutPage() {
       <section aria-labelledby="pillars-heading">
         <Container className="!px-3.5 md:!px-4 lg:!px-0">
           <div className="mb-6 flex flex-col gap-1.5">
-            <span className="text-[12px] font-bold tracking-[1px] text-[#2796b4] uppercase md:text-[11px]">
+            <span className="text-[12px] font-bold tracking-[1px] text-[#0f5c73] uppercase md:text-[11px]">
               Our Philosophy
             </span>
             <h2
@@ -164,7 +164,7 @@ export default function AboutPage() {
                 key={pillar.title}
               >
                 <div className="flex items-center justify-between gap-2">
-                  <span className="text-[12px] font-bold tracking-[0.6px] text-[#2796b4] uppercase md:text-[11px]">
+                  <span className="text-[12px] font-bold tracking-[0.6px] text-[#0f5c73] uppercase md:text-[11px]">
                     {pillar.eyebrow}
                   </span>
                   <span className="flex size-10 shrink-0 items-center justify-center rounded-xl bg-[#f0f3ff]">
@@ -194,7 +194,7 @@ export default function AboutPage() {
           <div className="flex flex-col gap-6">
             <div className="flex flex-col justify-between gap-2 sm:flex-row sm:items-end">
               <div>
-                <span className="text-[11px] font-bold tracking-[1px] text-[#2796b4] uppercase">
+                <span className="text-[11px] font-bold tracking-[1px] text-[#0f5c73] uppercase">
                   Inside the Atelier
                 </span>
                 <h2
@@ -205,7 +205,7 @@ export default function AboutPage() {
                 </h2>
               </div>
               <Link
-                className="text-[13px] font-bold text-[#2796b4] hover:underline"
+                className="text-[13px] font-bold text-[#0f5c73] hover:underline"
                 href="/shop"
               >
                 View All Designs →
@@ -244,7 +244,7 @@ export default function AboutPage() {
               </div>
               <Button
                 as="a"
-                className="!h-11 !w-full !shrink-0 !rounded-full !bg-[#2796b4] !px-6 !text-[13px] !font-semibold !text-white sm:!w-auto"
+                className="!h-11 !w-full !shrink-0 !rounded-full !bg-[#0f5c73] hover:!bg-[#115e75] !px-6 !text-[13px] !font-semibold !text-white sm:!w-auto"
                 href="/shop"
                 size="md"
                 variant="primary"

@@ -35,7 +35,7 @@ export default function OffersPage() {
       <section aria-labelledby="voucher-codes-heading">
         <Container className="!px-3.5 md:!px-4 lg:!px-0">
           <div className="mb-5 flex flex-col gap-1.5">
-            <span className="text-[11px] font-bold tracking-[1px] text-[#2796b4] uppercase">
+            <span className="text-[11px] font-bold tracking-[1px] text-[#0f5c73] uppercase">
               Privilege Codes
             </span>
             <h2
