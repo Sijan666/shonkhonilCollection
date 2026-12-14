@@ -130,7 +130,7 @@ export default function ProductPurchaseInfo({ product }) {
     <div className="flex min-w-0 flex-col gap-5">
       {/* Category & Fabric Eyebrow */}
       <div className="flex flex-wrap items-center gap-2">
-        <span className="rounded-full bg-[#2796b4]/12 px-3 py-1 text-[13px] font-bold tracking-[0.6px] text-[#0f718c] uppercase md:text-[11px]">
+        <span className="rounded-full bg-[#0f5c73]/12 px-3 py-1 text-[13px] font-bold tracking-[0.6px] text-[#0f5c73] uppercase md:text-[11px]">
           {product.category}
         </span>
         {product.fabric && (
@@ -141,7 +141,7 @@ export default function ProductPurchaseInfo({ product }) {
         <span
           className={`rounded-full px-2.5 py-1 text-[13px] font-semibold md:text-[11px] ${
             product.inStock
-              ? "bg-[#ecfdf5] text-[#0d6970]"
+              ? "bg-[#ecfdf5] text-[#0f5c73]"
               : "bg-[#fef2f2] text-[#ba1a1a]"
           }`}
         >
@@ -186,7 +186,7 @@ export default function ProductPurchaseInfo({ product }) {
       {colorOptions.length > 0 && (
         <div className="flex flex-col gap-2.5 border-t border-[#e2e8f0] pt-4">
           <p className="text-[14px] font-semibold text-[#05080f] md:text-[13px] md:text-[#091b36]">
-            Select Color: <span className="text-[#0f718c]">{selectedColor}</span>
+            Select Color: <span className="text-[#0f5c73]">{selectedColor}</span>
           </p>
           <div className="flex flex-wrap gap-2">
             {colorOptions.map((color) => {
@@ -239,10 +239,10 @@ export default function ProductPurchaseInfo({ product }) {
         <div className="flex items-center justify-between gap-2">
           <span className="text-[14px] font-semibold text-[#05080f] md:text-[13px] md:text-[#091b36]">
             Select Size:{" "}
-            <span className="font-bold text-[#0f718c]">{selectedSize}</span>
+            <span className="font-bold text-[#0f5c73]">{selectedSize}</span>
           </span>
           <button
-            className="text-[14px] font-semibold text-[#0f718c] underline underline-offset-4 transition-colors hover:text-[#091b36] md:text-[12px]"
+            className="text-[14px] font-semibold text-[#0f5c73] underline underline-offset-4 transition-colors hover:text-[#091b36] md:text-[12px]"
             onClick={() => setSizeGuideOpen(true)}
             type="button"
           >
@@ -305,12 +305,12 @@ export default function ProductPurchaseInfo({ product }) {
 
           {/* Add to Cart */}
           <Button
-            className={`!h-11 !min-w-[160px] !flex-1 !rounded-full !px-6 !text-[14px] !font-semibold !text-white !shadow-[0_10px_24px_-8px_rgba(39,150,180,0.55)] ${
+            className={`!h-11 !min-w-[160px] !flex-1 !rounded-full !px-6 !text-[14px] !font-semibold !text-white !shadow-[0_10px_24px_-8px_rgba(15,92,115,0.45)] ${
               !product.inStock
-                ? "!bg-[#94a3b8]"
+                ? "!bg-[#475569]"
                 : isAdded
-                  ? "!bg-[#0f718c]"
-                  : "!bg-[#2796b4] hover:!bg-[#1f809b]"
+                  ? "!bg-[#0c4a5d]"
+                  : "!bg-[#0f5c73] hover:!bg-[#115e75]"
             }`}
             disabled={!product.inStock}
             onClick={handleAddToCart}
@@ -383,7 +383,7 @@ export default function ProductPurchaseInfo({ product }) {
         <div className="flex items-center gap-2.5 rounded-xl border border-[#e2e8f0] bg-white p-3">
             <FiRefreshCw
               aria-hidden="true"
-              className="size-[18px] shrink-0 text-[#006581]"
+              className="size-[18px] shrink-0 text-[#0f5c73]"
             />
           <span className="text-[13px] font-semibold leading-5 text-[#05080f] md:text-[11px] md:leading-4 md:text-[#091b36]">
             Easy 7-Day Exchange

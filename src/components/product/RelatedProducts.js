@@ -28,7 +28,7 @@ export default function RelatedProducts({ products }) {
     <section aria-labelledby="related-products-heading" className="flex flex-col gap-5">
       <div className="flex flex-wrap items-end justify-between gap-3">
         <div>
-          <span className="text-[11px] font-bold tracking-[1px] text-[#2796b4] uppercase">
+          <span className="text-[11px] font-bold tracking-[1px] text-[#0f5c73] uppercase">
             Curated Pairings
           </span>
           <h2
@@ -40,7 +40,7 @@ export default function RelatedProducts({ products }) {
         </div>
 
         <Link
-          className="text-[13px] font-bold text-[#2796b4] transition-colors hover:text-[#091b36]"
+          className="text-[13px] font-bold text-[#0f5c73] transition-colors hover:text-[#091b36]"
           href="/shop"
         >
           View All Collections →

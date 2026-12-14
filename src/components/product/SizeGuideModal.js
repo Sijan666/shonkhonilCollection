@@ -36,7 +36,7 @@ export default function SizeGuideModal({ open, onClose }) {
       >
         <div className="mb-4 flex items-start justify-between gap-3">
           <div>
-            <span className="text-[11px] font-bold tracking-[0.8px] text-[#2796b4] uppercase">
+            <span className="text-[11px] font-bold tracking-[0.8px] text-[#0f5c73] uppercase">
               Atelier Fit Standard
             </span>
             <h2

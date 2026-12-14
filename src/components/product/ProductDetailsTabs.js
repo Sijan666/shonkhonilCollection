@@ -204,7 +204,7 @@ export default function ProductDetailsTabs({ product, details }) {
                   className="rounded-xl border border-[#e2e8f0] bg-[#f8fafc] p-3.5 text-[14px] leading-6 text-[#05080f] md:text-[13px] md:leading-5 md:text-[#404752]"
                   key={index}
                 >
-                  <span className="mb-1 block text-[12px] font-bold tracking-[0.6px] text-[#0f718c] uppercase md:text-[11px]">
+                  <span className="mb-1 block text-[12px] font-bold tracking-[0.6px] text-[#0f5c73] uppercase md:text-[11px]">
                     Atelier Note 0{index + 1}
                   </span>
                   {point}
@@ -221,7 +221,7 @@ export default function ProductDetailsTabs({ product, details }) {
                 className="flex flex-col gap-1 rounded-xl border border-[#e2e8f0] bg-[#f8fafc] p-3.5"
                 key={item.label}
               >
-                <dt className="text-[12px] font-bold tracking-[0.5px] text-[#0f718c] uppercase md:text-[11px]">
+                <dt className="text-[12px] font-bold tracking-[0.5px] text-[#0f5c73] uppercase md:text-[11px]">
                   {item.label}
                 </dt>
                 <dd className="text-[14px] font-medium leading-6 text-[#05080f] md:text-[13px] md:leading-5 md:text-[#091b36]">
@@ -340,7 +340,7 @@ export default function ProductDetailsTabs({ product, details }) {
               )}
 
               <button
-                className="min-h-11 w-full rounded-full bg-[#091b36] px-5 text-[13px] font-semibold text-white transition-colors hover:bg-[#2796b4] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2796b4] sm:w-fit"
+                className="min-h-11 w-full rounded-full bg-[#091b36] px-5 text-[13px] font-semibold text-white transition-colors hover:bg-[#0f5c73] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0f5c73] sm:w-fit"
                 type="submit"
               >
                 Submit Review
@@ -371,7 +371,7 @@ export default function ProductDetailsTabs({ product, details }) {
                     <div className="flex items-center justify-between border-t border-[#f1f5f9] pt-2 text-[12px] md:text-[11px]">
                       <span className="text-[#05080f] md:text-[#64748b]">{review.location}</span>
                       {review.verified && (
-                        <span className="font-semibold text-[#0d6970]">
+                        <span className="font-semibold text-[#0f5c73]">
                           ✓ Verified Buyer
                         </span>
                       )}

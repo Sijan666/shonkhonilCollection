@@ -108,12 +108,12 @@ export default function AtelierInfoColumn() {
             </div>
 
             <div className="flex min-w-0 flex-1 flex-col gap-1">
-              <span className="text-[12px] font-semibold tracking-[0.8px] text-[#2796b4] uppercase md:text-[11px]">
+              <span className="text-[12px] font-semibold tracking-[0.8px] text-[#0f5c73] uppercase md:text-[11px]">
                 {card.label}
               </span>
               {card.href ? (
                 <a
-                  className="break-all text-[15px] font-semibold leading-5 text-[#05080f] transition-colors hover:text-[#2796b4] md:text-[14px] md:text-[#091b36] sm:text-[15px]"
+                  className="break-all text-[15px] font-semibold leading-5 text-[#05080f] transition-colors hover:text-[#0f5c73] md:text-[14px] md:text-[#091b36] sm:text-[15px]"
                   href={card.href}
                 >
                   {card.value}
@@ -193,7 +193,7 @@ export default function AtelierInfoColumn() {
               {SOCIAL_CHANNELS.map((social) => (
                 <a
                   aria-label={social.label}
-                  className="flex size-8 shrink-0 items-center justify-center rounded-full bg-white/10 text-white transition-colors hover:bg-[#2796b4]"
+                  className="flex size-8 shrink-0 items-center justify-center rounded-full bg-white/10 text-white transition-colors hover:bg-[#0f5c73]"
                   href={social.href}
                   key={social.label}
                 >

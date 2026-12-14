@@ -91,7 +91,7 @@ export default function ContactInquiryForm() {
   };
 
   const inputBaseClass =
-    "w-full min-w-0 rounded-xl border bg-[#fdfdfd] px-3.5 py-2.5 text-[13px] text-[#091b36] outline-none transition-colors placeholder:text-[#94a3b8] sm:text-[14px]";
+    "w-full min-w-0 rounded-xl border bg-[#fdfdfd] px-3.5 py-2.5 text-[13px] text-[#091b36] outline-none transition-colors placeholder:text-[#64748b] sm:text-[14px]";
 
   if (submittedData) {
     return (
@@ -151,7 +151,7 @@ export default function ContactInquiryForm() {
             Send Another Inquiry
           </Button>
           <a
-            className="text-[13px] font-semibold text-[#2796b4] transition-colors hover:text-[#091b36]"
+            className="text-[13px] font-semibold text-[#0f5c73] transition-colors hover:text-[#091b36]"
             href="tel:+8801700000000"
           >
             Need urgent help? Call +880 1700-000000
@@ -169,7 +169,7 @@ export default function ContactInquiryForm() {
       onSubmit={handleSubmit}
     >
       <div className="flex flex-col gap-1.5 border-b border-[#f1f5f9] pb-4">
-        <span className="text-[12px] font-semibold tracking-[1px] text-[#2796b4] uppercase md:text-[11px]">
+        <span className="text-[12px] font-semibold tracking-[1px] text-[#0f5c73] uppercase md:text-[11px]">
           Private Concierge Desk
         </span>
         <h2 className="text-[20px] font-bold leading-snug text-[#05080f] md:text-[#091b36] sm:text-[24px]">
@@ -335,7 +335,7 @@ export default function ContactInquiryForm() {
           Typical response time: under 4 hours during atelier hours.
         </p>
         <Button
-          className="!h-11 w-full !rounded-full !bg-[linear-gradient(109.65deg,#2796b4_11.68%,#01c0fb_95.23%)] !px-7 !text-[13px] !font-semibold !text-white shadow-[0_6px_18px_rgba(8,120,209,0.25)] sm:w-auto"
+          className="!h-11 w-full !rounded-full !bg-[linear-gradient(109.65deg,#0f5c73_11.68%,#115e75_95.23%)] !px-7 !text-[13px] !font-semibold !text-white shadow-[0_6px_18px_rgba(8,120,209,0.25)] sm:w-auto"
           type="submit"
         >
           Send Concierge Inquiry

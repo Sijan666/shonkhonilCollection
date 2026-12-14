@@ -52,7 +52,7 @@ export default function RecentlyViewedProducts({ currentSlug }) {
       className="flex min-w-0 flex-col gap-5"
     >
       <div>
-        <span className="text-[11px] font-bold tracking-[1px] text-[#2796b4] uppercase">
+        <span className="text-[11px] font-bold tracking-[1px] text-[#0f5c73] uppercase">
           Your Atelier Journey
         </span>
         <h2
