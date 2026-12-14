@@ -146,7 +146,7 @@ export default function CheckoutFields({
               <label
                 className={`flex min-w-0 cursor-pointer gap-3 rounded-xl border p-3.5 transition-colors ${
                   selected
-                    ? "border-[#2796b4] bg-[#f0f9fc] ring-1 ring-[#2796b4]/30"
+                    ? "border-[#0f5c73] bg-[#f0f9fc] ring-1 ring-[#0f5c73]/30"
                     : "border-[#dce4ec] bg-white hover:border-[#9db4c5]"
                 }`}
                 key={option.value}
@@ -263,7 +263,7 @@ export default function CheckoutFields({
 function SectionHeading({ description, number, title }) {
   return (
     <div className="flex items-start gap-3">
-      <span className="flex size-8 shrink-0 items-center justify-center rounded-full bg-[#eff8fb] text-[11px] font-bold text-[#1684a2]">
+      <span className="flex size-8 shrink-0 items-center justify-center rounded-full bg-[#eff8fb] text-[11px] font-bold text-[#0f5c73]">
         {number}
       </span>
       <div className="min-w-0">

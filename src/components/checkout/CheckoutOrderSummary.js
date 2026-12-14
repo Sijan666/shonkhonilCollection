@@ -27,7 +27,7 @@ export default function CheckoutOrderSummary({
     <aside className="min-w-0 rounded-2xl border border-[#e2e8f0] bg-white p-4 shadow-[0_12px_35px_-20px_rgba(9,27,54,0.22)] sm:p-6 lg:sticky lg:top-28">
       <div className="flex items-start justify-between gap-3">
         <div>
-          <p className="text-[10px] font-semibold tracking-[1px] text-[#2796b4] uppercase">
+          <p className="text-[10px] font-semibold tracking-[1px] text-[#0f5c73] uppercase">
             Your selection
           </p>
           <h2 className="mt-1 text-[18px] font-semibold text-[#091b36]">
@@ -100,14 +100,14 @@ export default function CheckoutOrderSummary({
       </p>
 
       <button
-        className="mt-5 min-h-12 w-full rounded-full bg-[#091b36] px-5 text-[13px] font-semibold text-white transition-colors hover:bg-[#2796b4] disabled:cursor-not-allowed disabled:opacity-60"
+        className="mt-5 min-h-12 w-full rounded-full bg-[#091b36] px-5 text-[13px] font-semibold text-white transition-colors hover:bg-[#0f5c73] disabled:cursor-not-allowed disabled:opacity-60"
         disabled={isBusy || items.length === 0}
         type="submit"
       >
         {isBusy ? "Placing Order…" : "Place Order"}
       </button>
       <Link
-        className="mt-4 block text-center text-[11px] font-semibold text-[#1684a2] hover:underline"
+        className="mt-4 block text-center text-[11px] font-semibold text-[#0f5c73] hover:underline"
         href="/cart"
       >
         Return to Shopping Bag

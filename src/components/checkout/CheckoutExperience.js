@@ -291,7 +291,7 @@ export default function CheckoutExperience() {
   return (
     <form onSubmit={handleSubmit} noValidate>
       {isGuest && (
-        <div className="mb-5 flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-[#2796b4]/30 bg-white px-4 py-3.5 shadow-[0_6px_20px_-12px_rgba(9,27,54,0.16)] sm:px-5">
+        <div className="mb-5 flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-[#0f5c73]/30 bg-white px-4 py-3.5 shadow-[0_6px_20px_-12px_rgba(9,27,54,0.16)] sm:px-5">
           <div className="flex min-w-0 items-center gap-3">
             <span className="flex size-9 shrink-0 items-center justify-center rounded-full bg-[#091b36] text-[#62d4ff]">
               <FiUser aria-hidden="true" className="size-4 shrink-0" />
@@ -300,7 +300,7 @@ export default function CheckoutExperience() {
               <span className="font-semibold">Checking out as a Guest</span> — Have
               an account?{" "}
               <Link
-                className="font-semibold text-[#2796b4] underline underline-offset-4 transition-colors hover:text-[#091b36]"
+                className="font-semibold text-[#0f5c73] underline underline-offset-4 transition-colors hover:text-[#091b36]"
                 href="/login?redirect=/checkout"
               >
                 Log in for saved addresses
@@ -353,7 +353,7 @@ export default function CheckoutExperience() {
 function EmptyCheckout() {
   return (
     <section className="mx-auto flex max-w-xl flex-col items-center rounded-2xl border border-[#e2e8f0] bg-white px-5 py-12 text-center shadow-[0_12px_35px_-20px_rgba(9,27,54,0.22)] sm:py-16">
-      <span className="flex size-14 items-center justify-center rounded-full bg-[#eff8fb] text-[#2796b4]">
+      <span className="flex size-14 items-center justify-center rounded-full bg-[#eff8fb] text-[#0f5c73]">
         <HiOutlineShoppingBag
           aria-hidden="true"
           className="size-7"
@@ -366,7 +366,7 @@ function EmptyCheckout() {
         Choose a piece from the collection to begin checkout.
       </p>
       <Link
-        className="mt-6 inline-flex min-h-11 items-center justify-center rounded-full bg-[#091b36] px-6 text-[13px] font-semibold text-white transition-colors hover:bg-[#2796b4]"
+        className="mt-6 inline-flex min-h-11 items-center justify-center rounded-full bg-[#091b36] px-6 text-[13px] font-semibold text-white transition-colors hover:bg-[#0f5c73]"
         href="/shop"
       >
         Explore the Collection

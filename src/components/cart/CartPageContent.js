@@ -95,7 +95,7 @@ export default function CartPage() {
                       <div className="flex min-w-0 items-start justify-between gap-3">
                         <div className="min-w-0">
                           <Link
-                            className="wrap-break-word text-[15px] font-semibold leading-5 text-[#091b36] hover:text-[#2796b4]"
+                            className="wrap-break-word text-[15px] font-semibold leading-5 text-[#091b36] hover:text-[#0f5c73]"
                             href={item.slug ? `/shop/${item.slug}` : "/shop"}
                           >
                             {item.title}
@@ -191,14 +191,14 @@ export default function CartPage() {
                 </p>
               )}
               <button
-                className="flex min-h-12 w-full items-center justify-center rounded-full bg-[#091b36] px-5 text-[13px] font-semibold text-white transition-colors hover:bg-[#2796b4]"
+                className="flex min-h-12 w-full items-center justify-center rounded-full bg-[#091b36] px-5 text-[13px] font-semibold text-white transition-colors hover:bg-[#0f5c73]"
                 onClick={handleProceedToCheckout}
                 type="button"
               >
                 Proceed to Checkout
               </button>
               <Link
-                className="mt-4 block text-center text-[12px] font-semibold text-[#1684a2] hover:underline"
+                className="mt-4 block text-center text-[12px] font-semibold text-[#0f5c73] hover:underline"
                 href="/shop"
               >
                 Continue Shopping
@@ -214,7 +214,7 @@ export default function CartPage() {
 function EmptyCart() {
   return (
     <section className="mx-auto flex max-w-xl flex-col items-center rounded-2xl border border-[#e2e8f0] bg-white px-5 py-12 text-center shadow-[0_12px_35px_-20px_rgba(9,27,54,0.22)] sm:py-16">
-      <span className="flex size-14 items-center justify-center rounded-full bg-[#eff8fb] text-[#2796b4]">
+      <span className="flex size-14 items-center justify-center rounded-full bg-[#eff8fb] text-[#0f5c73]">
         <HiOutlineShoppingBag
           aria-hidden="true"
           className="size-7"
@@ -227,7 +227,7 @@ function EmptyCart() {
         Explore the collection and find a piece made for your next occasion.
       </p>
       <Link
-        className="mt-6 inline-flex min-h-11 items-center justify-center rounded-full bg-[#091b36] px-6 text-[13px] font-semibold text-white hover:bg-[#2796b4]"
+        className="mt-6 inline-flex min-h-11 items-center justify-center rounded-full bg-[#091b36] px-6 text-[13px] font-semibold text-white hover:bg-[#0f5c73]"
         href="/shop"
       >
         Explore the Collection

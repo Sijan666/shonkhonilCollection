@@ -137,7 +137,7 @@ export default function OrderConfirmation({ order }) {
       {/* Customer & Delivery Metadata */}
       <div className="grid grid-cols-1 gap-4 border-b border-[#e9eef3] bg-[#f8fafc] px-5 py-5 sm:grid-cols-2 sm:px-8 print:grid-cols-2">
         <div className="min-w-0">
-          <p className="text-[12px] font-bold tracking-[0.8px] text-[#2796b4] uppercase md:text-[11px]">
+          <p className="text-[12px] font-bold tracking-[0.8px] text-[#0f5c73] uppercase md:text-[11px]">
             Billed &amp; Delivered To
           </p>
           <p className="mt-1.5 break-words text-[15px] font-semibold text-[#05080f] md:text-[14px] md:text-[#091b36]">
@@ -163,7 +163,7 @@ export default function OrderConfirmation({ order }) {
         </div>
 
         <div className="flex min-w-0 flex-col gap-1.5 sm:items-end sm:text-right print:items-end print:text-right">
-          <p className="text-[12px] font-bold tracking-[0.8px] text-[#2796b4] uppercase md:text-[11px]">
+          <p className="text-[12px] font-bold tracking-[0.8px] text-[#0f5c73] uppercase md:text-[11px]">
             Payment &amp; Dispatch
           </p>
           <p className="mt-1 text-[14px] text-[#05080f] md:text-[13px] md:text-[#334155]">
@@ -179,7 +179,7 @@ export default function OrderConfirmation({ order }) {
             </span>
           </p>
           {order.promoCode && (
-            <p className="text-[13px] font-medium text-[#0d6970]">
+            <p className="text-[13px] font-medium text-[#0f5c73]">
               Promo Applied: {order.promoCode}
             </p>
           )}
@@ -303,7 +303,7 @@ export default function OrderConfirmation({ order }) {
               </span>
             </div>
             {discount > 0 && (
-              <div className="flex items-center justify-between gap-4 text-[#0d6970]">
+              <div className="flex items-center justify-between gap-4 text-[#0f5c73]">
                 <span>
                   Promo Discount{order.promoCode ? ` (${order.promoCode})` : ""}
                 </span>
@@ -341,7 +341,7 @@ export default function OrderConfirmation({ order }) {
           <span>{downloading ? "Downloading..." : "Download Invoice"}</span>
         </button>
         <Link
-          className="inline-flex min-h-11 items-center justify-center rounded-full bg-[#091b36] px-6 text-[13px] font-semibold text-white transition-colors hover:bg-[#2796b4] md:text-[12px]"
+          className="inline-flex min-h-11 items-center justify-center rounded-full bg-[#091b36] px-6 text-[13px] font-semibold text-white transition-colors hover:bg-[#0f5c73] md:text-[12px]"
           href={order.isGuest ? "/track-order" : "/profile"}
         >
           {order.isGuest ? "Track Your Order" : "View Order in Profile"}
