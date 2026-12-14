@@ -60,7 +60,7 @@ export default function AuthShowcasePanel({ children }) {
               >
                 <span
                   aria-hidden="true"
-                  className="mt-1 flex size-4 shrink-0 items-center justify-center rounded-full bg-[#2796b4] text-[10px]"
+                  className="mt-1 flex size-4 shrink-0 items-center justify-center rounded-full bg-[#0f5c73] text-[10px]"
                 >
                   ✓
                 </span>

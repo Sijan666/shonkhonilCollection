@@ -116,7 +116,7 @@ export default function SecurityTab() {
         )}
 
         <button
-          className="mt-6 min-h-11 rounded-full bg-[#091b36] px-6 text-[13px] font-semibold text-white transition-colors hover:bg-[#2796b4] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2796b4]"
+          className="mt-6 min-h-11 rounded-full bg-[#091b36] px-6 text-[13px] font-semibold text-white transition-colors hover:bg-[#0f5c73] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0f5c73]"
           type="submit"
         >
           Update Password

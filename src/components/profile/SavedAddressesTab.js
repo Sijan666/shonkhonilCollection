@@ -110,14 +110,14 @@ export default function SavedAddressesTab({ addresses, onSaveAddresses }) {
                     {address.label}
                   </h3>
                   {address.isDefault && (
-                    <span className="rounded-full bg-[#eff8fb] px-2.5 py-1 text-[9px] font-semibold tracking-wide text-[#176b85] uppercase">
+                    <span className="rounded-full bg-[#eff8fb] px-2.5 py-1 text-[9px] font-semibold tracking-wide text-[#0f5c73] uppercase">
                       Default
                     </span>
                   )}
                 </div>
                 <div className="flex shrink-0 items-center gap-3">
                   <button
-                    className="text-[11px] font-semibold text-[#1684a2] hover:underline"
+                    className="text-[11px] font-semibold text-[#0f5c73] hover:underline"
                     onClick={() => startEditAddress(address)}
                     type="button"
                   >
@@ -248,7 +248,7 @@ function AddressForm({ errors, form, onCancel, onChange, onSubmit, title }) {
         </label>
         <div className="flex flex-wrap gap-2 sm:col-span-2">
           <button
-            className="min-h-11 rounded-full bg-[#091b36] px-5 text-[12px] font-semibold text-white hover:bg-[#2796b4]"
+            className="min-h-11 rounded-full bg-[#091b36] px-5 text-[12px] font-semibold text-white hover:bg-[#0f5c73]"
             type="submit"
           >
             Save Address

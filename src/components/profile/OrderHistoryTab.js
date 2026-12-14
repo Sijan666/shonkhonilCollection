@@ -136,7 +136,7 @@ function EmptyOrderHistory() {
     <div className="mt-6 rounded-2xl border border-dashed border-[#cbd5e1] bg-[#f8fafc] px-5 py-10 text-center sm:py-14">
       <span
         aria-hidden="true"
-        className="mx-auto flex size-12 items-center justify-center rounded-full bg-white text-[#2796b4] shadow-sm"
+        className="mx-auto flex size-12 items-center justify-center rounded-full bg-white text-[#0f5c73] shadow-sm"
       >
         <HiOutlineShoppingBag
           aria-hidden="true"
@@ -151,7 +151,7 @@ function EmptyOrderHistory() {
         available here.
       </p>
       <Link
-        className="mt-5 inline-flex min-h-11 items-center justify-center rounded-full bg-[#091b36] px-5 text-[12px] font-semibold text-white transition-colors hover:bg-[#2796b4]"
+        className="mt-5 inline-flex min-h-11 items-center justify-center rounded-full bg-[#091b36] px-5 text-[12px] font-semibold text-white transition-colors hover:bg-[#0f5c73]"
         href="/shop"
       >
         Explore the Collection
@@ -233,9 +233,9 @@ function OrderCard({ order, onReorder }) {
         </div>
 
         <aside className="min-w-0 rounded-xl bg-[#f8fafc] p-3.5">
-          <h4 className="text-[10px] font-bold tracking-[0.7px] text-[#2796b4] uppercase">
+          <h3 className="text-[10px] font-bold tracking-[0.7px] text-[#0f5c73] uppercase">
             Receipt Details
-          </h4>
+          </h3>
           <p className="mt-2 break-words text-[10px] leading-4 text-[#475569]">
             {order.shippingAddress?.streetAddress}, {order.shippingAddress?.area}, {order.shippingAddress?.district}
           </p>
@@ -255,14 +255,14 @@ function OrderCard({ order, onReorder }) {
           </div>
           <div className="mt-3 flex flex-col gap-2">
             <button
-              className="min-h-9 w-full cursor-pointer rounded-full bg-[#091b36] px-3 text-[11px] font-semibold text-white transition-colors hover:bg-[#2796b4]"
+              className="min-h-9 w-full cursor-pointer rounded-full bg-[#091b36] px-3 text-[11px] font-semibold text-white transition-colors hover:bg-[#0f5c73]"
               onClick={onReorder}
               type="button"
             >
               Reorder
             </button>
             <button
-              className="inline-flex min-h-9 w-full cursor-pointer items-center justify-center gap-1.5 rounded-full border border-[#cbd5e1] bg-white px-3 text-[11px] font-semibold text-[#091b36] transition-colors hover:border-[#2796b4] hover:text-[#2796b4]"
+              className="inline-flex min-h-9 w-full cursor-pointer items-center justify-center gap-1.5 rounded-full border border-[#cbd5e1] bg-white px-3 text-[11px] font-semibold text-[#091b36] transition-colors hover:border-[#0f5c73] hover:text-[#0f5c73]"
               onClick={() => downloadInvoicePdf(order)}
               type="button"
             >

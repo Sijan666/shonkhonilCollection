@@ -140,7 +140,7 @@ export default function LoginForm() {
   return (
     <div className="w-full">
       <div className="mb-7">
-        <p className="text-[11px] font-semibold tracking-[0.16em] text-[#2796b4] uppercase">
+        <p className="text-[11px] font-semibold tracking-[0.16em] text-[#0f5c73] uppercase">
           Member access
         </p>
         <h2 className="mt-2 text-[25px] font-semibold leading-tight text-[#091b36] sm:text-[30px]">
@@ -263,7 +263,7 @@ export default function LoginForm() {
               Remember me
             </label>
             <button
-              className="text-[12px] font-semibold text-[#1684a2] underline-offset-4 hover:underline"
+              className="text-[12px] font-semibold text-[#0f5c73] underline-offset-4 hover:underline"
               onClick={() => {
                 setRecovering(true);
                 setErrors(emptyErrors);
@@ -283,7 +283,7 @@ export default function LoginForm() {
         )}
 
         <button
-          className="mt-1 flex h-12 w-full items-center justify-center rounded-full bg-[#091b36] px-5 text-[14px] font-semibold text-white transition-colors hover:bg-[#2796b4] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2796b4]"
+          className="mt-1 flex h-12 w-full items-center justify-center rounded-full bg-[#091b36] px-5 text-[14px] font-semibold text-white transition-colors hover:bg-[#0f5c73] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0f5c73]"
           type="submit"
         >
           {recovering
@@ -295,7 +295,7 @@ export default function LoginForm() {
 
         {recovering ? (
           <button
-            className="self-center text-[12px] font-semibold text-[#1684a2] underline-offset-4 hover:underline"
+            className="self-center text-[12px] font-semibold text-[#0f5c73] underline-offset-4 hover:underline"
             onClick={() => {
               setRecovering(false);
               setRecoveryVerified(false);
@@ -311,9 +311,9 @@ export default function LoginForm() {
       </form>
 
       {!recovering && (
-        <p className="mt-6 text-center text-[12px] leading-5 text-[#64748b]">
+        <p className="mt-6 text-center text-[12px] leading-5 text-[#475569]">
           New to Shonkhonil?{" "}
-          <Link className="font-semibold text-[#1684a2] hover:underline" href="/register">
+          <Link className="font-semibold text-[#0f5c73] hover:underline" href="/register">
             Create an account →
           </Link>
         </p>

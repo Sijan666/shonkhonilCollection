@@ -172,7 +172,7 @@ export default function ProfileDetailsTab({ profile, onSave }) {
         )}
 
         <button
-          className="mt-6 inline-flex min-h-11 items-center justify-center rounded-full bg-[#091b36] px-6 text-[13px] font-semibold text-white transition-colors hover:bg-[#2796b4] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2796b4]"
+          className="mt-6 inline-flex min-h-11 items-center justify-center rounded-full bg-[#091b36] px-6 text-[13px] font-semibold text-white transition-colors hover:bg-[#0f5c73] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0f5c73]"
           type="submit"
         >
           Save Changes
@@ -185,7 +185,7 @@ export default function ProfileDetailsTab({ profile, onSave }) {
 export function TabHeading({ description, eyebrow, id, title }) {
   return (
     <header className="border-b border-[#e9eef3] pb-5">
-      <p className="text-[10px] font-semibold tracking-[0.16em] text-[#2796b4] uppercase">
+      <p className="text-[10px] font-semibold tracking-[0.16em] text-[#0f5c73] uppercase">
         {eyebrow}
       </p>
       <h2 className="mt-1.5 text-[22px] font-semibold leading-tight text-[#091b36] sm:text-[26px]" id={id}>

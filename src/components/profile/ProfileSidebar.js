@@ -61,7 +61,7 @@ export default function ProfileSidebar({
             Atelier Member
           </p>
         </div>
-        <span aria-hidden="true" className="text-[#2796b4]">
+        <span aria-hidden="true" className="text-[#0f5c73]">
           ✦
         </span>
       </div>

@@ -17,7 +17,7 @@ export function PasswordVisibilityButton({ onClick, visible }) {
   return (
     <button
       aria-label={visible ? "Hide password" : "Show password"}
-      className="absolute inset-y-0 right-3 flex items-center text-[#64748b] hover:text-[#091b36] focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#2796b4]"
+      className="absolute inset-y-0 right-3 flex items-center text-[#64748b] hover:text-[#091b36] focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#0f5c73]"
       onClick={onClick}
       type="button"
     >
@@ -48,6 +48,6 @@ export function GoogleMark() {
 export const inputClassName = [
   "h-12 w-full min-w-0 rounded-xl border border-[#d9e1ea] bg-white px-4",
   "text-[14px] text-[#091b36] outline-none transition-colors",
-  "placeholder:text-[#94a3b8] focus:border-[#2796b4] focus:ring-2",
-  "focus:ring-[#2796b4]/15",
+  "placeholder:text-[#64748b] focus:border-[#0f5c73] focus:ring-2",
+  "focus:ring-[#0f5c73]/15",
 ].join(" ");
